@@ -1,11 +1,11 @@
-#include "representation_names.h"
+#include "representations/names.h"
 
 #include <cstring>
 #include <cassert>
 
 using namespace Representations;
 
-const struct RepresentationNames::Entry RepresentationNames::sNames[] =
+const struct Names::Entry Names::sNames[] =
 {
     {-1, "###ERROR###"},
 
@@ -17,7 +17,7 @@ const struct RepresentationNames::Entry RepresentationNames::sNames[] =
 };
 
 
-const char* RepresentationNames::getName(int id)
+const char* Names::getName(int id)
 {
     const struct Entry* i = sNames;
     while(i->name)
@@ -32,7 +32,7 @@ const char* RepresentationNames::getName(int id)
 }
 
 
-int RepresentationNames::getId(const char* name)
+int Names::getId(const char* name)
 {
     const struct Entry* i = sNames;
     while(i->name)

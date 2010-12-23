@@ -1,0 +1,27 @@
+#ifndef REPRESENTATION_SENSOR_ARRAY_H
+#define REPRESENTATION_SENSOR_ARRAY_H
+
+#include "representation.h"
+
+#define REPRESENTATIONS_SENSOR_ARRAY_NUMSENSORS 64
+#ifdef __cplusplus
+namespace Representations
+{
+#endif
+    struct SensorArray
+    {
+        /**
+         * Sruct inheritance the c way: it is always possible to
+         * cast a struct Timestamp pointer to struct Representation pointer
+         * and access the members (base.mId).
+         */
+        struct Representation mBase;
+
+        uint8_t rawValues[REPRESENTATIONS_SENSOR_ARRAY_NUMSENSORS];
+    };
+
+#ifdef __cplusplus
+}; //of namespace
+#endif
+
+#endif

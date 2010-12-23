@@ -4,7 +4,7 @@ TARGET?=$(shell gcc -dumpmachine)
 
 #i586-mingw32msvc, x86_64-linux-gnu, arm-linux-gnu
 
-OBJS=build/${TARGET}/representation_names.o
+OBJS=build/${TARGET}/names.o
 
 LIB=lib/${TARGET}/librepresentations.a
 

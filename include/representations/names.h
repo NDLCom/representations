@@ -5,7 +5,7 @@
 namespace Representations
 {
 
-    class RepresentationNames
+    class Names
     {
     public:
         /**
@@ -26,7 +26,7 @@ namespace Representations
          * Constructor is not implemented. Only the static members and functions
          * are used.
          */
-        RepresentationNames();
+        Names();
 
     };
 
