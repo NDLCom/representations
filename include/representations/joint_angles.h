@@ -7,7 +7,7 @@
 namespace Representations
 {
 #endif
-    struct LegKinematics
+    struct JointAngles
     {
         /**
          * Sruct inheritance the c way: it is always possible to
@@ -18,6 +18,7 @@ namespace Representations
         uint16_t angleA;
         uint16_t angleB;
         uint16_t angleC;
+        uint16_t angleD;
     };
 
 #ifdef __cplusplus

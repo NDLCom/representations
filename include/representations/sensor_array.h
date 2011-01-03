@@ -2,8 +2,10 @@
 #define REPRESENTATION_SENSOR_ARRAY_H
 
 #include "representation.h"
+#include "stdint.h"
 
 #define REPRESENTATIONS_SENSOR_ARRAY_NUMSENSORS 64
+
 #ifdef __cplusplus
 namespace Representations
 {
@@ -17,11 +19,11 @@ namespace Representations
          */
         struct Representation mBase;
 
-        uint8_t rawValues[REPRESENTATIONS_SENSOR_ARRAY_NUMSENSORS];
+        uint16_t rawValues[REPRESENTATIONS_SENSOR_ARRAY_NUMSENSORS];
     };
 
 #ifdef __cplusplus
 }; //of namespace
 #endif
 
-#endif
+#endif //of guard
