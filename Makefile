@@ -9,8 +9,7 @@ OBJS=build/${TARGET}/names.o
 LIB=lib/${TARGET}/librepresentations.a
 
 CXXFLAGS += -std=c++0x
-CXXFLAGS += -Isrc -Iinclude 
-CXXFLAGS += -g3
+CFLAGS += -Isrc -Iinclude 
 
 .PHONY: doc
 
@@ -23,9 +22,13 @@ clean:
 doc:
 	doxygen doc/Doxyfile
 
+build/${TARGET}/%.o: src/%.c
+	@mkdir -p "build/${TARGET}"
+	${CC} ${CFLAGS} -c -o "$@" "$<"
+
 build/${TARGET}/%.o: src/%.cpp
 	@mkdir -p "build/${TARGET}"
-	${CXX} ${CXXFLAGS} -c -o "$@" "$<"
+	${CXX} ${CFLAGS} ${CXXFLAGS} -c -o "$@" "$<"
 
 ${LIB}: ${OBJS}
 	@mkdir -p "lib/${TARGET}"

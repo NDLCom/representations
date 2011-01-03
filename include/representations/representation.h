@@ -8,6 +8,7 @@
 #ifndef REPRESENTATIONS_REPRESENTATION_H
 #define REPRESENTATIONS_REPRESENTATION_H
 
+#include "stdint.h"
 
 #ifdef __cplusplus
 namespace Representations
@@ -20,7 +21,7 @@ namespace Representations
      */
     struct Representation
     {
-        int mId;
+        uint8_t mId;
     };
 
 #ifdef __cplusplus

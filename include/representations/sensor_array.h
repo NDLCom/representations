@@ -1,5 +1,5 @@
-#ifndef REPRESENTATION_SENSOR_ARRAY_H
-#define REPRESENTATION_SENSOR_ARRAY_H
+#ifndef REPRESENTATIONS_SENSOR_ARRAY_H
+#define REPRESENTATIONS_SENSOR_ARRAY_H
 
 #include "representation.h"
 #include "stdint.h"

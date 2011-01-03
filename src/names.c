@@ -1,25 +1,28 @@
 #include "representations/names.h"
+#include <assert.h>
 
-#include <cstring>
-#include <cassert>
+struct RepresentationsNamesEntry {
+    uint8_t id;
+    const char* name;
+};
 
-using namespace Representations;
-
-const struct Names::Entry Names::sNames[] =
+static const struct RepresentationsNamesEntry sNames[] =
 {
     {-1, "###ERROR###"},
 
     //add your class name here (and increment id):
     {0, "Timestamp"},
+    {1, "Accelerometer"},
+    {2, "SensorArray"},
+    {3, "JointAngles"},
 
     //end-of-list
     {-1,0},
 };
 
-
-const char* Names::getName(int id)
+const char* representationsNamesGetName(uint8_t id)
 {
-    const struct Entry* i = sNames;
+    const struct RepresentationsNamesEntry* i = sNames;
     while(i->name)
     {
         if (i->id == id)
@@ -32,9 +35,9 @@ const char* Names::getName(int id)
 }
 
 
-int Names::getId(const char* name)
+uint8_t representationsNamesGetId(const char* name)
 {
-    const struct Entry* i = sNames;
+    const struct RepresentationsNamesEntry* i = sNames;
     while(i->name)
     {
         if (strcmp(name, i->name) == 0)
