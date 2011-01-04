@@ -17,7 +17,7 @@ namespace Representations
         struct Representation mBase;
 
         float mMillis;
-    };
+    } __attribute__((packed));
 
 #ifdef __cplusplus
 }; //of namespace

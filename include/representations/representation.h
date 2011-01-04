@@ -22,7 +22,7 @@ namespace Representations
     struct Representation
     {
         uint8_t mId;
-    };
+    }  __attribute__((packed));
 
 #ifdef __cplusplus
 }; //of namespace

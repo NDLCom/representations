@@ -19,7 +19,7 @@ namespace Representations
         uint16_t angleB;
         uint16_t angleC;
         uint16_t angleD;
-    };
+    } __attribute__((packed));
 
 #ifdef __cplusplus
 }; //of namespace

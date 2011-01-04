@@ -18,7 +18,7 @@ namespace Representations
         int16_t accelX;
         int16_t accelY;
         int16_t accelZ;
-    };
+    } __attribute__((packed));
 
 #ifdef __cplusplus
 }; //of namespace

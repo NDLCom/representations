@@ -20,7 +20,7 @@ namespace Representations
         struct Representation mBase;
 
         uint16_t rawValues[REPRESENTATIONS_SENSOR_ARRAY_NUMSENSORS];
-    };
+    } __attribute__((packed));
 
 #ifdef __cplusplus
 }; //of namespace
