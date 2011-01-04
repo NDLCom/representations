@@ -15,6 +15,7 @@ static const struct RepresentationsNamesEntry sNames[] =
     {1, "Accelerometer"},
     {2, "SensorArray"},
     {3, "JointAngles"},
+    {4, "DebugMessage"},
 
     //end-of-list
     {-1,0},
