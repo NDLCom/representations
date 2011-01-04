@@ -46,6 +46,8 @@ uint8_t representationsNamesGetId(const char* name)
         }
         ++i;
     }
-    assert(! "could not find requested id");
+	#ifndef __AVR__
+	    assert(! "could not find requested id");
+	#endif
     return -1;
 }

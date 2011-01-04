@@ -1,8 +1,8 @@
 
 #defaults to native build
-TARGET?=$(shell gcc -dumpmachine)
+TARGET?=$(shell ${CC} -dumpmachine)
 
-#i586-mingw32msvc, x86_64-linux-gnu, arm-linux-gnu
+#i586-mingw32msvc, x86_64-linux-gnu, arm-linux-gnu, avr
 
 OBJS=build/${TARGET}/names.o
 
