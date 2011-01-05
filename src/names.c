@@ -12,10 +12,12 @@ static const struct RepresentationsNamesEntry sNames[] =
 
     //add your class name here (and increment id):
     {0, "Timestamp"},
-    {1, "Accelerometer"},
-    {2, "SensorArray"},
-    {3, "JointAngles"},
-    {4, "DebugMessage"},
+    {1, "AccelerometerData"},
+    {2, "AccelerometerConfig"},
+    {2, "AccelerometerCommand"},
+    {3, "SensorArray"},
+    {4, "JointAngles"},
+    {5, "DebugMessage"},
 
     //end-of-list
     {-1,0},

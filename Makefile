@@ -22,11 +22,11 @@ clean:
 doc:
 	doxygen doc/Doxyfile
 
-build/${TARGET}/%.o: src/%.c
+build/${TARGET}/%.o: src/%.c include/representations/*.h
 	@mkdir -p "build/${TARGET}"
 	${CC} ${CFLAGS} -c -o "$@" "$<"
 
-build/${TARGET}/%.o: src/%.cpp
+build/${TARGET}/%.o: src/%.cpp include/representations/*.h
 	@mkdir -p "build/${TARGET}"
 	${CXX} ${CFLAGS} ${CXXFLAGS} -c -o "$@" "$<"
 
