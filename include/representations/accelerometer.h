@@ -20,12 +20,6 @@ namespace Representations
         int16_t accelZ;
     } __attribute__((packed));
 
-    struct AccelerometerCommand
-    {
-        struct Representation mBase;
-        uint8_t command    
-    }
-
     struct AccelerometerConfig
     {
         /**
@@ -34,6 +28,7 @@ namespace Representations
          * exept FreeFall-Detection and DirectionDetetion...
          */
         struct Representation mBase;
+		uint8_t write;
         uint8_t WHO_AM_I;
         uint8_t OFFSET_X;
         uint8_t OFFSET_Y;
