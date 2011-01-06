@@ -6,7 +6,7 @@ struct RepresentationsNamesEntry {
     const char* name;
 };
 
-static const struct RepresentationsNamesEntry sNames[] =
+static const struct RepresentationsNamesEntry representations[] =
 {
     {-1, "###ERROR###"},
 
@@ -14,18 +14,34 @@ static const struct RepresentationsNamesEntry sNames[] =
     {0, "Timestamp"},
     {1, "AccelerometerData"},
     {2, "AccelerometerConfig"},
-    {2, "AccelerometerCommand"},
     {3, "SensorArray"},
     {4, "JointAngles"},
     {5, "DebugMessage"},
+    {6, "ThermometerDS18B20"},
 
     //end-of-list
     {-1,0},
 };
 
-const char* representationsNamesGetName(uint8_t id)
+
+static const struct RepresentationsNamesEntry devices[] =
 {
-    const struct RepresentationsNamesEntry* i = sNames;
+    {0x00, "###ERROR###"},
+    {0xfe, "BROADCAST"},
+    {0xff, "###INVALID###"},
+
+    //add your class name here (and increment id):
+    {0x01, "PC"},
+    {0x02, "SensorCrumb"},
+
+    //end-of-list
+    {0x00,0},
+};
+
+
+static inline const char* representationsNamesGetName(uint8_t id,
+                                                      const struct RepresentationsNamesEntry* i)
+{
     while(i->name)
     {
         if (i->id == id)
@@ -38,9 +54,8 @@ const char* representationsNamesGetName(uint8_t id)
 }
 
 
-uint8_t representationsNamesGetId(const char* name)
+static uint8_t representationsNamesGetId(const char* name, const struct RepresentationsNamesEntry* i)
 {
-    const struct RepresentationsNamesEntry* i = sNames;
     while(i->name)
     {
         if (strcmp(name, i->name) == 0)
@@ -49,8 +64,29 @@ uint8_t representationsNamesGetId(const char* name)
         }
         ++i;
     }
-	#ifndef __AVR__
-	    assert(! "could not find requested id");
-	#endif
+    #ifndef __AVR__
+    assert(! "could not find requested id");
+    #endif
     return -1;
+}
+
+
+const char* representationsNamesGetDeviceName(uint8_t id)
+{
+    return representationsNamesGetName(id, devices);
+}
+
+const char* representationsNamesGetRepresentationName(uint8_t id)
+{
+    return representationsNamesGetName(id, representations);
+}
+
+uint8_t representationsNamesGetDeviceId(const char* name)
+{
+    return representationsNamesGetId(name, devices);
+}
+
+uint8_t representationsNamesGetRepresentationId(const char* name)
+{
+    return representationsNamesGetId(name, representations);
 }

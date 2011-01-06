@@ -11,12 +11,22 @@ extern "C"
 /**
  * search for the id of the represenation by the (class-)name.
  */
-uint8_t representationsNamesGetId(const char* name);
+uint8_t representationsNamesGetRepresentationId(const char* name);
+
+/**
+ * search for the id(=address) of the device by the name.
+ */
+uint8_t representationsNamesGetDeviceId(const char* name);
 
 /**
  * get c-string of the (class-)name of a representation by it's id.
  */
-const char* representationsNamesGetName(uint8_t id);
+const char* representationsNamesGetRepresentationName(uint8_t id);
+
+/**
+ * get c-string of the device-name by it's id.
+ */
+const char* representationsNamesGetDeviceName(uint8_t id);
 
 #ifdef __cplusplus
 }; //of extern "C"
@@ -28,14 +38,24 @@ namespace Representations
     class Names
     {
     public:
-        static uint8_t getId(const char* name)
+        static uint8_t getRepresentationId(const char* name)
         {
-            return representationsNamesGetId(name);
+            return representationsNamesGetRepresentationId(name);
         }
 
-        static const char* getName(uint8_t id)
+        static uint8_t getDeviceId(const char* name)
         {
-            return representationsNamesGetName(id);
+            return representationsNamesGetDeviceId(name);
+        }
+
+        static const char* getRepresentationName(uint8_t id)
+        {
+            return representationsNamesGetRepresentationName(id);
+        }
+
+        static const char* getDeviceName(uint8_t id)
+        {
+            return representationsNamesGetDeviceName(id);
         }
     };
 }; //of namespace
