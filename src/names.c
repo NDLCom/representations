@@ -1,5 +1,6 @@
 #include "representations/names.h"
 #include <assert.h>
+#include <string.h>
 
 struct RepresentationsNamesEntry {
     uint8_t id;
