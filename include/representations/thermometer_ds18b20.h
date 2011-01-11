@@ -19,9 +19,9 @@ namespace Representations
 
         union {
             struct {
-                uint8_t crc;
-                uint8_t serial[6];
                 uint8_t family;
+                uint8_t serial[6];
+                uint8_t crc;
             }  __attribute__((packed)) fields;
             uint8_t raw[8];
         } __attribute__((packed)) rom;
