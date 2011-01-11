@@ -15,10 +15,14 @@ static const struct RepresentationsNamesEntry representations[] =
     {0, "Timestamp"},
     {1, "AccelerometerData"},
     {2, "AccelerometerConfig"},
-    {3, "SensorArray"},
-    {4, "JointAngles"},
-    {5, "DebugMessage"},
-    {6, "ThermometerDS18B20"},
+    {3, "SensorArray_Cmd"},
+    {4, "SensorArray_matrixData"},
+    {5, "SensorArray_vectorData"},
+    {6, "SensorArray_channelData"},
+    {7, "SensorArray_calibration"},
+    {8, "JointAngles"},
+    {9, "DebugMessage"},
+    {10, "ThermometerDS18B20"},
 
     //end-of-list
     {-1,0},
@@ -34,6 +38,7 @@ static const struct RepresentationsNamesEntry devices[] =
     //add your class name here (and increment id):
     {0x01, "PC"},
     {0x02, "SensorCrumb"},
+    {0x03, "7x7anadaq"},
 
     //end-of-list
     {0x00,0},

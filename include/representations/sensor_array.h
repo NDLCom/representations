@@ -4,55 +4,91 @@
 #include "representation.h"
 #include "stdint.h"
 
-#define REPRESENTATIONS_SENSOR_ARRAY_NUMSENSORS 64
+#define REPRESENTATIONS_SENSOR_ARRAY_VECTOR_LEN 14
+#define REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X 7
+#define REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y 7
+        //HW1: 14 channels in the moment MZ:...?
+#define REPRESENTATIONS_SENSOR_ARRAY_NUMMUXE 3
+        //HW1: 3 dedicated mux-devices
 
 #ifdef __cplusplus
 namespace Representations
 {
 #endif
-    struct SensorArray
+    /**
+     * @brief Used to send commands from a controller to the STM32.
+     * Contains a CMD-id plus a specific payload. both may be defined in the user code
+     */
+    struct SensorArray_cmd
     {
-        /**
-         * Sruct inheritance the c way: it is always possible to
-         * cast a struct Timestamp pointer to struct Representation pointer
-         * and access the members (base.mId).
-         */
         struct Representation mBase;
 
-        uint16_t rawValues[REPRESENTATIONS_SENSOR_ARRAY_NUMSENSORS];
+        uint8_t cmdId;                      // hex value representing a specific command to execute
+        union
+        {
+            uint32_t parameter;             // what should be done... to be encoded independently by the user in the code
+            uint8_t raw[4];             // what should be done... to be encoded independently by the user in the code
+        } __attribute__((packed)) data;
     } __attribute__((packed));
 
-    struct AnalogDAQRawInput
+    /**
+     * @brief This telegram contains the data of all possible channels.
+     * a complete measurement
+     */
+    struct SensorArray_matrixData
     {
-        /**
-         * Sruct inheritance the c way: it is always possible to
-         * cast a struct Timestamp pointer to struct Representation pointer
-         * and access the members (base.mId).
-         */
         struct Representation mBase;
 
-        uint8_t ChannelX;   // Analog inputs
-        uint8_t ChannelY;
-        uint8_t ChannelZ;   // Analog output
-        uint8_t Gain;
-        uint16_t OutputVoltage;
-        uint32_t Frequency;
+        uint32_t matrixVoltage_uV[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
+                                                // voltage measured in uV
+                                                // ATTENTION: in the moment one adc-digit is 5V/16Bit=76.3uV, and in ths 32bit expression
+                                                // this smallest number will be a 76, which introduces a static offset-error of -0.4%...
     } __attribute__((packed));
 
-    struct AnalogDAQRawOutput
+    /**
+     * @brief This telegram contains the data of all possible channels.
+     * a complete measurement
+     */
+    struct SensorArray_vectorData
     {
-        /**
-         * Sruct inheritance the c way: it is always possible to
-         * cast a struct Timestamp pointer to struct Representation pointer
-         * and access the members (base.mId).
-         */
         struct Representation mBase;
 
-        uint8_t ChannelX;   // Analog inputs
-        uint8_t ChannelY;
-        uint8_t ChannelZ;   // Analog output
-        uint16_t OutputVoltage;
-        int32_t MeasuredVoltage;    // Measured Voltage
+        uint32_t vectorVoltage_uV[REPRESENTATIONS_SENSOR_ARRAY_VECTOR_LEN];
+                                                // voltage measured in uV
+                                                // ATTENTION: in the moment one adc-digit is 5V/16Bit=76.3uV, and in ths 32bit expression
+                                                // this smallest number will be a 76, which introduces a static offset-error of -0.4%...
+    } __attribute__((packed));
+    /**
+     * @brief Contains the complete data of one specific channel.
+     * not all channels have always to be transmitted. this one contains also gain-data to be able to intepret it
+     */
+    struct SensorArray_channelData
+    {
+        struct Representation mBase;
+
+        uint8_t channelId_x;                    // which channel is measured (0-7)
+        uint8_t channelId_y;                    // which channel is measured (0-7)
+        uint8_t channelId_z;                    // which channel is measured (0-7)
+        uint8_t channelGain;                    // which instrument instrument amplifier gain was used for this specific measurement
+        int32_t channelVoltage_uV;              // measured voltage in uV TODO: warum signed?
+    } __attribute__((packed));
+
+    /**
+     * @brief Hardwaredependent data to be sent once by the STM32 after startup
+     * Represents all data which the Gui has to know to interpret the voltage measurements
+     */
+    struct SensorArray_calibration
+    {
+        struct Representation mBase;
+
+        uint32_t muxOffset_uV[REPRESENTATIONS_SENSOR_ARRAY_NUMMUXE];
+                                                // for all 3 muxes the voltage measured at zero (grounded) input
+        uint8_t occupationMask_x;               // which channels are populated by sensornodes (7 bit mask)
+        uint8_t occupationMask_y;               // which channels are populated by sensornodes (7 bit mask)
+        uint8_t occupationMask_z;               // which channels are populated by sensornodes (7 bit mask)
+        uint32_t itaRef_uV;                     // reference voltage for instrument amplifier (HW1: 2.5V)
+        uint32_t adcRef_uV;                     // reference voltage for analog to digital converter (HW1: 5V)
+        uint8_t adcRrange_bits;                 // range of analog to digital converter  in bits (HW1: 16bit)
     } __attribute__((packed));
 #ifdef __cplusplus
 }; //of namespace
