@@ -15,6 +15,7 @@ CFLAGS += -Isrc -Iinclude
 
 all: lib/${TARGET}/librepresentations.a
 
+distclean:
 clean:
 	-rm ${OBJS}
 	-rm lib/${TARGET}/librepresentations.a
