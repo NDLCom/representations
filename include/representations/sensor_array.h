@@ -88,7 +88,7 @@ namespace Representations
         uint8_t occupationMask_z;               // which channels are populated by sensornodes (7 bit mask)
         uint32_t itaRef_uV;                     // reference voltage for instrument amplifier (HW1: 2.5V)
         uint32_t adcRef_uV;                     // reference voltage for analog to digital converter (HW1: 5V)
-        uint8_t adcRrange_bits;                 // range of analog to digital converter  in bits (HW1: 16bit)
+        uint8_t adcRrange_bits;                 // resolution of analog to digital converter  in bits (HW1: 16bit)
     } __attribute__((packed));
 #ifdef __cplusplus
 }; //of namespace
