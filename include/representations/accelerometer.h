@@ -30,12 +30,12 @@ namespace Representations
         struct Representation mBase;
 		uint8_t write;
         uint8_t WHO_AM_I;
-        uint8_t OFFSET_X;
-        uint8_t OFFSET_Y;
-        uint8_t OFFSET_Z;
-        uint8_t GAIN_X;
-        uint8_t GAIN_Y;
-        uint8_t GAIN_Z;
+        int8_t OFFSET_X;
+        int8_t OFFSET_Y;
+        int8_t OFFSET_Z;
+        int8_t GAIN_X;
+        int8_t GAIN_Y;
+        int8_t GAIN_Z;
         uint8_t CTRL_REG1;
         uint8_t CTRL_REG2;
         uint8_t CTRL_REG3;
