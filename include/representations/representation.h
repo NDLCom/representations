@@ -11,6 +11,10 @@
 #include "stdint.h"
 
 #ifdef __cplusplus
+/**
+ * \namespace Representations
+ * \brief Common code for data storage shared by microcontroller and GUI programs.
+ */
 namespace Representations
 {
 #endif
