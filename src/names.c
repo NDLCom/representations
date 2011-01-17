@@ -23,6 +23,8 @@ static const struct RepresentationsNamesEntry representations[] =
     {8, "JointAngles"},
     {9, "DebugMessage"},
     {10, "ThermometerDS18B20"},
+    {100, "SCJoint_CommandValues"},
+    {101, "SCJoint_TelemetryValues"},
 
     //end-of-list
     {-1,0},
@@ -32,13 +34,17 @@ static const struct RepresentationsNamesEntry representations[] =
 static const struct RepresentationsNamesEntry devices[] =
 {
     {0x00, "###ERROR###"},
-    {0xfe, "BROADCAST"},
-    {0xff, "###INVALID###"},
+    {0xff, "BROADCAST"},
 
     //add your class name here (and increment id):
     {0x01, "PC"},
     {0x02, "SensorCrumb"},
     {0x03, "7x7anadaq"},
+    {0x10, "HipAbdAddActuator"},
+    {0x11, "HipRotActuator"},
+    {0x12, "HipFlexExtActuator"},
+    {0x13, "KneeActuator"},
+    {0x14, "AnkleActuator"},
 
     //end-of-list
     {0x00,0},
