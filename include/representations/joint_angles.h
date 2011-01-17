@@ -15,10 +15,13 @@ namespace Representations
          * and access the members (base.mId).
          */
         struct Representation mBase;
-        uint16_t angleA;
-        uint16_t angleB;
-        uint16_t angleC;
-        uint16_t angleD;
+
+        /**
+         * Rotation around x-Axis. -32767 to 32767: -Pi to Pi
+         */
+        int16_t rotX;
+        int16_t rotY;
+        int16_t rotZ;
     } __attribute__((packed));
 
 #ifdef __cplusplus
