@@ -23,6 +23,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {8, "JointAngles"},
     {9, "DebugMessage"},
     {10, "ThermometerDS18B20"},
+    {11, "ForceTorque"},
     {100, "SCJoint_CommandValues"},
     {101, "SCJoint_TelemetryValues"},
 
