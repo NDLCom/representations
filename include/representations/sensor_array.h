@@ -39,7 +39,7 @@ namespace Representations
     {
         struct Representation mBase;
 
-        int32_t matrixVoltage_uV[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
+        float matrixVoltage_uV[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
                                                 // voltage measured in uV
                                                 // ATTENTION: in the moment one adc-digit is 5V/16Bit=76.3uV, and in ths 32bit expression
                                                 // this smallest number will be a 76, which introduces a static offset-error of -0.4%...
