@@ -41,6 +41,7 @@ static const struct RepresentationsNamesEntry devices[] =
     {0x01, "PC"},
     {0x02, "SensorCrumb"},
     {0x03, "7x7anadaq"},
+    {0x04, "DMSBoard"},
     {0x10, "HipAbdAddActuator"},
     {0x11, "HipRotActuator"},
     {0x12, "HipFlexExtActuator"},

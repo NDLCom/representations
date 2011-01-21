@@ -15,12 +15,12 @@ namespace Representations
          * and access the members (base.mId).
          */
         struct Representation mBase;
-        int16_t forceX;
-        int16_t forceY;
-        int16_t forceZ;
-        int16_t torqueX;
-        int16_t torqueY;
-        int16_t torqueZ;
+        float forceX;
+        float forceY;
+        float forceZ;
+        float torqueX;
+        float torqueY;
+        float torqueZ;
     } __attribute__((packed));
 
 #ifdef __cplusplus
