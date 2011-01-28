@@ -24,6 +24,9 @@ static const struct RepresentationsNamesEntry representations[] =
     {9, "DebugMessage"},
     {10, "ThermometerDS18B20"},
     {11, "ForceTorque"},
+    {12, "DMSBoard_Command"},
+    {64, "ResetPosition"},
+    {80, "ServoSpine_Position"},
     {100, "SCJoint_CommandValues"},
     {101, "SCJoint_TelemetryValues"},
 
@@ -46,7 +49,9 @@ static const struct RepresentationsNamesEntry devices[] =
     {0x11, "HipRotActuator"},
     {0x12, "HipFlexExtActuator"},
     {0x13, "KneeActuator"},
-    {0x14, "AnkleActuator"},
+    {0x14, "AnkleActuator1"},
+    {0x15, "AnkleActuator2"},
+    {0x20, "ServoSpine"},
 
     //end-of-list
     {0x00,0},
