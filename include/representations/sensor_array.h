@@ -16,79 +16,110 @@ namespace Representations
 {
 #endif
     /**
-     * @brief Used to send commands from a controller to the STM32.
-     * Contains a CMD-id plus a specific payload. both may be defined in the user code
+     * \brief Used to send commands from a controller to the STM32.
+     * Contains a CMD-id plus a specific payload. Both may be defined in the
+     * user code.
      */
     struct SensorArray_cmd
     {
         struct Representation mBase;
 
-        uint8_t cmdId;                      // hex value representing a specific command to execute
+        /** Value representing a specific command to execute. */
+        uint8_t cmdId;
         union
         {
-            uint32_t parameter;             // what should be done... to be encoded independently by the user in the code
-            uint8_t raw[4];             // what should be done... to be encoded independently by the user in the code
+            /*
+             * what should be done... to be encoded independently by
+             * the user in the code
+             */
+            uint32_t parameter;
+            uint8_t raw[4];
         } __attribute__((packed)) data;
     } __attribute__((packed));
 
     /**
-     * @brief This telegram contains the data of all possible channels.
+     * \brief This telegram contains the data of all possible channels.
      * a complete measurement
      */
     struct SensorArray_matrixData
     {
         struct Representation mBase;
 
+        /**
+         * Voltage measured in uV.
+         * ATTENTION: in the moment one adc-digit is 5V/16Bit=76.3uV, and in
+         * this 32bit expression the smallest number will be a 76, which
+         * introduces a static offset-error of -0.4%...
+         */
         float matrixVoltage_uV[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
-                                                // voltage measured in uV
-                                                // ATTENTION: in the moment one adc-digit is 5V/16Bit=76.3uV, and in ths 32bit expression
-                                                // this smallest number will be a 76, which introduces a static offset-error of -0.4%...
+
     } __attribute__((packed));
 
     /**
-     * @brief This telegram contains the data of all possible channels.
+     * \brief This telegram contains the data of all possible channels.
      * a complete measurement
      */
     struct SensorArray_vectorData
     {
         struct Representation mBase;
 
+        /**
+         * \brief Voltage measured in uV.
+         * ATTENTION: in the moment one adc-digit is 5V/16Bit=76.3uV, and in
+         * this 32bit expression the smallest number will be a 76, which
+         * introduces a static offset-error of -0.4%...
+         */
         int32_t vectorVoltage_uV[REPRESENTATIONS_SENSOR_ARRAY_VECTOR_LEN];
-                                                // voltage measured in uV
-                                                // ATTENTION: in the moment one adc-digit is 5V/16Bit=76.3uV, and in ths 32bit expression
-                                                // this smallest number will be a 76, which introduces a static offset-error of -0.4%...
+
     } __attribute__((packed));
+
     /**
-     * @brief Contains the complete data of one specific channel.
-     * not all channels have always to be transmitted. this one contains also gain-data to be able to intepret it
+     * \brief Contains the complete data of one specific channel.
+     * Vot all channels have always to be transmitted. This one contains also
+     * gain-data to be able to intepret it.
      */
     struct SensorArray_channelData
     {
         struct Representation mBase;
 
-        uint8_t channelId_x;                    // which channel is measured (0-7)
-        uint8_t channelId_y;                    // which channel is measured (0-7)
-        uint8_t channelId_z;                    // which channel is measured (0-7)
-        uint8_t channelGain;                    // which instrument instrument amplifier gain was used for this specific measurement
-        int32_t channelVoltage_uV;              // measured voltage in uV TODO: warum signed?
+        /** which channel is measured (0-7). */
+        uint8_t channelId_x;
+        /** which channel is measured (0-7). */
+        uint8_t channelId_y;
+        /** which channel is measured (0-7). */
+        uint8_t channelId_z;
+        /**
+         * Which instrument instrument amplifier gain was used for this
+         * specific measurement.
+         */
+        uint8_t channelGain;
+        /** Measured voltage in uV TODO: warum signed? */
+        int32_t channelVoltage_uV;
     } __attribute__((packed));
 
     /**
-     * @brief Hardwaredependent data to be sent once by the STM32 after startup
-     * Represents all data which the Gui has to know to interpret the voltage measurements
+     * \brief Hardwaredependent data to be sent once by the STM32 after startup.
+     * Represents all data which the Gui has to know to interpret the
+     * voltage measurements.
      */
     struct SensorArray_calibration
     {
         struct Representation mBase;
 
+        /** For all 3 muxes the voltage measured at zero (grounded) input. */
         uint32_t muxOffset_uV[REPRESENTATIONS_SENSOR_ARRAY_NUMMUXE];
-                                                // for all 3 muxes the voltage measured at zero (grounded) input
-        uint8_t occupationMask_x;               // which channels are populated by sensornodes (7 bit mask)
-        uint8_t occupationMask_y;               // which channels are populated by sensornodes (7 bit mask)
-        uint8_t occupationMask_z;               // which channels are populated by sensornodes (7 bit mask)
-        uint32_t itaRef_uV;                     // reference voltage for instrument amplifier (HW1: 2.5V)
-        uint32_t adcRef_uV;                     // reference voltage for analog to digital converter (HW1: 5V)
-        uint8_t adcRrange_bits;                 // resolution of analog to digital converter  in bits (HW1: 16bit)
+        /** Which channels are populated by sensornodes (7 bit mask). */
+        uint8_t occupationMask_x;
+        /** Which channels are populated by sensornodes (7 bit mask). */
+        uint8_t occupationMask_y;
+        /** Which channels are populated by sensornodes (7 bit mask). */
+        uint8_t occupationMask_z;
+        /** Reference voltage for instrument amplifier (HW1: 2.5V). */
+        uint32_t itaRef_uV;
+        /** Reference voltage for analog to digital converter (HW1: 5V). */
+        uint32_t adcRef_uV;
+        /** resolution of analog to digital converter  in bits (HW1: 16bit). */
+        uint8_t adcRrange_bits;
     } __attribute__((packed));
 #ifdef __cplusplus
 }; //of namespace
