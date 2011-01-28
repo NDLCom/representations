@@ -8,7 +8,17 @@
 namespace Representations
 {
 #endif
-    struct ThermometerDS18B20
+
+    struct TemperatureTC77
+    {
+        struct Representation mBase;
+
+        uint16_t thermometerId;
+        int16_t temperature_centiCelsius;
+
+    } __attribute__((packed));
+
+    struct TemperatureDS18B20
     {
         /**
          * Sruct inheritance the c way: it is always possible to
