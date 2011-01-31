@@ -25,6 +25,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {12, "DMSBoard_Command"},
     {13, "ThermometerDS18B20"},
     {14, "Temperature"},
+    {15, "DmsRaw"},
     {64, "ResetPosition"},
     {80, "ServoSpine_Position"},
     {100, "SCJoint_CommandValues"},
