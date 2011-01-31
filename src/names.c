@@ -9,10 +9,9 @@ struct RepresentationsNamesEntry {
 
 static const struct RepresentationsNamesEntry representations[] =
 {
-    {-1, "###ERROR###"},
+    {0, "###ERROR###"},
 
     //add your class name here (and increment id):
-    {0, "Timestamp"},
     {1, "AccelerometerData"},
     {2, "AccelerometerConfig"},
     {3, "SensorArray_Cmd"},
@@ -32,7 +31,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {101, "SCJoint_TelemetryValues"},
 
     //end-of-list
-    {-1,0},
+    {0,0}
 };
 
 
@@ -84,10 +83,7 @@ static uint8_t representationsNamesGetId(const char* name, const struct Represen
         }
         ++i;
     }
-    #ifndef __AVR__
-    assert(! "could not find requested id");
-    #endif
-    return -1;
+    return 0;
 }
 
 
