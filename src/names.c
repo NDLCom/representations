@@ -26,6 +26,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {13, "ThermometerDS18B20"},
     {14, "Temperature"},
     {15, "DmsRaw"},
+    {16, "SensorArray_thresholdedMatrixData"},
     {64, "ResetPosition"},
     {80, "ServoSpine_Position"},
     {100, "SCJoint_CommandValues"},

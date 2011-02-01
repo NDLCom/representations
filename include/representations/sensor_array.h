@@ -57,6 +57,26 @@ namespace Representations
 
     /**
      * \brief This telegram contains the data of all possible channels.
+     * Thresholded raw-values.
+     */
+    struct SensorArray_matrixFilteredData
+    {
+        struct Representation mBase;
+
+        /**
+         * Bit 1: threshold
+         * Bit 2: low pass
+         */
+        uint8_t mode;
+        /**
+         * Filtered data.
+         */
+        float matrix[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
+
+    } __attribute__((packed));
+
+    /**
+     * \brief This telegram contains the data of all possible channels.
      * a complete measurement
      */
     struct SensorArray_vectorData
