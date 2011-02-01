@@ -21,6 +21,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {7, "SensorArray_calibration"},
     {8, "JointAngles"},
     {9, "DebugMessage"},
+    {10, "DistanceSI1120"},
     {11, "ForceTorque"},
     {12, "DMSBoard_Command"},
     {13, "ThermometerDS18B20"},
