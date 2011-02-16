@@ -10,6 +10,28 @@
         //HW1: 14 channels in the moment MZ:...?
 #define REPRESENTATIONS_SENSOR_ARRAY_NUMMUXE 3
         //HW1: 3 dedicated mux-devices
+/**
+ * @brief Defines used by USER and uC to adjust state and behaviour of existing jobs
+ */
+#define CMD_JOBMANAGER              0           /**< cmdId for Job Manager running on the anadaq uC*/
+
+#define CMD_JOBMANAGER_JOBMASK      0xFFF00000  /**< mask to be used with parameter to get job selection mask*/
+#define CMD_JOBMANAGER_HEARTBEAT    0x80000000  /**< mask for the heartbeat job (if bit is set, job will be enabled. it will be disabled otherwise)*/
+#define CMD_JOBMANAGER_SELF         0x40000000
+#define CMD_JOBMANAGER_SAMPLE       0x20000000
+#define CMD_JOBMANAGER_CONDUCTANCE  0x10000000
+#define CMD_JOBMANAGER_DACOUTPUT    0x08000000  /**< not really a job, but for setting DAC1 Output voltage*/
+
+#define CMD_JOBMANAGER_PARAMMASK    0x000FFFFF  /**< mask to be used to get parameters for a specific job (this will only work if ONE bit is set in job mask)*/
+#define CMD_JOBMANAGER_CHXMASK      0x00070000  /**< parameters for continuous sampling (e.g. CHannelX = 0-7)*/
+#define CMD_JOBMANAGER_CHYMASK      0x00007000
+#define CMD_JOBMANAGER_CHZMASK      0x00000700
+#define CMD_JOBMANAGER_GAINMASK     0x00000030  /**< gain selection: 1,10,100,1000*/
+#define CMD_JOBMANAGER_SRMASK       0x0000000F  /**< sample rate selection*/
+#define CMD_JOBMANAGER_SRFACT       10          /**< in 1/10 ms => 1 ms between samples => 0.5, 1, ... , 15 ms selectable*/
+#define CMD_JOBMANAGER_FAST         0x10000001  /**< fast mode for sensor array readout => c.a. 100Hz*/
+#define CMD_JOBMANAGER_SLOW         0x10000000  /**< slow mode for sensor array readout => c.a. 50Hz*/
+#define CMD_JOBMANAGER_VOLTAGEMASK  0x00000FFF  /**< mask for the 12 Bit DAC Voltage*/   
 
 #ifdef __cplusplus
 namespace Representations
