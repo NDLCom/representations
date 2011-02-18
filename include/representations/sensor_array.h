@@ -21,6 +21,7 @@
 #define CMD_JOBMANAGER_SAMPLE       0x20000000
 #define CMD_JOBMANAGER_CONDUCTANCE  0x10000000
 #define CMD_JOBMANAGER_DACOUTPUT    0x08000000  /**< not really a job, but for setting DAC1 Output voltage*/
+#define CMD_JOBMANAGER_DRIFTCOMP    0x04000000
 
 #define CMD_JOBMANAGER_PARAMMASK    0x000FFFFF  /**< mask to be used to get parameters for a specific job (this will only work if ONE bit is set in job mask)*/
 #define CMD_JOBMANAGER_CHXMASK      0x00070000  /**< parameters for continuous sampling (e.g. CHannelX = 0-7)*/
@@ -31,7 +32,7 @@
 #define CMD_JOBMANAGER_SRFACT       10          /**< in 1/10 ms => 1 ms between samples => 0.5, 1, ... , 15 ms selectable*/
 #define CMD_JOBMANAGER_FAST         0x10000001  /**< fast mode for sensor array readout => c.a. 100Hz*/
 #define CMD_JOBMANAGER_SLOW         0x10000000  /**< slow mode for sensor array readout => c.a. 50Hz*/
-#define CMD_JOBMANAGER_VOLTAGEMASK  0x00000FFF  /**< mask for the 12 Bit DAC Voltage*/   
+#define CMD_JOBMANAGER_VOLTAGEMASK  0x0000FFFF  /**< mask for the 12 Bit DAC Voltage*/   
 
 #ifdef __cplusplus
 namespace Representations
