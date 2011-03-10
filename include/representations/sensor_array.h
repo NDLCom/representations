@@ -69,12 +69,9 @@ namespace Representations
         struct Representation mBase;
 
         /**
-         * Voltage measured in uV.
-         * ATTENTION: in the moment one adc-digit is 5V/16Bit=76.3uV, and in
-         * this 32bit expression the smallest number will be a 76, which
-         * introduces a static offset-error of -0.4%...
+         * Entries are conductances in arbitrary units.
          */
-        float matrixVoltage_uV[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
+        int32_t matrix[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
 
     } __attribute__((packed));
 
@@ -94,7 +91,7 @@ namespace Representations
         /**
          * Filtered data.
          */
-        float matrix[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
+        int32_t matrix[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
 
     } __attribute__((packed));
 

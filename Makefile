@@ -8,9 +8,6 @@ OBJS=build/${TARGET}/names.o
 
 LIB=lib/${TARGET}/librepresentations.a
 
-CXXFLAGS += -std=c++0x
-CFLAGS += -Isrc -Iinclude 
-
 .PHONY: doc
 
 all: lib/${TARGET}/librepresentations.a
@@ -25,11 +22,11 @@ doc:
 
 build/${TARGET}/%.o: src/%.c include/representations/*.h
 	@mkdir -p "build/${TARGET}"
-	${CC} ${CFLAGS} -c -o "$@" "$<"
+	${CC} ${CFLAGS} -Isrc -Iinclude -c -o "$@" "$<"
 
 build/${TARGET}/%.o: src/%.cpp include/representations/*.h
 	@mkdir -p "build/${TARGET}"
-	${CXX} ${CFLAGS} ${CXXFLAGS} -c -o "$@" "$<"
+	${CXX} ${CFLAGS} -Isrc -Iinclude -c -o "$@" "$<"
 
 ${LIB}: ${OBJS}
 	@mkdir -p "lib/${TARGET}"
