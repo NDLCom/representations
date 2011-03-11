@@ -32,6 +32,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {80, "ServoSpine_Position"},
     {100, "SCJoint_CommandValues"},
     {101, "SCJoint_TelemetryValues"},
+    {102, "TelemetryValues_2x"},
 
     //end-of-list
     {0,0}
