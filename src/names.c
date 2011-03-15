@@ -7,44 +7,62 @@ struct RepresentationsNamesEntry {
     const char* name;
 };
 
+/**
+ * The IDs of message types (first byte in the payload).
+ */
 static const struct RepresentationsNamesEntry representations[] =
 {
     {0, "###ERROR###"},
 
-    //add your class name here (and increment id):
-    {1, "AccelerometerData"},
-    {2, "AccelerometerConfig"},
-    {3, "SensorArray_Cmd"},
-    {4, "SensorArray_matrixData"},
-    {5, "SensorArray_vectorData"},
-    {6, "SensorArray_channelData"},
-    {7, "SensorArray_calibration"},
-    {8, "JointAngles"},
-    {9, "DebugMessage"},
-    {10, "DistanceSI1120"},
-    {11, "ForceTorque"},
-    {12, "DMSBoard_Command"},
-    {13, "ThermometerDS18B20"},
-    {14, "Temperature"},
-    {15, "DmsRaw"},
-    {16, "SensorArray_thresholdedMatrixData"},
+    // add your class name here (and increment id):
+    // --------------------------------------------
+
+    // first IDs are reserved for special commands
+    {1, "RESET"},  // reset the device
+    {2, "STOP"},   // stop the device (e.g. motion and sending of data) and
+                   // ignore all commands until the RESUME command is received
+    {3, "RESUME"}, // resume processing - new(!) commands will now be
+                   // processed again (no old buffered commands !)
+
+    {11, "AccelerometerData"},
+    {12, "AccelerometerConfig"},
+    {13, "SensorArray_Cmd"},
+    {14, "SensorArray_matrixData"},
+    {15, "SensorArray_vectorData"},
+    {16, "SensorArray_channelData"},
+    {17, "SensorArray_calibration"},
+    {18, "JointAngles"},
+    {19, "DebugMessage"},
+    {20, "DistanceSI1120"},
+    {21, "ForceTorque"},
+    {22, "DMSBoard_Command"},
+    {23, "ThermometerDS18B20"},
+    {24, "Temperature"},
+    {25, "DmsRaw"},
+    {26, "SensorArray_thresholdedMatrixData"},
+
+    // actuator messages
     {64, "ResetPosition"},
     {80, "ServoSpine_Position"},
     {100, "SCJoint_CommandValues"},
     {101, "SCJoint_TelemetryValues"},
     {102, "TelemetryValues_2x"},
 
-    //end-of-list
+    // end-of-list
     {0,0}
 };
 
-
+/**
+ * IDs of single components as well as the broadcast ID
+ * (receiver and sender IDs).
+ */
 static const struct RepresentationsNamesEntry devices[] =
 {
     {0x00, "###ERROR###"},
     {0xff, "BROADCAST"},
 
-    //add your class name here (and increment id):
+    // add your class name here (and increment id):
+    // --------------------------------------------
     {0x01, "PC"},
     {0x02, "SensorCrumb"},
     {0x03, "7x7anadaq"},
@@ -57,7 +75,7 @@ static const struct RepresentationsNamesEntry devices[] =
     {0x15, "AnkleActuator2"},
     {0x20, "ServoSpine"},
 
-    //end-of-list
+    // end-of-list
     {0x00,0},
 };
 
