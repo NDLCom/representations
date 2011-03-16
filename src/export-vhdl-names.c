@@ -18,7 +18,9 @@ void outputConstantsList(const char* title, const char* prefix, const char*(quer
 
 int main(int argc, char* argv[])
 {
-    printf("-- GENERATED FILE. DO NOT MODIFY, CHANGES WILL BE LOST!\n\n"
+    printf("-- GENERATED FILE. DO NOT MODIFY, CHANGES WILL BE LOST!\n"
+           "library IEEE;\n"
+           "use IEEE.STD_LOGIC_1164.ALL;\n\n"
            "package representations is\n");
     outputConstantsList("List of device identifiers",
                     "Device_Id_",
