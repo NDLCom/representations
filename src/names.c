@@ -62,6 +62,7 @@ static const struct RepresentationsNamesEntry devices[] =
     {0xff, "BROADCAST"},
 
     // add your class name here (and increment id):
+    // first segment (0-127): iStruct
     // --------------------------------------------
     {0x01, "PC"},
     {0x02, "SensorCrumb"},
@@ -75,7 +76,11 @@ static const struct RepresentationsNamesEntry devices[] =
     {0x15, "AnkleActuator2"},
     {0x20, "ServoSpine"},
 
-    // end-of-list
+    // second segment (128-255): SeeGrip
+    // --------------------------------------------
+    {0x81, "CAM_TCM8230MD"},
+
+    //end-of-list
     {0x00,0},
 };
 
