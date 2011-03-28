@@ -30,9 +30,8 @@ typedef union
 
 /* used in ValueSet.mFlags to request an acknowledgement. */
 #define REPRESENTATIONS_REGISTER_FLAG_ACK                    1
-/* used in ValueRequest.mFlags to request human-
- * readable information about register. */
-#define REPRESENTATIONS_REGISTER_FLAG_ACK                    2
+/* used in ValueRequest.mFlags to also request a RegisterDescription
+#define REPRESENTATIONS_REGISTER_FLAG_DESCRIPTION            2
 /* used in ValueResponse if the response was generated
  * using the delay in ValueRequest. */
 #define REPRESENTATIONS_REGISTER_FLAG_REPEAT                 4
@@ -53,6 +52,7 @@ struct RepresentationsRegisterValueSet
     struct Representation mBase;
     representationsRegisterId_t mRegisterId;
     uint8_t mFlags;
+    uint8_t mType;
     representationsRegisterValue_t mValue;
 
 } __attribute__((packed));
@@ -63,11 +63,12 @@ struct RepresentationsRegisterValueResponse
     struct Representation mBase;
     representationsRegisterId_t mRegisterId;
     uint16_r mResponseToPacketCounter; //packet counter of ValueRequest/ValueSet
+    uint8_t mType;
     representationsRegisterValue_t mValue;
 } __attribute__((packed));
 
 /* response of device under test after receiving a RegisterValueQuery */
-struct RepresentationsRegisterTxtResponse
+struct RepresentationsRegisterDescription
 {
     struct Representation mBase;
     representationsRegisterId_t mRegisterId;
