@@ -44,9 +44,9 @@ static const struct RepresentationsNamesEntry representations[] =
     // actuator messages
     {64, "ResetPosition"},
     {80, "ServoSpine_Position"},
-    {100, "SCJoint_CommandValues"},
-    {101, "SCJoint_TelemetryValues"},
-    {102, "TelemetryValues_2x"},
+    {100, "Actuator_CommandValues"},
+    {101, "BLDCJoint_TelemetryValues"},
+    {102, "AnkleJoint_TelemetryValues"},
 
     // end-of-list
     {0,0}
@@ -68,10 +68,10 @@ static const struct RepresentationsNamesEntry devices[] =
     {0x02, "SensorCrumb"},
     {0x03, "7x7anadaq"},
     {0x04, "DMSBoard"},
-    {0x10, "HipAbdAddActuator"},
-    {0x11, "HipRotActuator"},
-    {0x12, "HipFlexExtActuator"},
-    {0x13, "KneeActuator"},
+    {0x10, "HipPitchMotor"},
+    {0x11, "HipYawMotor"},
+    {0x12, "HipRollMotor"},
+    {0x13, "KneeMotor"},
     {0x14, "AnkleActuator1"},
     {0x15, "AnkleActuator2"},
     {0x20, "ServoSpine"},
