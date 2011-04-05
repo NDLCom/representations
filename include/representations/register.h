@@ -84,6 +84,7 @@ namespace Representations
     typedef struct RepresentationsRegisterValueQuery RegisterValueQuery;
     typedef struct RepresentationsRegisterValueQuery RegisterValueSet;
     typedef struct RepresentationsRegisterValueResponse RegisterValueResponse;
+    typedef struct RepresentationsRegisterDescription RegisterDescription;
 }; //of namespace
 #endif
 
