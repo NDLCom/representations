@@ -33,22 +33,11 @@ typedef union
     double doubleFloat;
 } RegisterValue;
 
-/* used in ValueSet.mFlags to request an acknowledgement. */
-#define REPRESENTATIONS_REGISTER_FLAG_ACK                    1
-/* used in ValueRequest.mFlags to also request a RegisterDescription */
-#define REPRESENTATIONS_REGISTER_FLAG_DESCRIPTION            2
-/* used in ValueResponse if the response was generated
- * using the delay in ValueRequest. */
-#define REPRESENTATIONS_REGISTER_FLAG_REPEAT                 4
-
 /* sent from the gui to the device under test */
-struct RegisterQuery
+struct RegisterValueQuery
 {
     struct Representation mBase;
     RegisterId mRegisterId;
-    uint8_t mFlags;
-    /* if not 0, transmit value again after _ milliseconds. */
-    uint16_t valueLoopDelay;
 } __attribute__((packed));
 
 /* sent from the gui to the device under test */
@@ -56,7 +45,6 @@ struct RegisterValueSet
 {
     struct Representation mBase;
     RegisterId mRegisterId;
-    uint8_t mFlags;
     uint8_t mType;
     RegisterValue mValue;
 } __attribute__((packed));
@@ -66,13 +54,19 @@ struct RegisterValueResponse
 {
     struct Representation mBase;
     RegisterId mRegisterId;
-    uint16_t mResponseToPacketCounter; //packet counter of ValueRequest/ValueSet
     uint8_t mType;
     RegisterValue mValue;
 } __attribute__((packed));
 
-/* response of device under test after receiving a RegisterValueQuery */
-struct RegisterDescription
+/* response of device under test after receiving a RegisterDescriptionQuery */
+struct RegisterDescriptionQuery
+{
+    struct Representation mBase;
+    RegisterId mRegisterId;
+} __attribute__((packed));
+
+/* response of device under test after receiving a RegisterDescriptionQuery */
+struct RegisterDescriptionResponse
 {
     struct Representation mBase;
     RegisterId mRegisterId;
