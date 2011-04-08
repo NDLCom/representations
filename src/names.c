@@ -40,6 +40,10 @@ static const struct RepresentationsNamesEntry representations[] =
     {24, "Temperature"},
     {25, "DmsRaw"},
     {26, "SensorArray_thresholdedMatrixData"},
+    {27, "RegisterQuery"},
+    {28, "RegisterValueSet"},
+    {29, "RegisterValueResponse"},
+    {30, "RegisterDescription"},
 
     // actuator messages
     {64, "ResetPosition"},
