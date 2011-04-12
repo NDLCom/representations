@@ -41,7 +41,7 @@ struct RegisterValueQuery
 } __attribute__((packed));
 
 /* sent from the gui to the device under test */
-struct RegisterValueSet
+struct RegisterValueWrite
 {
     struct Representation mBase;
     RegisterId mRegisterId;

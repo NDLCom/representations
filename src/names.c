@@ -41,15 +41,13 @@ static const struct RepresentationsNamesEntry representations[] =
     {25, "DmsRaw"},
     {26, "SensorArray_thresholdedMatrixData"},
     {27, "RegisterValueQuery"},
-    {28, "RegisterValueSet"},
+    {28, "RegisterValueWrite"},
     {29, "RegisterValueResponse"},
     {30, "RegisterDescriptionQuery"},
     {31, "RegisterDescriptionResponse"},
 
     // actuator messages
-    {64, "ResetPosition"},
     {80, "ServoSpine_Position"},
-    {100, "Actuator_CommandValues"},
     {101, "BLDCJoint_TelemetryValues"},
     {102, "AnkleJoint_TelemetryValues"},
 
