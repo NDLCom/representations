@@ -30,7 +30,7 @@ doc:
 # to build native lib.
 ifneq ($(TARGET),$(HOST))
 $(HOSTLIB):
-	$(MAKE) CC=$(HOSTCC) AR=$(HOSTAR) $(HOSTLIB)
+	$(MAKE) CC=$(HOSTCC) CFLAGS="" AR=$(HOSTAR) $(HOSTLIB)
 endif
 
 # compile an export program using the library
