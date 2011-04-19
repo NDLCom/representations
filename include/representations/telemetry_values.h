@@ -1,5 +1,5 @@
-#ifndef _ANKLEJOINTTELEMETRYVALUES_H_
-#define _ANKLEJOINTTELEMETRYVALUES_H_
+#ifndef _TELEMETRYVALUES_H_
+#define _TELEMETRYVALUES_H_
 
 #include "representation.h"
 
@@ -7,7 +7,7 @@
 namespace Representations
 {
 #endif
-    struct AnkleJoint_TelemetryValues
+    struct TelemetryValues
     {
         /**
          * Sruct inheritance the c way: it is always possible to
@@ -35,26 +35,10 @@ namespace Representations
         int16_t value13;
         int16_t value14;
         int16_t value15;
-        int16_t value16;
-        int16_t value17;
-        int16_t value18;
-        int16_t value19;
-        int16_t value20;
-        int16_t value21;
-        int16_t value22;
-        int16_t value23;
-        int16_t value24;
-        int16_t value25;
-        int16_t value26;
-        int16_t value27;
-        int16_t value28;
-        int16_t value29;
-        int16_t value30;
-        int16_t value31;
     } __attribute__((packed));
 
 #ifdef __cplusplus
 }; //of namespace
 #endif
 
-#endif //_ANKLEJOINTTELEMETRYVALUES_H_
+#endif //_TELEMETRYVALUES_H_
