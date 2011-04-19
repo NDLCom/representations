@@ -44,6 +44,9 @@ const char* representationsNamesGetDeviceName(uint8_t id);
 #ifdef __cplusplus
 namespace Representations
 {
+    /**
+     * Class with functions for name-id mapping.
+     */
     class Names
     {
     public:
