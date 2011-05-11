@@ -77,6 +77,8 @@ static const struct RepresentationsNamesEntry devices[] =
     {0x14, "AnkleActuator1"},
     {0x15, "AnkleActuator2"},
     {0x20, "ServoSpine"},
+    {0x21, "DevelMotor1"},
+    {0x22, "DevelMotor2"},
 
     // second segment (128-255): SeeGrip
     // --------------------------------------------
