@@ -45,6 +45,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {29, "RegisterValueResponse"},
     {30, "RegisterDescriptionQuery"},
     {31, "RegisterDescriptionResponse"},
+    {32, "DMSDACValues"},
 
     // actuator messages
     {80, "ServoSpine_Position"},
