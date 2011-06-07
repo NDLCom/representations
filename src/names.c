@@ -46,6 +46,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {30, "RegisterDescriptionQuery"},
     {31, "RegisterDescriptionResponse"},
     {32, "DMSDACValues"},
+    {33, "AngularOffsetRequest"},
 
     // actuator messages
     {80, "ServoSpine_Position"},
@@ -65,7 +66,7 @@ static const struct RepresentationsNamesEntry devices[] =
     {0xff, "BROADCAST"},
 
     // add your class name here (and increment id):
-    // first segment (0-127): iStruct
+    // first segment (1-127): iStruct
     // --------------------------------------------
     {0x01, "PC"},
     {0x02, "SensorCrumb"},
@@ -81,7 +82,7 @@ static const struct RepresentationsNamesEntry devices[] =
     {0x21, "DevelMotor1"},
     {0x22, "DevelMotor2"},
 
-    // second segment (128-255): SeeGrip
+    // second segment (128-254): SeeGrip
     // --------------------------------------------
     {0x81, "CAM_TCM8230MD"},
 
