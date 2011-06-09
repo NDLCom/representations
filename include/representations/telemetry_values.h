@@ -16,9 +16,6 @@ namespace Representations
          */
         struct Representation mBase;
 
-        /**
-         * Rotation around x-Axis. -32767 to 32767: -Pi to Pi
-         */
         int16_t value0;
         int16_t value1;
         int16_t value2;
@@ -35,6 +32,22 @@ namespace Representations
         int16_t value13;
         int16_t value14;
         int16_t value15;
+        int16_t value16;
+        int16_t value17;
+        int16_t value18;
+        int16_t value19;
+        int16_t value20;
+        int16_t value21;
+        int16_t value22;
+        int16_t value23;
+        int16_t value24;
+        int16_t value25;
+        int16_t value26;
+        int16_t value27;
+        int16_t value28;
+        int16_t value29;
+        int16_t value30;
+        int16_t value31;
     } __attribute__((packed));
 
 #ifdef __cplusplus
