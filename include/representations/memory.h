@@ -1,0 +1,54 @@
+/**
+ * @file lib/representations/include/representations/memory.h
+ *
+ * @brief Protocol definitions for memory read/write access.
+ *
+ * @author Tobias Stark (tobias.stark@dfki.de)
+ * @date 2011-06-14
+ */
+#ifndef _LIB_REPRESENTATIONS_MEMORY_H
+#define _LIB_REPRESENTATIONS_MEMORY_H
+
+#include "representation.h"
+
+#ifdef __cplusplus
+namespace Representations
+{
+#endif
+
+    /* read request sent from the gui to the target */
+    struct MemoryRead
+    {
+        struct Representation mBase;
+
+        uint16_t start;
+        uint16_t length;
+    } __attribute__((packed));
+
+    /* answer of a MemoryRead request from the target to the gui */
+    struct MemoryData
+    {
+        struct Representation mBase;
+
+        uint16_t start;
+        uint16_t length;
+
+        /* memory is appended here to allow a dynamic size */
+    } __attribute__((packed));
+
+    /* write request sent from the gui to the target */
+    struct MemoryWrite
+    {
+        struct Representation mBase;
+
+        uint16_t start;
+        uint16_t length;
+
+        /* memory is appended here to allow a dynamic size */        
+    } __attribute__((packed));
+
+#ifdef __cplusplus
+}; //of namespace
+#endif
+
+#endif //of guard
