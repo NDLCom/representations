@@ -33,7 +33,8 @@ namespace Representations
         uint16_t start;
         uint16_t length;
 
-        /* memory is appended here to allow a dynamic size */
+        /* maximal data length could be 255-5=250 bytes */
+        uint8_t data[250];
     } __attribute__((packed));
 
     /* write request sent from the gui to the target */
@@ -44,7 +45,8 @@ namespace Representations
         uint16_t start;
         uint16_t length;
 
-        /* memory is appended here to allow a dynamic size */        
+        /* maximal data length could be 255-5=250 bytes */
+        uint8_t data[250];
     } __attribute__((packed));
 
 #ifdef __cplusplus

@@ -9,14 +9,8 @@ namespace Representations
 #endif
     struct RawData
     {
-        /**
-         * Sruct inheritance the c way: it is always possible to
-         * cast a struct Timestamp pointer to struct Representation pointer
-         * and access the members (base.mId).
-         */
-        //struct Representation mBase;
-
-        uint8_t data[256];
+        /* maximal data length could be 255 bytes */
+        uint8_t data[255];
     } __attribute__((packed));
 
 #ifdef __cplusplus
