@@ -51,6 +51,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {35, "MemoryData"},
     {36, "MemoryWrite"},
     {37, "DMSBoardConfig"},
+    {38, "DMSBoardConfigQuery"},
 
     // actuator messages
     {80, "ServoSpine_Position"},
