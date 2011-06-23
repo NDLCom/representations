@@ -12,6 +12,8 @@ LIB=lib/$(TARGET)/librepresentations.a
 
 INCLUDES += -Isrc -Iinclude 
 
+REPRESENTATIONS_CFLAGS := -fPIC
+
 EXPORT_NAMES_VHD = lib/vhdl/names.vhd
 
 .PHONY: doc
@@ -44,7 +46,7 @@ $(EXPORT_NAMES_VHD): build/$(HOST)/export-vhdl-names
 
 build/${TARGET}/%.o: src/%.c
 	@mkdir -p "build/${TARGET}"
-	$(CC) $(INCLUDES) ${CFLAGS} -c -o "$@" "$<"
+	$(CC) $(INCLUDES) ${CFLAGS} ${REPRESENTATIONS_CFLAGS} -c -o "$@" "$<"
 
 ${LIB}: ${OBJS}
 	@mkdir -p "lib/${TARGET}"
