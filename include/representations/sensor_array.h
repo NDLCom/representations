@@ -13,33 +13,33 @@
 /**
  * @brief Defines used by USER and uC to adjust state and behaviour of existing jobs
  */
-#define CMD_JOBMANAGER              0           /**< cmdId for Job Manager running on the anadaq uC*/
-
-#define CMD_JOBMANAGER_JOBMASK      0xFFF00000  /**< mask to be used with parameter to get job selection mask*/
+#define CMD_JOBMANAGER_JOBMASK      0xFF000000  /**< mask to be used with parameter to get job selection mask*/
 #define CMD_JOBMANAGER_HEARTBEAT    0x80000000  /**< mask for the heartbeat job (if bit is set, job will be enabled. it will be disabled otherwise)*/
 #define CMD_JOBMANAGER_SELF         0x40000000
 #define CMD_JOBMANAGER_SAMPLE       0x20000000
 #define CMD_JOBMANAGER_CONDUCTANCE  0x10000000
-#define CMD_JOBMANAGER_DACOUTPUT    0x08000000  /**< not really a job, but for setting DAC1 Output voltage*/
+#define CMD_JOBMANAGER_DISTANCE     0x08000000
 #define CMD_JOBMANAGER_DRIFTCOMP    0x04000000
+#define CMD_JOBMANAGER_ACCELERATION 0x02000000
 
-#define CMD_JOBMANAGER_PARAMMASK    0x000FFFFF  /**< mask to be used to get parameters for a specific job (this will only work if ONE bit is set in job mask)*/
-#define CMD_JOBMANAGER_CHXMASK      0x00070000  /**< parameters for continuous sampling (e.g. CHannelX = 0-7)*/
-#define CMD_JOBMANAGER_CHYMASK      0x00007000
-#define CMD_JOBMANAGER_CHZMASK      0x00000700
-#define CMD_JOBMANAGER_GAINMASK     0x00000030  /**< gain selection: 1,10,100,1000*/
-#define CMD_JOBMANAGER_SRMASK       0x0000000F  /**< sample rate selection*/
-#define CMD_JOBMANAGER_SRFACT       10          /**< in 1/10 ms => 1 ms between samples => 0.5, 1, ... , 15 ms selectable*/
-#define CMD_JOBMANAGER_FAST         0x10000001  /**< fast mode for sensor array readout => c.a. 100Hz*/
-#define CMD_JOBMANAGER_SLOW         0x10000000  /**< slow mode for sensor array readout => c.a. 50Hz*/
-#define CMD_JOBMANAGER_VOLTAGEMASK  0x0000FFFF  /**< mask for the 12 Bit DAC Voltage*/   
+/*DEPRECATED! USE REGISTERS!*/
+//#define CMD_JOBMANAGER_PARAMMASK    0x000FFFFF  [>*< mask to be used to get parameters for a specific job (this will only work if ONE bit is set in job mask)<]
+//#define CMD_JOBMANAGER_CHXMASK      0x00070000  [>*< parameters for continuous sampling (e.g. CHannelX = 0-7)<]
+//#define CMD_JOBMANAGER_CHYMASK      0x00007000
+//#define CMD_JOBMANAGER_CHZMASK      0x00000700
+//#define CMD_JOBMANAGER_GAINMASK     0x00000030  [>*< gain selection: 1,10,100,1000<]
+//#define CMD_JOBMANAGER_SRMASK       0x0000000F  [>*< sample rate selection<]
+//#define CMD_JOBMANAGER_SRFACT       10          [>*< in 1/10 ms => 1 ms between samples => 0.5, 1, ... , 15 ms selectable<]
+//#define CMD_JOBMANAGER_FAST         0x10000001  [>*< fast mode for sensor array readout => c.a. 100Hz<]
+//#define CMD_JOBMANAGER_SLOW         0x10000000  [>*< slow mode for sensor array readout => c.a. 50Hz<]
+//#define CMD_JOBMANAGER_VOLTAGEMASK  0x0000FFFF  [>*< mask for the 12 Bit DAC Voltage<]   
 
 #ifdef __cplusplus
 namespace Representations
 {
 #endif
     /**
-     * \brief Used to send commands from a controller to the STM32.
+     * \brief DEPRECATED! Used to send commands from a controller to the STM32.
      * Contains a CMD-id plus a specific payload. Both may be defined in the
      * user code.
      */
@@ -76,7 +76,7 @@ namespace Representations
     } __attribute__((packed));
 
     /**
-     * \brief This telegram contains the data of all possible channels.
+     * \brief DEPRECATED! This telegram contains the data of all possible channels.
      * Thresholded raw-values.
      */
     struct SensorArray_matrixFilteredData
@@ -133,12 +133,12 @@ namespace Representations
          * specific measurement.
          */
         uint8_t channelGain;
-        /** Measured voltage in uV TODO: warum signed? */
+        /** Measured voltage in uV TODO: warum signed? MS: Weil auch negative Spannungen anliegen können*/
         int32_t channelVoltage_uV;
     } __attribute__((packed));
 
     /**
-     * \brief Hardwaredependent data to be sent once by the STM32 after startup.
+     * \brief DEPRECATED! Hardwaredependent data to be sent once by the STM32 after startup.
      * Represents all data which the Gui has to know to interpret the
      * voltage measurements.
      */
