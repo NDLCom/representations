@@ -76,6 +76,21 @@ namespace Representations
     } __attribute__((packed));
 
     /**
+     * \brief This telegram contains the data of all possible channels.
+     * a complete measurement
+     */
+    struct SensorArray_thresholdedMatrixData
+    {
+        struct Representation mBase;
+
+        /**
+         * Entries are conductances in arbitrary units.
+         */
+        int32_t matrix[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
+
+    } __attribute__((packed));
+
+    /**
      * \brief DEPRECATED! This telegram contains the data of all possible channels.
      * Thresholded raw-values.
      */
