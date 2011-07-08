@@ -11,6 +11,7 @@ struct RawData
 } __attribute__((packed));
 
 #ifdef __cplusplus
+namespace Representations
 {
     struct RawData : public ::RawData {} __attribute__((packed));
 }; //of namespace
