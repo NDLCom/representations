@@ -14,8 +14,7 @@
 #define REPRESENTATIONS_REGISTER_DOUBLEFLOAT   7
 #define REPRESENTATIONS_REGISTER_ERROR       255
 
-
-typedef uint16_t RegisterId;
+typedef uint16_t RepresentationsRegisterId;
 
 typedef union
 {
@@ -27,50 +26,59 @@ typedef union
     int32_t int32;
     float singleFloat;
     double doubleFloat;
-} RegisterValue;
+} RepresentationsRegisterValue;
+
+#ifdef __cplusplus
+namespace Representations
+{
+    typedef RepresentationsRegisterId RegisterId;
+    typedef RepresentationsRegisterValue RegisterValue;
+}
+#endif
 
 /* sent from the gui to the device under test */
 struct RegisterValueQuery
 {
     struct Representation mBase;
-    RegisterId mRegisterId;
+    RepresentationsRegisterId mRegisterId;
 } __attribute__((packed));
 
 /* sent from the gui to the device under test */
 struct RegisterValueWrite
 {
     struct Representation mBase;
-    RegisterId mRegisterId;
+    RepresentationsRegisterId mRegisterId;
     uint8_t mType;
-    RegisterValue mValue;
+    RepresentationsRegisterValue mValue;
 } __attribute__((packed));
 
 /* response of device under test after receiving a RegisterValueQuery */
 struct RegisterValueResponse
 {
     struct Representation mBase;
-    RegisterId mRegisterId;
+    RepresentationsRegisterId mRegisterId;
     uint8_t mType;
-    RegisterValue mValue;
+    RepresentationsRegisterValue mValue;
 } __attribute__((packed));
 
 /* response of device under test after receiving a RegisterDescriptionQuery */
 struct RegisterDescriptionQuery
 {
     struct Representation mBase;
-    RegisterId mRegisterId;
+    RepresentationsRegisterId mRegisterId;
 } __attribute__((packed));
 
 /* response of device under test after receiving a RegisterDescriptionQuery */
 struct RegisterDescriptionResponse
 {
     struct Representation mBase;
-    RegisterId mRegisterId;
+    RepresentationsRegisterId mRegisterId;
     /* a string describing the register follows this struct,
      * similar to the TXT records in DNS (RFC1464). Example:
      *  "name=Frequency,desc=Foo bar stuff.,min=1,max=16000000,default=12000000"
      *  "name=Bla,desc=Other value."  */
 } __attribute__((packed));
+
 
 #ifdef __cplusplus
 namespace Representations
