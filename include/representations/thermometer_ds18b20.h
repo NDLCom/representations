@@ -46,6 +46,7 @@ struct ThermometerDS18B20
 } __attribute__((packed));
 
 #ifdef __cplusplus
+namespace Representations
 {
     struct ThermometerDS18B20 : public ::ThermometerDS18B20 {} __attribute__((packed));
 };
