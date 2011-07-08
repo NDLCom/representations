@@ -3,10 +3,7 @@
 
 #include "representation.h"
 
-#ifdef __cplusplus
-namespace Representations
-{
-#endif
+
     struct DebugMessage
     {
         /**
@@ -19,7 +16,11 @@ namespace Representations
         /* append string after this struct (this allows a dynamic size) */
     } __attribute__((packed));
 
+
 #ifdef __cplusplus
+namespace Representations
+{
+    struct DebugMessage: public ::DebugMessage {};
 }; //of namespace
 #endif
 

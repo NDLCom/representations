@@ -11,10 +11,7 @@
 
 #include "representation.h"
 
-#ifdef __cplusplus
-namespace Representations
-{
-#endif
+
 
     /* read request sent from the gui to the target */
     struct MemoryRead
@@ -50,6 +47,11 @@ namespace Representations
     } __attribute__((packed));
 
 #ifdef __cplusplus
+namespace Representations
+{
+    struct MemoryRead : public ::MemoryRead {} __attribute__((packed));
+    struct MemoryData : public ::MemoryData {} __attribute__((packed));
+    struct MemoryWrite : public ::MemoryWrite {} __attribute__((packed));
 }; //of namespace
 #endif
 

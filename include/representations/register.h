@@ -14,10 +14,6 @@
 #define REPRESENTATIONS_REGISTER_DOUBLEFLOAT   7
 #define REPRESENTATIONS_REGISTER_ERROR       255
 
-#ifdef __cplusplus
-namespace Representations
-{
-#endif
 
 typedef uint16_t RegisterId;
 
@@ -77,6 +73,13 @@ struct RegisterDescriptionResponse
 } __attribute__((packed));
 
 #ifdef __cplusplus
+namespace Representations
+{
+    struct RegisterValueQuery : public ::RegisterValueQuery {} __attribute__((packed));
+    struct RegisterValueWrite : public ::RegisterValueWrite {} __attribute__((packed));
+    struct RegisterValueResponse : public ::RegisterValueResponse {} __attribute__((packed));
+    struct RegisterDescriptionQuery : public ::RegisterDescriptionQuery {} __attribute__((packed));
+    struct RegisterDescriptionResponse : public ::RegisterDescriptionResponse {} __attribute__((packed));
 }; //of namespace
 #endif
 

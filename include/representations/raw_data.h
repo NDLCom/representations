@@ -3,17 +3,16 @@
 
 #include "representation.h"
 
-#ifdef __cplusplus
-namespace Representations
+
+struct RawData
 {
-#endif
-    struct RawData
-    {
-        /* maximal data length could be 255 bytes */
-        uint8_t data[255];
-    } __attribute__((packed));
+    /* maximal data length could be 255 bytes */
+    uint8_t data[255];
+} __attribute__((packed));
 
 #ifdef __cplusplus
+{
+    struct RawData : public ::RawData {} __attribute__((packed));
 }; //of namespace
 #endif
 
