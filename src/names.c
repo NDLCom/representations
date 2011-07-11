@@ -74,9 +74,10 @@ static const struct RepresentationsNamesEntry devices[] =
     // first segment (1-127): iStruct
     // --------------------------------------------
     {0x01, "PC"},
-    {0x02, "SensorCrumb"},
-    {0x03, "7x7anadaq"},
-    {0x04, "DMSBoard"},
+    {0x02, "Suzaku"},
+    {0x08, "SensorCrumb"},
+    {0x09, "7x7anadaq"},
+    {0x0a, "DMSBoard"},
     {0x10, "HipPitchJoint"},
     {0x11, "HipYawJoint"},
     {0x12, "HipRollJoint"},
