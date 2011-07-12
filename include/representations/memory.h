@@ -18,8 +18,8 @@
     {
         struct Representation mBase;
 
-        uint16_t start;
-        uint16_t length;
+        uint32_t start;
+        uint32_t length;
     } __attribute__((packed));
 
     /* answer of a MemoryRead request from the target to the gui */
@@ -27,8 +27,8 @@
     {
         struct Representation mBase;
 
-        uint16_t start;
-        uint16_t length;
+        uint32_t start;
+        uint32_t length;
 
         /* maximal data length could be 255-5=250 bytes */
         uint8_t data[250];
@@ -39,8 +39,8 @@
     {
         struct Representation mBase;
 
-        uint16_t start;
-        uint16_t length;
+        uint32_t start;
+        uint32_t length;
 
         /* maximal data length could be 255-5=250 bytes */
         uint8_t data[250];
