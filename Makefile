@@ -40,8 +40,10 @@ endif
 
 # compile an export program using the library
 build/$(HOST)/export-vhdl-names: src/export-vhdl-names.c $(HOSTLIB)
+	@mkdir -p "build/${HOST}"
 	$(HOSTCC) -o $@ $(INCLUDES) $< -Llib/$(HOST) -lrepresentations
 build/$(HOST)/generate-c-getsize: src/generate-c-getsize.c src/names.c
+	@mkdir -p "build/${HOST}"
 	$(HOSTCC) -o $@ $(INCLUDES) $< src/names.c
 
 # run the generated export program
