@@ -25,8 +25,8 @@ all: lib/$(TARGET)/librepresentations.a $(EXPORT_NAMES_VHD)
 
 distclean:
 clean:
-	-rm ${OBJS}
-	-rm lib/${TARGET}/librepresentations.a
+	-rm -rf build
+	-rm -f lib/${TARGET}/librepresentations.a
 
 doc:
 	doxygen doc/Doxyfile
