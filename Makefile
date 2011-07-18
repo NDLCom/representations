@@ -21,7 +21,7 @@ EXPORT_NAMES_VHD = lib/vhdl/names.vhd
 
 .PHONY: doc
 
-all: lib/$(TARGET)/librepresentations.a $(EXPORT_NAMES_VHD)
+all: lib/$(TARGET)/librepresentations.a include/representations/id.h $(EXPORT_NAMES_VHD)
 
 distclean:
 clean:
@@ -45,11 +45,16 @@ build/$(HOST)/export-vhdl-names: src/export-vhdl-names.c $(HOSTLIB)
 build/$(HOST)/generate-c-getsize: src/generate-c-getsize.c src/names.c
 	@mkdir -p "build/${HOST}"
 	$(HOSTCC) -o $@ $(INCLUDES) $< src/names.c
+build/$(HOST)/generate-c-header-id: src/generate-c-header-id.c src/names.c
+	@mkdir -p "build/${HOST}"
+	$(HOSTCC) -o $@ $(INCLUDES) $< src/names.c
 
-# run the generated export program
+# run the generated export programs
 $(EXPORT_NAMES_VHD): build/$(HOST)/export-vhdl-names
 	@mkdir -p lib/vhdl
 	build/$(HOST)/export-vhdl-names > $@
+include/representations/id.h: build/$(HOST)/generate-c-header-id
+	$< > $@
 
 build/$(TARGET)/getsize.c: build/$(HOST)/generate-c-getsize $(HEADERS)
 	$< $(addprefix representations/,$(notdir $(HEADERS))) > $@
