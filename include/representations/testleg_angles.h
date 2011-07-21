@@ -14,6 +14,8 @@ struct RepresentationsTestlegAngles
     int16_t angleHip1;
     int16_t angleHip2;
     int16_t angleKnee;
+
+    uint8_t mInvalid; //0, if this is a valid (reachable) position.
 } __attribute__((packed));
 
 #ifdef __cplusplus
