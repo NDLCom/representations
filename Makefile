@@ -27,6 +27,7 @@ distclean:
 clean:
 	-rm -rf build
 	-rm -f lib/${TARGET}/librepresentations.a
+	-rm -f include/representations/id.h
 
 doc:
 	doxygen doc/Doxyfile
