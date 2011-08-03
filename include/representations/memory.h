@@ -30,8 +30,8 @@
         uint32_t start;
         uint32_t length;
 
-        /* maximal data length could be 255-5=250 bytes */
-        uint8_t data[250];
+        /* maximal data length could be 255-9=246 bytes */
+        uint8_t data[246];
     } __attribute__((packed));
 
     /* write request sent from the gui to the target */
@@ -42,8 +42,8 @@
         uint32_t start;
         uint32_t length;
 
-        /* maximal data length could be 255-5=250 bytes */
-        uint8_t data[250];
+        /* maximal data length could be 255-9=246 bytes */
+        uint8_t data[246];
     } __attribute__((packed));
 
 #ifdef __cplusplus
