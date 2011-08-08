@@ -8,6 +8,15 @@ struct RepresentationsTestlegAngles
     struct Representation mBase;
 
     /**
+     * Leg number.
+     * Front left:  0
+     * Back left:   1
+     * Back right:  2
+     * Front right: 3
+     */
+    uint8_t mLeg;
+
+    /**
      * Rotations. -32767 to 32767: -Pi to Pi
      */
     int16_t angleHip0;
