@@ -54,6 +54,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {38, "DMSBoardConfigQuery"},
     {39, "RepresentationsTestlegAngles"},
     {40, "RepresentationsLegPosition"},
+    {41, "RepresentationsPing"},
 
     // actuator messages
     {80, "ServoSpine_Position"},
