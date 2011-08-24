@@ -22,21 +22,22 @@ struct RepresentationsPing
      */
     struct Representation mBase;
     /**
-     * @brief this decides how this packet should be interpreted
+     * @brief this decides which type of ping-packet is here
      *
      * - on receiving a REPRESENTATIONS_PING_REQUEST, the node should response by a 
      *   REPRESENTATIONS_PING_REPLY, with his local clockvalue copied into mCurrentTimeCounter. the
      *   response should be as immediately as possible... also, he should copy the value of mPaketId
      *   into the generated response
      *
-     * - on receiving a REPRESENTATIONS_PING_REPLY, the node may do what he wants
+     * - on receiving a REPRESENTATIONS_PING_REPLY, the node may do what he wants. usually this
+     *   means interpreting the reply.
      *
      * - on receiving a REPRESENTATIONS_PING_SETTIME, the client should change his local clock
      *   value, according to mCurrentTimeCounter. it should also reponse as usual, with his local
      *   clock-value (in fact the one he just set). and copy the value of mPaketId into the
      *   response
      */
-    uint8_t mDirection;
+    uint8_t mType;
     /**
      * @brief the real valuable "payload" of the Ping packet
      *
