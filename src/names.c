@@ -55,6 +55,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {39, "RepresentationsTestlegAngles"},
     {40, "RepresentationsLegPosition"},
     {41, "RepresentationsPing"},
+    {42, "RepresentationsWalkingSpeed"},
 
     // actuator messages
     {80, "ServoSpine_Position"},
