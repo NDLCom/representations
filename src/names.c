@@ -24,8 +24,8 @@ static const struct RepresentationsNamesEntry representations[] =
     {3, "RESUME"}, // resume processing - new(!) commands will now be
                    // processed again (no old buffered commands !)
 
-    {11, "AccelerometerData"},
-    {12, "AccelerometerConfig"},
+    {11, "Acceleration"},
+
     {13, "SensorArray_Cmd"},
     {14, "SensorArray_matrixData"},
     {15, "SensorArray_vectorData"},
