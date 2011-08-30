@@ -137,7 +137,7 @@ void ImportFromFile::readNextLine()
     /* get one entry of a protolog file */
     int ret = mpProtoLog->getPacketAtIndex(index++, &entry, data, 4096 );
     /* recreate NDLCom::Message and emit it */
-    NDLCom::Message msg(entry.header, data);
+    NDLCom::Message msg(entry.time, entry.header, data);
     /* they will go to the RepresentationsMapper, which translates them (unter anderem) to nicely
      * formatted strings these are emitted by RepresentationsMapper as a signal, which are received
      * by the each ExportToFile Object, as created before */
