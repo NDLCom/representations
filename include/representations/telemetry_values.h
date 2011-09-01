@@ -12,39 +12,7 @@ struct TelemetryValues
      */
     struct Representation mBase;
 
-    int16_t value[32];
-    /* int16_t value0; */
-    /* int16_t value1; */
-    /* int16_t value2; */
-    /* int16_t value3; */
-    /* int16_t value4; */
-    /* int16_t value5; */
-    /* int16_t value6; */
-    /* int16_t value7; */
-    /* int16_t value8; */
-    /* int16_t value9; */
-    /* int16_t value10; */
-    /* int16_t value11; */
-    /* int16_t value12; */
-    /* int16_t value13; */
-    /* int16_t value14; */
-    /* int16_t value15; */
-    /* int16_t value16; */
-    /* int16_t value17; */
-    /* int16_t value18; */
-    /* int16_t value19; */
-    /* int16_t value20; */
-    /* int16_t value21; */
-    /* int16_t value22; */
-    /* int16_t value23; */
-    /* int16_t value24; */
-    /* int16_t value25; */
-    /* int16_t value26; */
-    /* int16_t value27; */
-    /* int16_t value28; */
-    /* int16_t value29; */
-    /* int16_t value30; */
-    /* int16_t value31; */
+    uint16_t value[32];
 } __attribute__((packed));
 
 #ifdef __cplusplus
