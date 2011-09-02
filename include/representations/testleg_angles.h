@@ -2,26 +2,7 @@
 #define REPRESENTATIONS_TESTLEG_ANGLES_H
 
 #include "representation.h"
-
-struct BLDCJointTelemetry
-{
-    uint16_t state;              // 0
-    uint16_t position;           // 1
-    uint16_t free1;              // 2
-    uint16_t absolute_position;  // 3
-    uint16_t speed;              // 4
-    uint16_t free2;              // 5
-    uint16_t pwm_dir;            // 6
-    uint16_t current;            // 7
-    uint16_t currentA;           // 8
-    uint16_t currentB;           // 9
-    uint16_t currentC;           // 10
-    uint16_t free3;              // 11
-    uint16_t ctrlPWM;            // 12
-    uint16_t desired_position;   // 13
-    uint16_t desired_speed;      // 14
-    uint16_t free4;              // 15
-} __attribute__((packed));
+#include "bldc_joint_telemetry.h"
 
 struct AnkleTelemetry
 {
