@@ -7,6 +7,8 @@
 #include <QString>
 #include <QFile>
 
+#include "time.h"
+
 #include "NDLCom/message.h"
 #include "protolog/protolog.h"
 
@@ -33,6 +35,8 @@ class ImportFromFile : public QObject
     public:
         ImportFromFile(QObject* parent=0,QString filename="");
         ~ImportFromFile();
+        void setBegin(unsigned int beg);
+        void setLength(unsigned int end);
     signals:
         void exportMessage(const ::NDLCom::Message&);
     signals:
@@ -42,6 +46,8 @@ class ImportFromFile : public QObject
     private:
         QTimer* mpTimer;
         ProtoLog* mpProtoLog;
+        struct timespec mExportWindowBegin;
+        struct timespec mExportWindowEnd;
 };
 
 

@@ -30,9 +30,12 @@ int main(int argc, char *argv[])
     /* informations about the input file. usefull! */
     QFileInfo inputFile;
 
+    unsigned int exportBegin_ms = 0;
+    unsigned int exportLength_ms = 0;
+
     /* parsing cmdline */
     int c;
-    while ((c = getopt (argc, argv, "af:e:")) != -1) {
+    while ((c = getopt (argc, argv, "ab:l:f:e:")) != -1) {
         switch (c) {
             case 'a':
                 for (int i = 1; i < 255; i++)
@@ -53,6 +56,16 @@ int main(int argc, char *argv[])
                 if (inputFile.suffix()!="protolog")
                     qWarning() << "importing from non-protolog extensions... sure?";
                 qDebug() << "importing from" << inputFile.absoluteFilePath();
+                break;
+            case 'b':
+                 /* start-point of exported timewindow in ms, where we begin to export */
+                exportBegin_ms = atoi(optarg);
+                qDebug() << "export beginning after" << exportBegin_ms << "ms";
+                break;
+            case 'l':
+                /* length of exported timewindow in ms, where we stop exporting */
+                exportLength_ms = atoi(optarg);
+                qDebug() << "exporting" << exportLength_ms << "ms";
                 break;
             case '?':
                 printHelp();
@@ -82,6 +95,10 @@ int main(int argc, char *argv[])
 
     /* here we load the protolog file into a QObject */
     ImportFromFile* pImporter = new ImportFromFile(&a,inputFile.absoluteFilePath());
+    if (exportBegin_ms)
+        pImporter->setBegin(exportBegin_ms);
+    if (exportLength_ms)
+        pImporter->setLength(exportLength_ms);
 
     /* this will be the translating unit for all packages of the loaded protolog file */
     NDLCom::RepresentationMapper* pMapper = new NDLCom::RepresentationMapper();//no this pointer... will not be cleanly deleted
@@ -112,11 +129,38 @@ int main(int argc, char *argv[])
     return a.exec();
 }
 
+/* helper stuff for timespecs */
+# define timercmp(a, b, CMP)                                                  \
+  (((a)->tv_sec == (b)->tv_sec) ?                                             \
+   ((a)->tv_nsec CMP (b)->tv_nsec) :                                          \
+   ((a)->tv_sec CMP (b)->tv_sec))
+// see https://autodriving.googlecode.com/svn/viewer_win32_v1.3/src/common/timespec.cpp
+void timespec_addms(struct timespec *ts, long ms)
+{
+    int sec=ms/1000;
+    ms=ms-sec*1000;
+
+    // perform the addition
+    ts->tv_nsec+=ms*1000000;
+
+    // adjust the time
+    ts->tv_sec+=ts->tv_nsec/1000000000 + sec;
+    ts->tv_nsec=ts->tv_nsec%1000000000;
+}
+
 /* runs through complete protologfile and emits each telegram */
 ImportFromFile::ImportFromFile(QObject* parent, QString filename) : QObject(parent)
 {
     mpProtoLog = new ProtoLog;
     mpProtoLog->open(filename.toStdString().c_str());
+    ProtoLog::EntryInfo entry;
+    /* check out the range of our time-window */
+    char data[4096];
+    mpProtoLog->getPacketAtIndex(0, &entry, data, 4096 );
+    mExportWindowBegin = entry.time;
+    int pakts = mpProtoLog->getNrOfEntrys();
+    mpProtoLog->getPacketAtIndex(pakts-1, &entry, data, 4096 );
+    mExportWindowEnd = entry.time;
 
     /* this is a timer which fires when the exec-loop is idle -- so after each Message was
      * processed, the nxet one is read */
@@ -128,24 +172,47 @@ ImportFromFile::~ImportFromFile()
 {
     delete mpProtoLog;
 }
+void ImportFromFile::setBegin(unsigned int beg)
+{
+    /* calculate begin of timewindow, someone set a point specifically. we start to count at the
+     * time of the first telegram in the logfile */
+    timespec_addms(&mExportWindowBegin,beg);
+}
+void ImportFromFile::setLength(unsigned int len)
+{
+    /* calculate end of timewindow, someone set a lenth specifically. we start to count at the time
+     * of the current windowBegin */
+    struct timespec temp = mExportWindowBegin;
+    timespec_addms(&temp,len);
+    mExportWindowEnd = temp;
+}
 void ImportFromFile::readNextLine()
 {
     static int index = 0;
+    static int exported = 0;
     ProtoLog::EntryInfo entry;
     char data[4096];
 
     /* get one entry of a protolog file */
     int ret = mpProtoLog->getPacketAtIndex(index++, &entry, data, 4096 );
-    /* recreate NDLCom::Message and emit it */
-    NDLCom::Message msg(entry.time, entry.header, data);
-    /* they will go to the RepresentationsMapper, which translates them (unter anderem) to nicely
-     * formatted strings these are emitted by RepresentationsMapper as a signal, which are received
-     * by the each ExportToFile Object, as created before */
-    emit exportMessage(msg);
-    /* this leads to the situation, where each ExportToFile get all exportString() signals from the
-     * RepresentationsMapper. Each ExportToFile has to decide what to do with that. */
+    /* check if we are inside the export window */
+    if (timercmp(&mExportWindowBegin,&entry.time,<=) && timercmp(&mExportWindowEnd,&entry.time,>=))
+    {
+        exported++;
+        /* recreate NDLCom::Message and emit it */
+        NDLCom::Message msg(entry.time, entry.header, data);
+        /* they will go to the RepresentationsMapper, which translates them (unter anderem) to nicely
+         * formatted strings these are emitted by RepresentationsMapper as a signal, which are received
+         * by the each ExportToFile Object, as created before */
+        emit exportMessage(msg);
+        /* this leads to the situation, where each ExportToFile get all exportString() signals from the
+         * RepresentationsMapper. Each ExportToFile has to decide what to do with that. */
+    }
     if (ret !=0)
+    {
+        qDebug() << "exporting finished. end of logfile. exported" << exported <<"pakets";//kaputt index wird immer auf max gemacht
         emit finished();
+    }
 }
 
 /* little filehandling wrapper which selectively print lines given a certain representation */
