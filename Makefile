@@ -17,16 +17,16 @@ INCLUDES += -Isrc -Iinclude
 
 REPRESENTATIONS_CFLAGS := -fPIC
 
-EXPORT_NAMES_VHD = lib/vhdl/names.vhd
+EXPORT = lib/vhdl/names.vhd lib/octave/names.m
 
 .PHONY: doc
 
-all: lib/$(TARGET)/librepresentations.a include/representations/id.h $(EXPORT_NAMES_VHD)
+all: lib/$(TARGET)/librepresentations.a include/representations/id.h $(EXPORT)
 
 distclean:
 clean:
 	-rm -rf build
-	-rm -f lib/${TARGET}/librepresentations.a
+	-rm -rf lib
 	-rm -f include/representations/id.h
 
 doc:
@@ -40,8 +40,8 @@ $(HOSTLIB):
 endif
 
 # compile an export program using the library
-build/$(HOST)/export-vhdl-names: src/export-vhdl-names.c $(HOSTLIB)
-	@mkdir -p "build/${HOST}"
+build/$(HOST)/%: src/%.c $(HOSTLIB)
+	@mkdir -p "build/${HSOT}"
 	$(HOSTCC) -o $@ $(INCLUDES) $< -Llib/$(HOST) -lrepresentations
 build/$(HOST)/generate-c-getsize: src/generate-c-getsize.c src/names.c
 	@mkdir -p "build/${HOST}"
@@ -51,9 +51,12 @@ build/$(HOST)/generate-c-header-id: src/generate-c-header-id.c src/names.c
 	$(HOSTCC) -o $@ $(INCLUDES) $< src/names.c
 
 # run the generated export programs
-$(EXPORT_NAMES_VHD): build/$(HOST)/export-vhdl-names
+$(EXPORT): build/$(HOST)/export-vhdl-names build/$(HOST)/export-matlab-names
 	@mkdir -p lib/vhdl
 	build/$(HOST)/export-vhdl-names > $@
+	@mkdir -p lib/octave
+	build/$(HOST)/export-matlab-names > $@
+
 include/representations/id.h: build/$(HOST)/generate-c-header-id
 	$< > $@
 
@@ -63,6 +66,7 @@ build/$(TARGET)/getsize.c: build/$(HOST)/generate-c-getsize $(HEADERS)
 build/$(TARGET)/getsize.o: build/$(TARGET)/getsize.c
 	@mkdir -p "build/${TARGET}"
 	$(CC) $(INCLUDES) ${CFLAGS} ${REPRESENTATIONS_CFLAGS} -c -o $@ $<
+
 build/${TARGET}/%.o: src/%.c
 	@mkdir -p "build/${TARGET}"
 	$(CC) $(INCLUDES) ${CFLAGS} ${REPRESENTATIONS_CFLAGS} -c -o $@ $<
