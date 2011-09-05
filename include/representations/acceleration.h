@@ -10,9 +10,9 @@ struct Acceleration
      * over all three axis.
      */
     struct Representation mBase;
-    double accX;
-    double accY;
-    double accZ;
+    float accX;
+    float accY;
+    float accZ;
 } __attribute__((packed));
 
 #ifdef __cplusplus
