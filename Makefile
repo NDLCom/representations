@@ -17,7 +17,7 @@ INCLUDES += -Isrc -Iinclude
 
 REPRESENTATIONS_CFLAGS := -fPIC
 
-EXPORT = lib/vhdl/names.vhd lib/octave/names.m
+EXPORT = lib/vhdl/names.vhd lib/matlab/RepresentationsNames.m
 
 .PHONY: doc
 
@@ -51,10 +51,11 @@ build/$(HOST)/generate-c-header-id: src/generate-c-header-id.c src/names.c
 	$(HOSTCC) -o $@ $(INCLUDES) $< src/names.c
 
 # run the generated export programs
-$(EXPORT): build/$(HOST)/export-vhdl-names build/$(HOST)/export-matlab-names
+lib/vhdl/names.vhd: build/$(HOST)/export-vhdl-names
 	@mkdir -p lib/vhdl
 	build/$(HOST)/export-vhdl-names > $@
-	@mkdir -p lib/octave
+lib/matlab/RepresentationsNames.m: build/$(HOST)/export-matlab-names
+	@mkdir -p lib/matlab
 	build/$(HOST)/export-matlab-names > $@
 
 include/representations/id.h: build/$(HOST)/generate-c-header-id
