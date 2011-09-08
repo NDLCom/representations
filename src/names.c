@@ -85,6 +85,7 @@ static const struct RepresentationsNamesEntry devices[] =
     {0x09, "7x7anadaq"},
     {0x0a, "DMSBoard_11"},
     {0x0b, "mdaq2"},
+    {0x0c, "DMSBoard_12"},
     {0x10, "HipPitchJoint"},
     {0x11, "HipYawJoint"},
     {0x12, "HipRollJoint"},
