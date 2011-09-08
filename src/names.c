@@ -59,9 +59,13 @@ static const struct RepresentationsNamesEntry representations[] =
 
     // actuator messages
     {80, "ServoSpine_Position"},
+    // continue actuator messages
     {101, "TelemetryValues"},
     {102, "BLDCJointTelemetryMessage"},
     {103, "CurrentValues"},
+
+    // SeeGrip uses this id to denote frame packages... (means 0x81)
+    {129, "CAM_TCM8230MD"},
 
     // end-of-list
     {0,0}
