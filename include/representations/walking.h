@@ -25,18 +25,18 @@ struct RepresentationsWalkingSpeed
     /**
      * Translational speed. Unit: mm/s.
      */
-    int16_t speedX, speedY, speedZ;
+    int16_t mX, mY, mZ;
 
     /**
      * Rotational speed. Unit: 1024*rad/s.
      */
-    int16_t rotX, rotY, rotZ;
+    int16_t mRotX, mRotY, mRotZ;
 } __attribute__((packed));
 
 #ifdef __cplusplus
 namespace Representations
 {
-    class Walking : public ::RepresentationsWalking {} __attribute__((packed));
+    class WalkingSpeed : public ::RepresentationsWalkingSpeed {} __attribute__((packed));
 };
 #endif/*__cplusplus*/
 
