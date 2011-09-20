@@ -152,7 +152,7 @@ void timespec_addms(struct timespec *ts, long ms)
 ImportFromFile::ImportFromFile(QObject* parent, QString filename) : QObject(parent)
 {
     mpProtoLog = new ProtoLog;
-    mpProtoLog->open(filename.toStdString().c_str());
+    mpProtoLog->open(filename.toStdString().c_str(),PROTOLOG_RDONLY);
     ProtoLog::EntryInfo entry;
     /* check out the range of our time-window */
     char data[4096];
