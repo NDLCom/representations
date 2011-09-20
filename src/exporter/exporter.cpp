@@ -114,7 +114,7 @@ int main(int argc, char *argv[])
                                 +inputFile.baseName()
                                 +QString("_")
                                 +exportList.at(i)
-                                +QString(".m");
+                                +QString(".csv");
         /* giving the filename to export to and which type of representations we wanne export into
          * this file */
         ExportToFile* exporter = new ExportToFile(&a,exportFilename,exportList.at(i));
