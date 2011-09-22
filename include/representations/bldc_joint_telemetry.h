@@ -3,6 +3,10 @@
 
 #include "representation.h"
 
+/**
+ * 32 byte telemetry values which are send
+ * by the BLDC Joints
+ */
 struct BLDCJointTelemetry
 {
     uint8_t config;
@@ -26,32 +30,15 @@ struct BLDCJointTelemetry
 
     uint16_t unused2;
     uint16_t unused3;
-
-    /* uint16_t state;              // 0 */
-    /* uint16_t position;           // 1 */
-    /* uint16_t free1;              // 2 */
-    /* uint16_t absolute_position;  // 3 */
-    /* uint16_t speed;              // 4 */
-    /* uint16_t free2;              // 5 */
-    /* uint16_t pwm_dir;            // 6 */
-    /* uint16_t current;            // 7 */
-    /* uint16_t currentA;           // 8 */
-    /* uint16_t currentB;           // 9 */
-    /* uint16_t currentC;           // 10 */
-    /* uint16_t free3;              // 11 */
-    /* uint16_t ctrlPWM;            // 12 */
-    /* uint16_t desired_position;   // 13 */
-    /* uint16_t desired_speed;      // 14 */
-    /* uint16_t free4;              // 15 */
 } __attribute__((packed));
 
+/**
+ * The message which is send by the BLDC Joints
+ * including the BLDCJointTelemetry and some
+ * debug values
+ */
 struct BLDCJointTelemetryMessage
 {
-    /**
-     * Sruct inheritance the c way: it is always possible to
-     * cast a struct Timestamp pointer to struct Representation pointer
-     * and access the members (base.mId).
-     */
     struct Representation mBase;
 
     struct BLDCJointTelemetry telemetry;

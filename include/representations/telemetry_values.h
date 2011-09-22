@@ -3,13 +3,13 @@
 
 #include "representation.h"
 
+/**
+ * Message with the telemetry values which are
+ * send by the motor fpgas (not used anymore by
+ * the BLDC Joint (see bldc_joint_telemetry.h)
+ */
 struct TelemetryValues
 {
-    /**
-     * Sruct inheritance the c way: it is always possible to
-     * cast a struct Timestamp pointer to struct Representation pointer
-     * and access the members (base.mId).
-     */
     struct Representation mBase;
 
     uint16_t value[32];
