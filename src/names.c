@@ -61,19 +61,12 @@ static const struct RepresentationsNamesEntry representations[] =
     {80, "ServoSpine_Position"},
     // continue actuator messages
     {101, "TelemetryValues"},
-    {128, "SheetMetalHandSvnRev"},
-    {129, "SheetMetalHandAbsPos2"},
-    {130, "SheetMetalHandAbsPos3"},
-    {131, "SheetMetalHandAbsPos4"},
-    {132, "SheetMetalHandAbsPos5"},
-    {133, "SheetMetalHandAbsPos6"},
-    {134, "SheetMetalHandAbsPos7"},
     {102, "BLDCJointTelemetryMessage"},
     {103, "CurrentValues"},
 
     // SeeGrip uses this id to denote frame packages... (means 0x81)
     {129, "CAM_TCM8230MD"},
-    
+    {130, "SheetMetalHand"},
 
     // end-of-list
     {0,0}
@@ -121,6 +114,7 @@ static const struct RepresentationsNamesEntry devices[] =
     // second segment (128-254): SeeGrip
     // --------------------------------------------
     {0x81, "CAM_TCM8230MD"},
+    {0x82, "SheetMetalHand"},    
 
     //end-of-list
     {0x00,0},
