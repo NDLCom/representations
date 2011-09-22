@@ -23,7 +23,8 @@ EXPORT = lib/export/RepresentationsNames.vhd lib/export/RepresentationsNames.m l
 
 all: lib/$(TARGET)/librepresentations.a include/representations/id.h $(EXPORT)
 
-distclean:
+distclean: clean
+
 clean:
 	-rm -rf build
 	-rm -rf lib
