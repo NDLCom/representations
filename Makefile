@@ -72,15 +72,3 @@ build/${TARGET}/%.o: src/%.c
 ${LIB}: ${OBJS}
 	@mkdir -p "lib/${TARGET}"
 	${AR} rs $@ ${OBJS}
-
-exporter: src/exporter/exporter.cpp src/exporter/exporter.h ${LIB}
-	make -C ../protolog
-	make -C ../NDLCom
-	make -C ../protocol
-	cd src/exporter && qmake-qt4 && make
-
-exporterclean:
-	make -C ../protolog clean
-	make -C ../NDLCom clean
-	make -C ../protocol clean
-	cd src/exporter && make distclean
