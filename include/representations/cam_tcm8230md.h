@@ -27,7 +27,6 @@ struct SynthesisTime
 namespace Representations
 {
     struct CAM_TCM8230MD : public ::CAM_TCM8230MD {} __attribute__((packed));
-    struct CAM_TCM8230MD : public ::SynthesisTime {} __attribute__((packed));
 };
 #endif
 
