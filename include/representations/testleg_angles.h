@@ -3,6 +3,11 @@
 
 #include "representation.h"
 
+/* defines for the mFlags value */
+#define REPRESENTATIONS_TESTLEG_ANGLES_INVALID   (1 << 0)
+#define REPRESENTATIONS_TESTLEG_ANGLES_COMMAND   (1 << 1)
+#define REPRESENTATIONS_TESTLEG_ANGLES_TELEMETRY (1 << 2)
+
 struct RepresentationsTestlegAngles
 {
     struct Representation mBase;
@@ -24,7 +29,7 @@ struct RepresentationsTestlegAngles
     int16_t angleHip2;
     int16_t angleKnee;
 
-    uint8_t mInvalid; //0, if this is a valid (reachable) position.
+    uint8_t mFlags; //0, if this is a valid (reachable) position.
 } __attribute__((packed));
 
 #ifdef __cplusplus
