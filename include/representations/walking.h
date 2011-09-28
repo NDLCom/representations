@@ -31,6 +31,11 @@ struct RepresentationsWalkingSpeed
      * Rotational speed. Unit: 1024*rad/s.
      */
     int16_t mRotX, mRotY, mRotZ;
+
+    /**
+     * Bit set to enable motors.
+     */
+    uint32_t mMotorsEnabled;
 } __attribute__((packed));
 
 #ifdef __cplusplus
