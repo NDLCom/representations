@@ -7,6 +7,8 @@
 #define REPRESENTATIONS_TESTLEG_ANGLES_INVALID   (1 << 0)
 #define REPRESENTATIONS_TESTLEG_ANGLES_COMMAND   (1 << 1)
 #define REPRESENTATIONS_TESTLEG_ANGLES_TELEMETRY (1 << 2)
+/** This flag bit indicates that the data structure refers to angular velocities. */
+#define REPRESENTATIONS_TESTLEG_ANGLES_SPEED     (1 << 3)
 
 struct RepresentationsTestlegAngles
 {
