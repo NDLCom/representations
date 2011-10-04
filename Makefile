@@ -42,7 +42,7 @@ endif
 
 # compile an export program using the library
 build/$(HOST)/%: src/%.c $(HOSTLIB)
-	@mkdir -p "build/${HSOT}"
+	@mkdir -p "build/${HOST}"
 	$(HOSTCC) -o $@ $(INCLUDES) $< -Llib/$(HOST) -lrepresentations
 build/$(HOST)/generate-c-getsize: src/generate-c-getsize.c src/names.c
 	@mkdir -p "build/${HOST}"
