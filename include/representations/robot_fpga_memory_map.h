@@ -50,7 +50,7 @@ struct SpineTelemetry
  * some defines for the config register in
  * the different joints
  */
-enum {ENABLE=1, DISABLE_LIMITER=16};
+enum {ENABLE=1, DIRECT_PWM=4, SPEED_PRE_CONTROL=8, DISABLE_LIMITER=16};
 
 /**
  * command values which are send
@@ -59,9 +59,9 @@ enum {ENABLE=1, DISABLE_LIMITER=16};
 struct BLDCJointCommands
 {
     uint8_t config;
+    uint8_t unused;
     int16_t position; // (-45degree: -2950, 0degree: 0, 45degree: 2950)
     uint32_t max_speed; // only 24 bits are used (slow speed: <2000, high speed: ca. 20000)
-    uint8_t free2;
 } __attribute__((packed));
 
 /**
