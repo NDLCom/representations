@@ -2,7 +2,7 @@
  * @file lib/representation/include/representations/representation.h
  *
  * @brief  Define a struct as a common base for representations.
- * This file can be included in C files.
+ *         This file can be included in C files.
  */
 
 #ifndef _REPRESENTATIONS_REPRESENTATION_H_
@@ -11,58 +11,141 @@
 #include "stdint.h" /* for size_t */
 
 /**
- * @addtogroup group_NDLCom
- * @{
- * @defgroup group_NDLCom_representation Representation
- * @{
- * 
- * A "Representation" is a possibility to easily define a portable message type by using a id
- * prepended the raw-data. Doing so, the raw data can be transmitted as a serial data stream between systems.
- *
- * Using the preprended id, the reciever can interpret this and do the "right" cast of the following
- * data. After casting, the values inside the raw-data can be accessed like normal c-structs.
- *
- * Each representation get a 8bit number, so 255 possible datatypes could be defined in the moment.
- *
- * The data and its length following is not limited by lib/representation itself. As long a both
- * hosts know the same definition of the representation, both can access the data. Keep in mind that
- * NDLCom limits packets to a length of 255byte, leaving 254bytes of payload for each
- * representation.
- *
- * Besides coding raw serial data, Representation is also used to declare the Receiver- and
- * TransmitterIds of the NDLCom protocol-header. Both functionalities are independent but use
- * similar code.
- *
- * a number of convenience functions and defines are provided by this module. Keep in mind that some
- * of them are created out of the code at compile time.
- *
- * to create a new representation do the following steps:
- *
- * create a new header file which will keep all neccessary stuff:
- *
- * @example example.h
- *
- * This is it basically... No you can use them, for to check a packet fora certain kind of data:
- *
- * @code
- *  const struct ProtocolHeader* hdr;
- *  const void* data;
- *  const struct Representation* r = (const struct Representation*)data;
- *  if ( (r->mId == REPRESENTATIONS_REPRESENTATION_ID_Example)
- *          && (hdr->mDataLen == sizeof(struct Example)) )
- *  {
- *      // do something
- *  }
- * @endcode
- *
- */
+@addtogroup group_NDLCom
+@{
 
-/**
- * @class Representation
- * @brief Abstract Representation class
- *
- * Is used to carry an id which denotes a registertype. Can be prepended a raw data field to give
- * a hint how to correctly interpret the data.
+@defgroup group_NDLCom_representation Representation
+@{
+
+@class Representation
+@brief Abstract Representation class, is used to carry an id which denotes a messagetype. Can be
+       prepended a raw data field to give a hint how to correctly interpret the data.
+
+A "Representation" is a possibility to easily define a portable message type of variable size and
+content. This is achieved by using an dedicated ID which is prepended each stream of data. When two
+talking devices know the correct mapping between ID and following raw-data and content, it can be
+easily transmitted between different systems.
+
+Using the preprended ID, the reciever can interpret can received data-stream cast it to the correct
+type. There is no mechamism to represent the actual length of the following data in this ID. We have
+to rely on the underlying message-transport-system to deliver the correct amount of bytes. This can
+be handled by NDLCom for example. After casting, the values inside the raw-data can be accessed like
+normal C-structs.  Each Representation ID is based in a 8Bit Number, so 255 possible distinct
+datatypes can be defined in the moment. Since this mechanism is relatively simple, even FPGA based
+devices can use these Representations.
+
+The type of data and its length following is not limited by lib/representation itself. As long as
+both hosts know the same definition of the representation, both can access the data. Keep in mind
+that NDLCom currently limits packets to a length of 255byte. So when introducing this 1Byte
+Representation ID there are 254Bytes of payload left for each Representation in the current setup.
+Keep in mind that there is a limited namespace of only 255 Representations.  So be sparse!
+
+Besides "naming" raw-data telegramms, lib/representation is also used to declare the Receiver- and
+TransmitterIds used in the NDLCom protocol-header. Both functionalities are independent but use
+similar code. This may be seperated in the future to limit confusion.
+
+A number of convenience functions and C-defines are provided by lib/representation. Keep in mind
+that some of them are created out of the code at compile time, thus they may change without actually
+touching them.
+
+@section creating Creating a new Representation
+
+create a new header file which will keep all neccessary stuff:
+
+@code
+ #ifndef REPRESENTATIONS_BASIC_EXAMPLE_H
+ #define REPRESENTATIONS_BASIC_EXAMPLE_H
+
+ #include "representation.h"
+
+ struct BasicExample
+ {
+     // Sruct inheritance the C way: it is always possible to
+     // cast a struct example pointer to struct Representation pointer
+     // and access the members (mBase.mId). This is "only" an 1Byte ID,
+	 // where one can look at to decide which casting to do.
+     struct Representation mBase;
+
+	 // here begins the actual payload, which is to be moved between devices.
+     uint16_t exampleInteger;
+	 double exampleDouble;
+ } __attribute__((packed));
+
+ // also, we want to have C++, to we define the corresponding class:
+ #ifdef __cplusplus
+ namespace Representations
+ {
+     struct BasicExample : public ::BasicExample {} __attribute__((packed));
+ };
+ #endif//__cplusplus
+
+ #endif//REPRESENTATIONS_BASIC_EXAMPLE_H
+@endcode
+
+Secondly, we have to add an entry line declaring an actual ID and a name. Feel free to find a number which is not occupied yet and think of a descriptive, maybe funny name for your new Representation. All this is done in struct RepresentationsNamesEntry representations[], to be found in lib/representation/src/names.c
+
+@verbatim
+--- a/software/trunk/lib/representations/src/names.c
++++ b/software/trunk/lib/representations/src/names.c
+@@ -58,6 +58,8 @@ static const struct RepresentationsNamesEntry representations[] =
+     {42, "RepresentationsWalkingSpeed"},
+     {43, "RtschedStat"},
+ 
++       {77, "BasicExample"},
++
+     // actuator messages
+     {80, "ServoSpine_Position"},
+     // continue actuator messages
+@endverbatim
+
+This is it basically...  Now, when invoking the next "make", some code created magic C-defines which allow using the Representation-Name as the string "REPRESENTATIONS_REPRESENTATION_ID_BasicExample" in your C-code.
+
+@section usage Using a Representation
+
+After declaring them like explained in @ref creating your can use them to transmit data via NDLCom.
+Example code is taken from actual STM32-code of iStruct.
+
+@code
+ // representations data structure
+ struct BasicExample data;
+ // protocol header
+ struct ProtocolHeader header;
+
+ header.mCounter = 0;
+ header.mDataLen = sizeof(struct BasicExample);
+ header.mPriority = 1;
+ // these are defines generated by Representation too... we'll deal this later.
+ header.mReceiverId = REPRESENTATIONS_DEVICE_ID_PC;
+ header.mSenderId = DEVICE_ID;
+
+ // note the clever usage of the automatically generated defines, containing the message id.
+ data.mBase.mId = REPRESENTATIONS_REPRESENTATION_ID_Temperature;
+ data.exampleInteger = 23545;
+ data.exampleDouble = 3.142;
+
+ header.mCounter++;
+ // this or something similar to send raw data of your serial device...
+ commSend(&header, &data);
+@endcode
+
+Also, on the other side of the water, your software receives NDLCom-Pakages and someone has to
+decide what to do with them. For example , your software can check for certain kind of data with
+matchting length (keep in mind that the length of an NDLCom-message is only by convention the same
+as the sizeof() the struct):
+
+@code
+ const struct ProtocolHeader* hdr;
+ const void* data;
+ const struct Representation* r = (const struct Representation*)data;
+ if ( (r->mId == REPRESENTATIONS_REPRESENTATION_ID_Example) && (hdr->mDataLen == sizeof(struct Example)) ) 
+ {
+     // do something
+ }
+@endcode
+
+Besides als the define-trickery, there are some nice functions to query strings for IDs and vice
+versa during runtime.
+
  */
 struct Representation
 {
