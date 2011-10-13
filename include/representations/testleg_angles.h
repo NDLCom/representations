@@ -26,10 +26,10 @@ struct RepresentationsTestlegAngles
     /**
      * Rotations. -32767 to 32767: -Pi to Pi
      */
-    int16_t angleHip0;
-    int16_t angleHip1;
-    int16_t angleHip2;
-    int16_t angleKnee;
+    int32_t angleHip0;
+    int32_t angleHip1;
+    int32_t angleHip2;
+    int32_t angleKnee;
 
     uint8_t mFlags; //0, if this is a valid (reachable) position.
 } __attribute__((packed));
