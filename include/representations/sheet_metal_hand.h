@@ -3,6 +3,9 @@
 
 #include "representation.h"
 
+#define REPRESENTATIONS_SHEET_METAL_HAND_MSG_TYPE_PC_TO_FPGA 0
+#define REPRESENTATIONS_SHEET_METAL_HAND_MSG_TYPE_PC_TO_FPGA 1
+
 struct SheetMetalHand
 {
     struct Representation mBase;
