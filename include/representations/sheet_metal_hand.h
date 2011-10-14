@@ -7,9 +7,30 @@ struct SheetMetalHand
 {
     struct Representation mBase;
 
-    uint16_t angle[8];
+    /**
+     * the payload contains angles OR pwm-setpoint, depending on the value of msgType
+     *
+     * if PC->FPGA:
+     *  package contains 8 angle-setpoints for the pwm-servos, in values from 0 (0%) to 706 (100%)
+     *  | pwm_le_prox | pwm_le_dis | pwm_mid_prox | pwm_mid_dis | pwm_ri_prox | pwm_ri_dis | pwm_le_swi | pwm_ri_swi |
+     *
+     * if FPGA->PC:
+     *  since the sheetmetalhand has only 6ichaus encoder, only 6 angles are reported!
+     *  package contains 6 IC-haus measurements as 12bit value, in values from TODO
+     *  | ich_le_prox | ich_le_dis | ich_mid_prox | ich_mid_dis | ich_ri_prox | ich_ri_dis |
+     *
+     */
+    uint16_t values[8];
+    /**
+     * when package comes from fpga, the synthesis time since the epoch is delivered
+     */
     uint16_t svnRev;
-    uint8_t msgType; // 0: send from uC to PC, 1: receive
+    /**
+     * this one is used to distinguish the data-direction of the telegramm
+     * 
+     * if 0 then send from FPGA to PC if 1 then send from PC to FPGA
+     */
+    uint8_t msgType;
 } __attribute__((packed));
 
 #ifdef __cplusplus
