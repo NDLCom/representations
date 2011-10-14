@@ -7,7 +7,7 @@ struct SheetMetalHand
 {
     struct Representation mBase;
 
-    uint16_t angle[6];
+    uint16_t angle[8];
     uint16_t svnRev;
     uint8_t msgType; // 0: send from uC to PC, 1: receive
 } __attribute__((packed));
