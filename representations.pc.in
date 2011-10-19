@@ -1,0 +1,10 @@
+prefix=@CMAKE_INSTALL_PREFIX@/@PROJECT_NAME@
+exec_prefix=@CMAKE_INSTALL_PREFIX@/@PROJECT_NAME@
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: @PROJECT_NAME@
+Description: Data structures for data exchange.
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lrepresentations
+Cflags: -I${includedir}
