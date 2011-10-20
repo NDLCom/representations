@@ -4,6 +4,7 @@ project(representations)
 
 set(SOURCES
     src/names.c
+    ${CMAKE_BINARY_DIR}/getsize.c
 )
 
 set(HEADERS
@@ -38,6 +39,8 @@ set(HEADERS
 )
 
 include_directories(include)
+# this is dirty, because generate-getsize get the "include/repre...h" path, which is not reachable normally...
+include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
@@ -48,15 +51,23 @@ install(TARGETS ${PROJECT_NAME}
 
 #compile a generator-program on
 #the build-host (using the native compiler 'cc').
+add_custom_command(OUTPUT getsize.c
+  COMMAND cc -o generate-c-getsize -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
+  COMMAND ./generate-c-getsize ${HEADERS} > getsize.c
+  DEPENDS ${HEADERS} src/names.c src/generate-c-getsize.c
+)
+
+#compile a generator-program on
+#the build-host (using the native compiler 'cc').
 add_custom_command(OUTPUT id.h
   COMMAND cc -o generate-c-header-id -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
   COMMAND ./generate-c-header-id > id.h
-  MAIN_DEPENDENCY src/generate-c-header-id.c
-  DEPENDS src/names.c
+  DEPENDS src/names.c src/generate-c-header-id.c
 )
 
 add_custom_target(create_id_header DEPENDS id.h)
-add_dependencies(${PROJECT_NAME} create_id_header)
+add_custom_target(create_getsize DEPENDS ${CMAKE_BINARY_DIR}/getsize.c)
+add_dependencies(${PROJECT_NAME} create_id_header create_getsize)
 
 install(FILES ${HEADERS} DESTINATION ${PROJECT_NAME}/include/representations)
 install(FILES ${CMAKE_BINARY_DIR}/id.h DESTINATION ${PROJECT_NAME}/include/representations)
