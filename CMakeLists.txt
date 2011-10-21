@@ -4,7 +4,7 @@ project(representations)
 
 set(SOURCES
     src/names.c
-    ${CMAKE_BINARY_DIR}/getsize.c
+    getsize.c
 )
 
 set(HEADERS
@@ -42,9 +42,15 @@ include_directories(include)
 # this is dirty, because generate-getsize get the "include/repre...h" path, which is not reachable normally...
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 
-add_library(${PROJECT_NAME} SHARED ${SOURCES})
+# define shared lib
+add_library(${PROJECT_NAME}_shared SHARED ${SOURCES})
+set_target_properties(${PROJECT_NAME}_shared PROPERTIES OUTPUT_NAME ${PROJECT_NAME})
 
-install(TARGETS ${PROJECT_NAME}
+# define static lib
+add_library(${PROJECT_NAME}_static STATIC ${SOURCES})
+set_target_properties(${PROJECT_NAME}_static PROPERTIES OUTPUT_NAME ${PROJECT_NAME})
+
+install(TARGETS ${PROJECT_NAME}_shared ${PROJECT_NAME}_static
     ARCHIVE DESTINATION ${PROJECT_NAME}/lib
     LIBRARY DESTINATION ${PROJECT_NAME}/lib
 )
@@ -66,11 +72,12 @@ add_custom_command(OUTPUT id.h
 )
 
 add_custom_target(create_id_header DEPENDS id.h)
-add_custom_target(create_getsize DEPENDS ${CMAKE_BINARY_DIR}/getsize.c)
-add_dependencies(${PROJECT_NAME} create_id_header create_getsize)
+add_custom_target(create_getsize DEPENDS getsize.c)
+add_dependencies(${PROJECT_NAME}_shared create_id_header create_getsize)
+add_dependencies(${PROJECT_NAME}_static create_id_header create_getsize)
 
 install(FILES ${HEADERS} DESTINATION ${PROJECT_NAME}/include/representations)
-install(FILES ${CMAKE_BINARY_DIR}/id.h DESTINATION ${PROJECT_NAME}/include/representations)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/id.h DESTINATION ${PROJECT_NAME}/include/representations)
 
-configure_file(representations.pc.in representations.pc @ONLY)
-install(FILES ${CMAKE_BINARY_DIR}/representations.pc DESTINATION pkgconfig)
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/${PROJECT_NAME}.pc.in ${PROJECT_NAME}.pc @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.pc DESTINATION pkgconfig)
