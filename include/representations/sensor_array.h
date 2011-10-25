@@ -10,16 +10,6 @@
         //HW1: 14 channels in the moment MZ:...?
 #define REPRESENTATIONS_SENSOR_ARRAY_NUMMUXE 3
         //HW1: 3 dedicated mux-devices
-/**
- * @brief Defines used by USER and uC to adjust state and behaviour of existing jobs
- */
-#define CMD_JOBMANAGER_JOBMASK      0xFF000000  /**< mask to be used with parameter to get job selection mask*/
-#define CMD_JOBMANAGER_HEARTBEAT    0x80000000  /**< mask for the heartbeat job (if bit is set, job will be enabled. it will be disabled otherwise)*/
-#define CMD_JOBMANAGER_SELF         0x40000000
-#define CMD_JOBMANAGER_SAMPLE       0x20000000
-#define CMD_JOBMANAGER_CONDUCTANCE  0x10000000
-#define CMD_JOBMANAGER_DISTANCE     0x08000000
-#define CMD_JOBMANAGER_DRIFTCOMP    0x04000000
 
 #ifdef __cplusplus
 namespace Representations
