@@ -24,6 +24,7 @@ set(HEADERS
 	include/representations/memory.h
 	include/representations/names.h
 	include/representations/ping.h
+	include/representations/pose.h
 	include/representations/register.h
 	include/representations/representation.h
 	include/representations/robot_fpga_memory_map.h
