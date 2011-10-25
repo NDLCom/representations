@@ -37,6 +37,10 @@ namespace Representations
         } __attribute__((packed)) data;
     } __attribute__((packed));
 
+#define REPRESENTATIONS_SENSORARRAY_MODE_RAW           0
+#define REPRESENTATIONS_SENSORARRAY_MODE_THRESHOLDED   1
+#define REPRESENTATIONS_SENSORARRAY_MODE_FILTERED      2
+
     /**
      * \brief This telegram contains the data of all possible channels.
      * a complete measurement
@@ -45,43 +49,11 @@ namespace Representations
     {
         struct Representation mBase;
 
-        /**
-         * Entries are conductances in arbitrary units.
-         */
-        int32_t matrix[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
-
-    } __attribute__((packed));
-
-    /**
-     * \brief This telegram contains the data of all possible channels.
-     * a complete measurement
-     */
-    struct SensorArray_thresholdedMatrixData
-    {
-        struct Representation mBase;
+        /** Possible values: REPRESENTATIONS_SENSORARRAY_MODE_* */
+        uint8_t mMode;
 
         /**
          * Entries are conductances in arbitrary units.
-         */
-        int32_t matrix[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
-
-    } __attribute__((packed));
-
-    /**
-     * \brief DEPRECATED! This telegram contains the data of all possible channels.
-     * Thresholded raw-values.
-     */
-    struct SensorArray_matrixFilteredData
-    {
-        struct Representation mBase;
-
-        /**
-         * Bit 1: threshold
-         * Bit 2: low pass
-         */
-        uint8_t mode;
-        /**
-         * Filtered data.
          */
         int32_t matrix[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
 
