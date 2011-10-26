@@ -22,18 +22,18 @@ struct RepresentationsPose
     uint8_t mMode;
 
     /**
-     * Rotations. -32767 to 32767: -Pi to Pi
+     * Rotation in radian.
      */
-    float rotX;
-    float rotY;
-    float rotZ;
+    float mRotationX;
+    float mRotationY;
+    float mRotationZ;
 
     /**
      * Translations. Unit: mm
      */
-    float transX;
-    float transY;
-    float transZ;
+    float mTranslationX;
+    float mTranslationY;
+    float mTranslationZ;
 } __attribute__((packed));
 
 #ifdef __cplusplus
