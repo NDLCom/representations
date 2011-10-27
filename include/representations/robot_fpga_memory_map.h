@@ -56,13 +56,23 @@ enum {ENABLE=1, DIRECT_PWM=4, SPEED_PRE_CONTROL=8, DISABLE_LIMITER=16};
  * command values which are send
  * to the bldc joints
  */
+#if __BYTE_ORDER == __BIG_ENDIAN
+struct BLDCJointCommands
+{
+    uint32_t speed; // only 24 bits are used (slow speed: <2000, high speed: ca. 20000)
+    int16_t position; // (-45degree: -2950, 0degree: 0, 45degree: 2950)
+    uint8_t unused;
+    uint8_t config;
+} __attribute__((packed));
+#else
 struct BLDCJointCommands
 {
     uint8_t config;
     uint8_t unused;
     int16_t position; // (-45degree: -2950, 0degree: 0, 45degree: 2950)
-    uint32_t max_speed; // only 24 bits are used (slow speed: <2000, high speed: ca. 20000)
+    uint32_t speed; // only 24 bits are used (slow speed: <2000, high speed: ca. 20000)
 } __attribute__((packed));
+#endif
 
 /**
  * command values which are send
@@ -70,7 +80,13 @@ struct BLDCJointCommands
  */
 struct AnkleCommands
 {
-    uint8_t values[16];
+    uint8_t config;
+    uint8_t unused1;
+    int16_t pitch;
+    int16_t roll;
+    uint16_t speed;
+    uint16_t unused[4];
+    //uint8_t values[16];
 } __attribute__((packed));
 
 /**
@@ -79,7 +95,12 @@ struct AnkleCommands
  */
 struct ToeCommands
 {
-    uint8_t values[8];
+    uint8_t config;
+    uint8_t unused1;
+    int16_t position;
+    uint16_t speed;
+    uint16_t unused;
+    //uint8_t values[8];
 } __attribute__((packed));
 
 /**
@@ -88,7 +109,12 @@ struct ToeCommands
  */
 struct SpineCommands
 {
-    uint8_t values[32];
+    uint8_t config;
+    uint8_t unused1;
+    int16_t position[6];
+    uint16_t speed;
+    uint16_t unused[8];
+    //uint8_t values[32];
 } __attribute__((packed));
 
 /**
