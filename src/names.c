@@ -78,47 +78,99 @@ static const struct RepresentationsNamesEntry representations[] =
  */
 static const struct RepresentationsNamesEntry devices[] =
 {
-    {0x00, "###ERROR###"},
-    {0xff, "BROADCAST"},
+    {0, "###ERROR###"},
+    {255, "BROADCAST"},
 
     // add your class name here (and increment id):
     // first segment (1-127): iStruct
     // --------------------------------------------
-    {0x01, "PC"},
-    {0x02, "Suzaku"},
-    {0x08, "SensorCrumb"},
-    {0x09, "7x7anadaq"},
-    {0x0a, "DMSBoard_11"},
-    {0x0b, "mdaq"},
-    {0x0c, "DMSBoard_12"},
-    {0x0d, "mdaq2"},
-    {0x10, "HipPitchJoint"},
-    {0x11, "HipYawJoint"},
-    {0x12, "HipRollJoint"},
-    {0x13, "KneeJoint"},
-    {0x14, "AnkleActuator1"},
-    {0x15, "AnkleActuator2"},
-    {0x20, "ServoSpine"},
-    {0x21, "DevelMotor1"},
-    {0x22, "DevelMotor2"},
-    {0x23, "DevelMotor3"},
-    {0x24, "DevelMotor4"},
-    {0x25, "DevelMotor5"},
-    {0x26, "DevelMotor6"},
-    {0x31, "SpineMotor1"},
-    {0x32, "SpineMotor2"},
-    {0x33, "SpineMotor3"},
-    {0x34, "SpineMotor4"},
-    {0x35, "SpineMotor5"},
-    {0x36, "SpineMotor6"},
+
+    // GUIs and Central Electronics (1-9)
+    {1, "ControlGUI"},
+    {3, "Suzaku"},
+    
+    // left front leg/arm (10-19)
+    {10, "LFHipJoint1"},
+    {11, "LFHipJoint2"},
+    {12, "LFHipJoint3"},
+    {13, "LFKneeJoint"},
+    {14, "LFAnkleJoint"},
+    {15, "LFToeJoint"},
+    {16, "LFFootSensorBoard1"},
+    {17, "LFFootSensorBoard2"},
+    {18, "old_HipJoint3"}, // TODO: remove me
+    {19, "old_KneeJoint"}, // TODO: remove me
+
+    // right front leg/arm (20-29)
+    {20, "RFHipJoint1"},
+    {21, "RFHipJoint2"},
+    {22, "RFHipJoint3"},
+    {23, "RFKneeJoint"},
+    {24, "RFAnkleJoint"},
+    {25, "RFToeJoint"},
+    {26, "RFFootSensorBoard1"},
+    {27, "RFFootSensorBoard2"},
+
+    // left rear leg (30-39)
+    {30, "LRHipJoint1"},
+    {31, "LRHipJoint2"},
+    {32, "LRHipJoint3"},
+    {33, "LRKneeJoint"},
+    {34, "LRAnkleJoint"},
+    {35, "LRToeJoint"},
+    {36, "LRFootSensorBoard1"},
+    {37, "LRFootSensorBoard2"},
+
+    // right rear leg (40-49)
+    {40, "RRHipJoint1"},
+    {41, "RRHipJoint2"},
+    {42, "RRHipJoint3"},
+    {43, "RRKneeJoint"},
+    {44, "RRAnkleJoint"},
+    {45, "RRToeJoint"},
+    {46, "RRFootSensorBoard1"},
+    {47, "RRFootSensorBoard2"},
+
+    // spine (50-59)
+    {50, "SpineJoint"},
+    {51, "SpineSensorBoard"},
+
+    // (60-89) reserved for head,tail,...
+
+    // debug stuff (90-127)
+    {90, "SensorCrumb"},
+    {91, "7x7anadaq"},
+    {92, "DMSBoard_11"},
+    {93, "mdaq"},
+    {94, "DMSBoard_12"},
+    {95, "mdaq2"},
+    {96, "HipJoint1"},
+    {97, "HipJoint2"},
+    {98, "HipJoint3"},
+    {99, "KneeJoint"},
+    {100, "AnkleActuator1"},
+    {101, "AnkleActuator2"},
+    {102, "ServoSpine"},
+    {103, "DevelMotor1"},
+    {104, "DevelMotor2"},
+    {105, "DevelMotor3"},
+    {106, "DevelMotor4"},
+    {107, "DevelMotor5"},
+    {108, "DevelMotor6"},
+    {109, "SpineMotor1"},
+    {110, "SpineMotor2"},
+    {111, "SpineMotor3"},
+    {112, "SpineMotor4"},
+    {113, "SpineMotor5"},
+    {114, "SpineMotor6"},
 
     // second segment (128-254): SeeGrip
     // --------------------------------------------
-    {0x81, "CAM_TCM8230MD"},
-    {0x82, "SheetMetalHand"},    
+    {128, "CAM_TCM8230MD"},
+    {129, "SheetMetalHand"},    
 
     //end-of-list
-    {0x00,0},
+    {0,0},
 };
 
 
