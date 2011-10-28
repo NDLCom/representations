@@ -166,8 +166,8 @@ static const struct RepresentationsNamesEntry devices[] =
 
     // second segment (128-254): SeeGrip
     // --------------------------------------------
-    {128, "CAM_TCM8230MD"},
-    {129, "SheetMetalHand"},    
+    {129, "CAM_TCM8230MD"},
+    {130, "SheetMetalHand"},    
 
     //end-of-list
     {0,0},
