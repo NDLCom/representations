@@ -3,8 +3,8 @@
 
 #include "representation.h"
 
-#define REPRESENTATIONS_SHEET_METAL_HAND_MSG_TYPE_FPGA_TO_PC 0
-#define REPRESENTATIONS_SHEET_METAL_HAND_MSG_TYPE_PC_TO_FPGA 1
+#define REPRESENTATIONS_SHEET_METAL_HAND_MSG_TYPE_FPGA_TO_ControlGUI 0
+#define REPRESENTATIONS_SHEET_METAL_HAND_MSG_TYPE_ControlGUI_TO_FPGA 1
 
 struct SheetMetalHand
 {
@@ -13,11 +13,11 @@ struct SheetMetalHand
     /**
      * the payload contains angles OR pwm-setpoint, depending on the value of msgType
      *
-     * if PC->FPGA:
+     * if ControlGUI->FPGA:
      *  package contains 8 angle-setpoints for the pwm-servos, in values from 0 (0%) to 706 (100%)
      *  | pwm_le_prox | pwm_le_dis | pwm_mid_prox | pwm_mid_dis | pwm_ri_prox | pwm_ri_dis | pwm_le_swi | pwm_ri_swi |
      *
-     * if FPGA->PC:
+     * if FPGA->ControlGUI:
      *  since the sheetmetalhand has only 6ichaus encoder, only 6 angles are reported!
      *  package contains 6 IC-haus measurements as 12bit value, in values from TODO
      *  | ich_le_prox | ich_le_dis | ich_mid_prox | ich_mid_dis | ich_ri_prox | ich_ri_dis |
@@ -31,7 +31,7 @@ struct SheetMetalHand
     /**
      * this one is used to distinguish the data-direction of the telegramm
      * 
-     * if 0 then send from FPGA to PC if 1 then send from PC to FPGA
+     * if 0 then send from FPGA to ControlGUI if 1 then send from ControlGUI to FPGA
      */
     uint8_t msgType;
 } __attribute__((packed));
