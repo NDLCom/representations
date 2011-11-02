@@ -87,6 +87,7 @@ static const struct RepresentationsNamesEntry devices[] =
 
     // GUIs and Central Electronics (1-9)
     {1, "ControlGUI"},
+    {2, "MARS"},
     {3, "Suzaku"},
     
     // left front leg/arm (10-19)
