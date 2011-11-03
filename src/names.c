@@ -39,7 +39,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {23, "ThermometerDS18B20"},
     {24, "Temperature"},
     {25, "DmsRaw"},
-//    {26, ""},
+    {26, "RepresentationsTimestamp"},
     {27, "RegisterValueQuery"},
     {28, "RegisterValueWrite"},
     {29, "RegisterValueResponse"},

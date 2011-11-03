@@ -3,7 +3,10 @@
 
 #include "representation.h"
 
-struct Timestamp
+/**
+ * Timestamped data follows this timestamp in the same NDLCom-message.
+ */
+struct RepresentationsTimestamp
 {
     /**
      * Sruct inheritance the c way: it is always possible to
@@ -12,13 +15,18 @@ struct Timestamp
      */
     struct Representation mBase;
 
-    float mMillis;
+    /**
+     * Actual timestamp.
+     */
+    uint64_t mMicroseconds;
 } __attribute__((packed));
+
 
 #ifdef __cplusplus
 namespace Representations
 {
-    struct Timestamp : public ::Timestamp {} __attribute__((packed));
+    /** Also add Timestamp to the Representations namespace for C++ */
+    struct Timestamp : public ::RepresentationsTimestamp {} __attribute__((packed));
 };
 #endif
 
