@@ -3,6 +3,7 @@
 #  @PROJECT_NAME@_FOUND - System has @PROJECT_NAME@
 #  @PROJECT_NAME@_INCLUDE_DIRS - The @PROJECT_NAME@ include directories
 #  @PROJECT_NAME@_LIBRARIES - The libraries needed to use @PROJECT_NAME@
+#  @PROJECT_NAME@_LIBRARIES_STATIC - The libraries needed to use @PROJECT_NAME@ in a static linkage
 
 find_path(@PROJECT_NAME@_INCLUDE_DIR NAMES @PROJECT_NAME@/id.h
     PATHS @CMAKE_INSTALL_PREFIX@/@PROJECT_NAME@/include )
@@ -13,7 +14,11 @@ find_path(@PROJECT_NAME@_LIBRARY_DIR NAMES lib@PROJECT_NAME@.so
 find_library(@PROJECT_NAME@_LIBRARY NAMES @PROJECT_NAME@
     PATHS @CMAKE_INSTALL_PREFIX@/@PROJECT_NAME@/lib )
 
+find_library(@PROJECT_NAME@_LIBRARY_STATIC NAMES lib@PROJECT_NAME@.a
+    PATHS @CMAKE_INSTALL_PREFIX@/@PROJECT_NAME@/lib )
+
 set(@PROJECT_NAME@_LIBRARIES ${@PROJECT_NAME@_LIBRARY} )
+set(@PROJECT_NAME@_LIBRARIES_STATIC ${@PROJECT_NAME@_LIBRARY_STATIC} )
 set(@PROJECT_NAME@_LIBRARY_DIRS ${@PROJECT_NAME@_LIBRARY_DIR} )
 set(@PROJECT_NAME@_INCLUDE_DIRS ${@PROJECT_NAME@_INCLUDE_DIR} )
 
@@ -22,7 +27,14 @@ include(FindPackageHandleStandardArgs)
 # if all listed variables are TRUE
 find_package_handle_standard_args(@PROJECT_NAME@ DEFAULT_MSG
                                   @PROJECT_NAME@_LIBRARY
+                                  @PROJECT_NAME@_LIBRARY_STATIC
                                   @PROJECT_NAME@_LIBRARY_DIR
-                                  @PROJECT_NAME@_INCLUDE_DIR)
+                                  @PROJECT_NAME@_INCLUDE_DIR
+                                  )
 
-mark_as_advanced(@PROJECT_NAME@_INCLUDE_DIR @PROJECT_NAME@_LIBRARY @PROJECT_NAME@_LIBRARY_DIR)
+mark_as_advanced(
+    @PROJECT_NAME@_INCLUDE_DIR
+    @PROJECT_NAME@_LIBRARY
+    @PROJECT_NAME@_LIBRARY_STATIC
+    @PROJECT_NAME@_LIBRARY_DIR
+    )
