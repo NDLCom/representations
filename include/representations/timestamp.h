@@ -16,7 +16,7 @@ struct RepresentationsTimestamp
     struct Representation mBase;
 
     /**
-     * Actual timestamp.
+     * Actual timestamp. Byte-order: little-endian
      */
     uint64_t mMicroseconds;
 } __attribute__((packed));
