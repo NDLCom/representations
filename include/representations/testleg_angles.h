@@ -25,6 +25,7 @@ struct RepresentationsTestlegAngles
 
     /**
      * Rotations. -32767 to 32767: -Pi to Pi
+     * We use larger (int32 instead of int16) variables to send higher speeds than 1 turn per second.
      */
     int32_t angleHip0;
     int32_t angleHip1;
