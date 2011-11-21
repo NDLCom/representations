@@ -12,7 +12,7 @@ struct TelemetryValues
 {
     struct Representation mBase;
 
-    uint16_t value[32];
+    uint16_t value[16];
 } __attribute__((packed));
 
 #ifdef __cplusplus
