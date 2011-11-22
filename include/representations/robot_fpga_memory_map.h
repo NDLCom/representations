@@ -142,12 +142,47 @@ struct LegCommands
  * which are handled by the fpga on the
  * suzaku board
  */
-struct RobotFPGAMemoryMap
+struct MotorFPGAMemoryMap
 {
     const struct LegTelemetry leg_telemetry[4];
     const struct SpineTelemetry spine_telemetry;
     struct LegCommands leg_commands[4];
     struct SpineCommands spine_commands;
 } __attribute__((packed));
+
+
+
+
+#if __BYTE_ORDER == __BIG_ENDIAN
+struct RS232DevicesMemoryMap
+{
+    //uint8_t unused1[3];
+    uint32_t relay_board_command;
+    uint8_t unused2[80];
+    //uint8_t unused3[3];
+    uint32_t relay_board_relay_status;
+    //uint8_t unused4[3];
+    uint32_t relay_board_fuse_status;
+    //uint8_t unused5[3];
+    uint32_t relay_board_mosfet_status;
+    //uint8_t unused6[3];
+    uint32_t relay_board_error_status;
+} __attribute__((packed));
+#else
+struct RS232DevicesMemoryMap
+{
+    uint8_t relay_board_command;
+    uint8_t unused1[3];
+    uint8_t unused2[80];
+    uint8_t relay_board_relay_status;
+    uint8_t unused3[3];
+    uint8_t relay_board_fuse_status;
+    uint8_t unused4[3];
+    uint8_t relay_board_mosfet_status;
+    uint8_t unused5[3];
+    uint8_t relay_board_error_status;
+    uint8_t unused6[3];
+} __attribute__((packed));
+#endif
 
 #endif //__REPRESENTATIONS_ROBOT_FPGA_MEMORY_MAP_H_
