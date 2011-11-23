@@ -14,12 +14,15 @@ struct SheetMetalHand
      * the payload contains angles OR pwm-setpoint, depending on the value of msgType
      *
      * if ControlGUI->FPGA:
-     *  package contains 8 angle-setpoints for the pwm-servos, in values from 0 (0%) to 706 (100%)
+     *  package contains 8 angle-setpoints for the pwm-servos, as values from 0x0000 (0%) to 0x0706 (100%)
      *  | pwm_le_prox | pwm_le_dis | pwm_mid_prox | pwm_mid_dis | pwm_ri_prox | pwm_ri_dis | pwm_le_swi | pwm_ri_swi |
+     *  note that the real hardware has limitations on how far the servo can move. these limits
+     *  should be guarded by the one who is transmitting the angles. the vhdl-code does not know
+     *  these!
      *
      * if FPGA->ControlGUI:
      *  since the sheetmetalhand has only 6ichaus encoder, only 6 angles are reported!
-     *  package contains 6 IC-haus measurements as 12bit value, in values from TODO
+     *  package contains 6 IC-haus measurements as 12bit value, in values from 0 to 4096
      *  | ich_le_prox | ich_le_dis | ich_mid_prox | ich_mid_dis | ich_ri_prox | ich_ri_dis |
      *
      */
@@ -30,7 +33,7 @@ struct SheetMetalHand
     uint16_t svnRev;
     /**
      * this one is used to distinguish the data-direction of the telegramm
-     * 
+     *
      * if 0 then send from FPGA to ControlGUI if 1 then send from ControlGUI to FPGA
      */
     uint8_t msgType;
