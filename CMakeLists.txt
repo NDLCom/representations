@@ -28,6 +28,7 @@ set(HEADERS
 	include/representations/register.h
 	include/representations/representation.h
 	include/representations/robot_fpga_memory_map.h
+	include/representations/relay_board_msg_design.h
 	include/representations/sensor_array.h
 	include/representations/servospine.h
 	include/representations/sheet_metal_hand.h
