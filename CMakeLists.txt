@@ -7,38 +7,8 @@ set(SOURCES
     getsize.c
 )
 
-set(HEADERS
-	include/representations/acceleration.h
-	include/representations/angular_offset_request.h
-	include/representations/bldc_joint_telemetry.h
-	include/representations/cam_tcm8230md.h
-	include/representations/commands.h
-	include/representations/debug_message.h
-	include/representations/distance_si1120.h
-	include/representations/dms_board_config.h
-	include/representations/dms_dac_values.h
-	include/representations/dms_raw.h
-	include/representations/force_torque.h
-	include/representations/joint_angles.h
-	include/representations/leg_position.h
-	include/representations/memory.h
-	include/representations/names.h
-	include/representations/ping.h
-	include/representations/pose.h
-	include/representations/register.h
-	include/representations/representation.h
-	include/representations/robot_fpga_memory_map.h
-	include/representations/relay_board_msg_design.h
-	include/representations/sensor_array.h
-	include/representations/servospine.h
-	include/representations/sheet_metal_hand.h
-	include/representations/telemetry_values.h
-	include/representations/temperature.h
-	include/representations/testleg_angles.h
-	include/representations/thermometer_ds18b20.h
-	include/representations/timestamp.h
-	include/representations/walking.h
-)
+# we are lazy... adding new representations means changing the HEADERS variable. so we glob it
+FILE(GLOB HEADERS include/representations/*.h)
 
 include_directories(include)
 # this is dirty, because generate-getsize get the "include/repre...h" path, which is not reachable normally...
