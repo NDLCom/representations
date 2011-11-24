@@ -4,8 +4,8 @@
 #include "representation.h"
 
 /**
- * 32 byte telemetry values which are send
- * by the BLDC Joints
+ * 32 byte telemetry values 
+ * wich are memory mapped in the suzaku
  */
 struct BLDCJointTelemetry
 {

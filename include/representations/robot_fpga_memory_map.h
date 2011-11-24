@@ -3,6 +3,7 @@
 
 #include "representation.h"
 #include "bldc_joint_telemetry.h"
+#include "imu_data.h"
 
 /**
  * telemetry values which are send
@@ -151,25 +152,18 @@ struct MotorFPGAMemoryMap
 } __attribute__((packed));
 
 
-
-
 #if __BYTE_ORDER == __BIG_ENDIAN
-struct RS232DevicesMemoryMap
+struct RelayBoardFPGAMemoryMap
 {
-    //uint8_t unused1[3];
     uint32_t relay_board_command;
     uint8_t unused2[80];
-    //uint8_t unused3[3];
     uint32_t relay_board_relay_status;
-    //uint8_t unused4[3];
     uint32_t relay_board_fuse_status;
-    //uint8_t unused5[3];
     uint32_t relay_board_mosfet_status;
-    //uint8_t unused6[3];
     uint32_t relay_board_error_status;
 } __attribute__((packed));
 #else
-struct RS232DevicesMemoryMap
+struct RelayBoardFPGAMemoryMap
 {
     uint8_t relay_board_command;
     uint8_t unused1[3];
