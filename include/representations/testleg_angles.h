@@ -27,12 +27,16 @@ struct RepresentationsTestlegAngles
      * Rotations. -32767 to 32767: -Pi to Pi
      * We use larger (int32 instead of int16) variables to send higher speeds than 1 turn per second.
      */
-    int32_t angleHip0;
-    int32_t angleHip1;
-    int32_t angleHip2;
-    int32_t angleKnee;
+    int32_t mAngleHip0;
+    int32_t mAngleHip1;
+    int32_t mAngleHip2;
+    int32_t mAngleKnee;
 
-    uint8_t mFlags; //0, if this is a valid (reachable) position.
+    int32_t mAngleAnkleX; ///< roll of ankle joint
+    int32_t mAngleAnkleY; ///< pitch
+    int32_t mAngleAnkleZ; ///< yaw
+
+    uint8_t mFlags; ///< Look at macros above.
 } __attribute__((packed));
 
 #ifdef __cplusplus
