@@ -8,7 +8,7 @@
 // designing message: commandos
 /* 
  * we have 8 channels on the relay board. 
- * bit 1 turns channel 1 on/off, bit 2 --> channel 2,... 
+ * bit 0 turns channel 1 on/off, bit 1 --> channel 2,... 
  * request all channels 0 = no request, 1 = request
  */
 struct RelayBoardCommands
@@ -21,10 +21,10 @@ struct RelayBoardCommands
 
 // designing message: telemetry values
 /* 
- * 1st bit = active channel
- * 2nd bit = error flag
- * 3rd bit = tripped fuse
- * 4th bit = mosfet dead 
+ * 0 bit = active channel
+ * 1 bit = error flag
+ * 2 bit = tripped fuse
+ * 3 bit = mosfet dead 
  */
 struct RelayBoardTelemetry
 {
