@@ -1,5 +1,5 @@
 /**
- * @file lib/representations/include/commands.h
+ * @file lib/representations/include/representations/commands.h
  * @brief Define structs for commands without data.
  */
 

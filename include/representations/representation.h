@@ -1,5 +1,5 @@
 /**
- * @file lib/representation/include/representations/representation.h
+ * @file lib/representations/include/representations/representation.h
  *
  * @brief  Define a struct as a common base for representations.
  *         This file can be included in C files.
@@ -146,9 +146,13 @@ Besides als the define-trickery, there are some nice functions to query strings 
 versa during runtime.
 
  */
+
+/**
+ * Common data structure at the beginning of each data frame.
+ */
 struct Representation
 {
-    uint8_t mId; /** the register id */
+    uint8_t mId; /** the Representation-Id */
 }  __attribute__((packed));
 
 #ifdef __cplusplus
@@ -173,7 +177,15 @@ int representationsGetSize(uint8_t id);
 /**
  * @namespace Representations
  *
- * @brief Common code for data storage shared by microcontroller and GUI programs.
+ * @brief Common code for data storage shared by microcontroller and
+ *        GUI programs.
+ * We can not put everything in this namespace because data types should still
+ * be visible in plain C. Using the Representations-Namespace can make C++-Code
+ * shorter while keeping the list of exported names clean (starting with Representation).
+ * Example: if you have a datatype 'struct Foo', it is not clear from which
+ *          library this type is defined.
+ * Instead, use 'struct RepresentationsFoo' for plain C,
+ *          and 'Representations::Foo' for C++.
  */
 namespace Representations
 {
