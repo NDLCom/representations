@@ -11,7 +11,5 @@
 struct RESET {  struct Representation mBase; } __attribute__((packed));
 struct STOP {  struct Representation mBase; } __attribute__((packed));
 struct RESUME {  struct Representation mBase; } __attribute__((packed));
-struct SensorArray_Cmd {  struct Representation mBase; } __attribute__((packed));
-struct DMSBoard_Command {  struct Representation mBase; } __attribute__((packed));
 
 #endif

@@ -26,7 +26,6 @@ static const struct RepresentationsNamesEntry representations[] =
 
     {11, "Acceleration"},
 
-    {13, "SensorArray_Cmd"},
     {14, "SensorArray_matrixData"},
     {15, "SensorArray_vectorData"},
     {16, "SensorArray_channelData"},
@@ -35,7 +34,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {19, "DebugMessage"},
     {20, "DistanceSI1120"},
     {21, "ForceTorque"},
-    {22, "DMSBoard_Command"},
+
     {23, "ThermometerDS18B20"},
     {24, "Temperature"},
     {25, "DmsRaw"},
