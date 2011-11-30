@@ -182,10 +182,10 @@ int representationsGetSize(uint8_t id);
  * We can not put everything in this namespace because data types should still
  * be visible in plain C. Using the Representations-Namespace can make C++-Code
  * shorter while keeping the list of exported names clean (starting with Representation).
- * Example: if you have a datatype 'struct Foo', it is not clear from which
+ * Example: if you have a datatype struct Foo, it is not clear from which
  *          library this type is defined.
- * Instead, use 'struct RepresentationsFoo' for plain C,
- *          and 'Representations::Foo' for C++.
+ * Instead, use struct RepresentationsFoo for plain C,
+ *          and Representations::Foo for C++.
  */
 namespace Representations
 {
