@@ -11,10 +11,11 @@
 #include "stdint.h" /* for size_t */
 
 /**
-@addtogroup group_NDLCom
+@addtogroup Communication
 @{
-
-@defgroup group_NDLCom_representation Representation
+@addtogroup Communication_NDLCom
+@{
+@defgroup Communication_NDLCom_representation Representation
 @{
 
 @class Representation
@@ -205,6 +206,7 @@ namespace Representations
 #endif/*__cplusplus*/
 
 /**
+ * @}
  * @}
  * @}
  */
