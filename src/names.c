@@ -172,6 +172,7 @@ static const struct RepresentationsNamesEntry devices[] =
     // --------------------------------------------
     {129, "CAM_TCM8230MD"},
     {130, "SheetMetalHand"},    
+	{131, "BaseBoard"},
 
     //end-of-list
     {0,0},
