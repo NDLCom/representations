@@ -23,6 +23,7 @@ struct IMUData
 struct IMUDataMessage
 {
     struct Representation mBase;
+    uint8_t imu_id;
     struct IMUData data;
 } __attribute__((packed));
 
