@@ -7,7 +7,7 @@
 
 /**
  * telemetry values which are send
- * by the ankle joints
+ * by the ankle joints (32 bytes)
  */
 struct AnkleTelemetry
 {
@@ -31,20 +31,20 @@ struct AnkleTelemetry
 
 /**
  * telemetry values which are send
- * by the Toes
+ * by the Toes (32 bytes)
  */
 struct ToeTelemetry
 {
-    uint16_t values[8];
+    uint16_t values[16];
 } __attribute__((packed));
 
 /**
  * telemetry values which are send
- * by the spine
+ * by the spine (128 bytes)
  */
 struct SpineTelemetry
 {
-    uint16_t values[32];
+    uint16_t values[64];
 } __attribute__((packed));
 
 /**
@@ -55,15 +55,15 @@ enum {ENABLE=1, DIRECT_PWM=4, SPEED_PRE_CONTROL=8, DISABLE_LIMITER=16};
 
 /**
  * command values which are send
- * to the bldc joints
+ * to the bldc joints (8 bytes)
  */
 #if __BYTE_ORDER == __BIG_ENDIAN
 struct BLDCJointCommands
 {
-    uint32_t speed; // only 24 bits are used (slow speed: <2000, high speed: ca. 20000)
     int16_t position; // (-45degree: -2950, 0degree: 0, 45degree: 2950)
     uint8_t unused;
     uint8_t config;
+    uint32_t speed; // only 24 bits are used (slow speed: <2000, high speed: ca. 20000)
 } __attribute__((packed));
 #else
 struct BLDCJointCommands
@@ -77,32 +77,51 @@ struct BLDCJointCommands
 
 /**
  * command values which are send
- * to the ankle joints
+ * to the ankle joints (8 bytes)
  */
+#if __BYTE_ORDER == __BIG_ENDIAN
+struct AnkleCommands
+{
+    int16_t pitch;
+    uint8_t unused;
+    uint8_t config;
+    uint16_t speed;
+    int16_t roll;
+} __attribute__((packed));
+#else
 struct AnkleCommands
 {
     uint8_t config;
-    uint8_t unused1;
+    uint8_t unused;
     int16_t pitch;
     int16_t roll;
     uint16_t speed;
-    uint16_t unused[4];
-    //uint8_t values[16];
 } __attribute__((packed));
+#endif
 
 /**
  * command values which are send
- * to the toes
+ * to the toes (8 bytes)
  */
+#if __BYTE_ORDER == __BIG_ENDIAN
 struct ToeCommands
 {
     uint8_t config;
-    uint8_t unused1;
+    uint8_t unused;
     int16_t position;
     uint16_t speed;
-    uint16_t unused;
-    //uint8_t values[8];
+    uint16_t unused1;
 } __attribute__((packed));
+#else
+struct ToeCommands
+{
+    int16_t position;
+    uint8_t unused;
+    uint8_t config;
+    uint16_t unused;
+    uint16_t speed;
+} __attribute__((packed));
+#endif
 
 /**
  * command values which are send
@@ -125,7 +144,7 @@ struct LegTelemetry
 {
     struct BLDCJointTelemetry bldc_joint[4];
     struct AnkleTelemetry ankle_joint;
-    struct ToeTelemetry toe;
+    struct ToeTelemetry toe_joint;
 } __attribute__((packed));
 
 /**
@@ -135,7 +154,7 @@ struct LegCommands
 {
     struct BLDCJointCommands bldc_joint[4];
     struct AnkleCommands ankle_joint;
-    struct ToeCommands toe;
+    struct ToeCommands toe_joint;
 } __attribute__((packed));
 
 /**
@@ -155,27 +174,26 @@ struct MotorFPGAMemoryMap
 #if __BYTE_ORDER == __BIG_ENDIAN
 struct RelayBoardFPGAMemoryMap
 {
-    uint32_t relay_board_command;
-    uint8_t unused2[80];
-    uint32_t relay_board_relay_status;
-    uint32_t relay_board_fuse_status;
-    uint32_t relay_board_mosfet_status;
-    uint32_t relay_board_error_status;
+    //uint32_t relay_board_command;
+    uint8_t unused1[3];
+    uint8_t relay_board_command;
+    uint32_t unused2[33];
+    uint8_t relay_board_error_status;
+    uint8_t relay_board_mosfet_status;
+    uint8_t relay_board_fuse_status;
+    uint8_t relay_board_relay_status;
 } __attribute__((packed));
 #else
+#error hallo
 struct RelayBoardFPGAMemoryMap
 {
     uint8_t relay_board_command;
     uint8_t unused1[3];
-    uint8_t unused2[80];
+    uint32_t unused2[33];
     uint8_t relay_board_relay_status;
-    uint8_t unused3[3];
     uint8_t relay_board_fuse_status;
-    uint8_t unused4[3];
     uint8_t relay_board_mosfet_status;
-    uint8_t unused5[3];
     uint8_t relay_board_error_status;
-    uint8_t unused6[3];
 } __attribute__((packed));
 #endif
 
