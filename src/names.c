@@ -92,7 +92,7 @@ static const struct RepresentationsNamesEntry devices[] =
     {1, "ControlGUI"},
     {2, "MARS"},
     {3, "Suzaku"},
-    
+
     // left front leg/arm (10-19)
     {10, "LFHipJoint1"},
     {11, "LFHipJoint2"},
@@ -171,8 +171,11 @@ static const struct RepresentationsNamesEntry devices[] =
     // second segment (128-254): SeeGrip
     // --------------------------------------------
     {129, "CAM_TCM8230MD"},
-    {130, "SheetMetalHand"},    
-	{131, "BaseBoard"},
+    {130, "SheetMetalHand"},
+    {131, "BaseBoard"},
+    {132, "microDMSBoard"},
+    {133, "CamControl_PSOC"},
+    {134, "CamControl_FPGA"},
 
     //end-of-list
     {0,0},
