@@ -57,7 +57,7 @@ enum {ENABLE=1, DIRECT_PWM=4, SPEED_PRE_CONTROL=8, DISABLE_LIMITER=16};
  * command values which are send
  * to the bldc joints (8 bytes)
  */
-#if __BYTE_ORDER == __BIG_ENDIAN
+#ifdef __BIG_ENDIAN__
 struct BLDCJointCommands
 {
     int16_t position; // (-45degree: -2950, 0degree: 0, 45degree: 2950)
@@ -79,7 +79,7 @@ struct BLDCJointCommands
  * command values which are send
  * to the ankle joints (8 bytes)
  */
-#if __BYTE_ORDER == __BIG_ENDIAN
+#ifdef __BIG_ENDIAN__
 struct AnkleCommands
 {
     int16_t pitch;
@@ -103,7 +103,7 @@ struct AnkleCommands
  * command values which are send
  * to the toes (8 bytes)
  */
-#if __BYTE_ORDER == __BIG_ENDIAN
+#ifdef __BIG_ENDIAN__
 struct ToeCommands
 {
     uint8_t config;
@@ -171,7 +171,7 @@ struct MotorFPGAMemoryMap
 } __attribute__((packed));
 
 
-#if __BYTE_ORDER == __BIG_ENDIAN
+#ifdef __BIG_ENDIAN__
 struct RelayBoardFPGAMemoryMap
 {
     //uint32_t relay_board_command;
