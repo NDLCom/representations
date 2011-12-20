@@ -184,7 +184,6 @@ struct RelayBoardFPGAMemoryMap
     uint8_t relay_board_relay_status;
 } __attribute__((packed));
 #else
-#error hallo
 struct RelayBoardFPGAMemoryMap
 {
     uint8_t relay_board_command;
