@@ -118,7 +118,7 @@ struct ToeCommands
     int16_t position;
     uint8_t unused;
     uint8_t config;
-    uint16_t unused;
+    uint16_t unused1;
     uint16_t speed;
 } __attribute__((packed));
 #endif
