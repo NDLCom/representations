@@ -176,6 +176,7 @@ static const struct RepresentationsNamesEntry devices[] =
     {132, "microDMSBoard"},
     {133, "CamControl_PSOC"},
     {134, "CamControl_FPGA"},
+    {135, "SensorFusion"},
 
     //end-of-list
     {0,0},
