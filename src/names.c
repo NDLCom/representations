@@ -69,7 +69,7 @@ static const struct RepresentationsNamesEntry representations[] =
 
     // SeeGrip uses this id to denote frame packages... (means 0x81)
     {129, "CAM_TCM8230MD"},
-    {130, "SheetMetalHand"},
+    {130, "SheetMetalMessage"},
     {131, "RepresentationsPUState"},
 
     // end-of-list

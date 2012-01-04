@@ -1,12 +1,12 @@
-#ifndef _SHEETMETALHAND_H_
-#define _SHEETMETALHAND_H_
+#ifndef _SHEETMETALMESSAGE_H_
+#define _SHEETMETALMESSAGE_H_
 
 #include "representation.h"
 
 #define REPRESENTATIONS_SHEET_METAL_HAND_MSG_TYPE_FPGA_TO_ControlGUI 0
 #define REPRESENTATIONS_SHEET_METAL_HAND_MSG_TYPE_ControlGUI_TO_FPGA 1
 
-struct SheetMetalHand
+struct SheetMetalMessage
 {
     struct Representation mBase;
 
@@ -42,8 +42,8 @@ struct SheetMetalHand
 #ifdef __cplusplus
 namespace Representations
 {
-    struct SheetMetalHand : public ::SheetMetalHand {} __attribute__((packed));
+    struct SheetMetalMessage : public ::SheetMetalMessage {} __attribute__((packed));
 }; //of namespace
 #endif
 
-#endif //_SHEETMETALHAND_H__
+#endif //_SHEETMETALMESSAGE_H_
