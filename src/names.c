@@ -72,6 +72,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {129, "CAM_TCM8230MD"},
     {130, "SheetMetalMessage"},
     {131, "RepresentationsPUState"},
+    {132, "RepresentationsGripperState"},
 
     // end-of-list
     {0,0}
