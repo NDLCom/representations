@@ -6,41 +6,17 @@
 
 #define REPRESENTATIONS_SENSOR_ARRAY_VECTOR_LEN 14
 #define REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X 7
-#define REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y 7
-        //HW1: 14 channels in the moment MZ:...?
+#define REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X
 #define REPRESENTATIONS_SENSOR_ARRAY_NUMMUXE 3
-        //HW1: 3 dedicated mux-devices
+#define REPRESENTATIONS_SENSOR_ARRAY_CALIBRATION_PARAMS 3
+#define REPRESENTATIONS_SENSOR_ARRAY_SENSOR_ID(row,col) ((row) * REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X + (col))
+#define REPRESENTATIONS_SENSOR_ARRAY_GET_ROW(id)        ((id) / REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X)
+#define REPRESENTATIONS_SENSOR_ARRAY_GET_COL(id)        ((id) % REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X)
 
 #ifdef __cplusplus
 namespace Representations
 {
 #endif
-    /**
-     * \brief DEPRECATED! Used to send commands from a controller to the STM32.
-     * Contains a CMD-id plus a specific payload. Both may be defined in the
-     * user code.
-     */
-    struct SensorArray_cmd
-    {
-        struct Representation mBase;
-
-        /** Value representing a specific command to execute. */
-        uint8_t cmdId;
-        union
-        {
-            /*
-             * what should be done... to be encoded independently by
-             * the user in the code
-             */
-            uint32_t parameter;
-            uint8_t raw[4];
-        } __attribute__((packed)) data;
-    } __attribute__((packed));
-
-#define REPRESENTATIONS_SENSORARRAY_MODE_RAW           0
-#define REPRESENTATIONS_SENSORARRAY_MODE_THRESHOLDED   1
-#define REPRESENTATIONS_SENSORARRAY_MODE_FILTERED      2
-
     /**
      * \brief This telegram contains the data of all possible channels.
      * a complete measurement
@@ -49,13 +25,10 @@ namespace Representations
     {
         struct Representation mBase;
 
-        /** Possible values: REPRESENTATIONS_SENSORARRAY_MODE_* */
-        uint8_t mMode;
-
         /**
          * Entries are conductances in arbitrary units.
          */
-        int32_t matrix[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
+        int32_t matrix[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y][REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X];
 
     } __attribute__((packed));
 
@@ -102,28 +75,19 @@ namespace Representations
     } __attribute__((packed));
 
     /**
-     * \brief DEPRECATED! Hardwaredependent data to be sent once by the STM32 after startup.
-     * Represents all data which the Gui has to know to interpret the
-     * voltage measurements.
+     * \brief Contains calibration parameters of the single sensor array elements
      */
     struct SensorArray_calibration
     {
         struct Representation mBase;
 
-        /** For all 3 muxes the voltage measured at zero (grounded) input. */
-        uint32_t muxOffset_uV[REPRESENTATIONS_SENSOR_ARRAY_NUMMUXE];
-        /** Which channels are populated by sensornodes (7 bit mask). */
-        uint8_t occupationMask_x;
-        /** Which channels are populated by sensornodes (7 bit mask). */
-        uint8_t occupationMask_y;
-        /** Which channels are populated by sensornodes (7 bit mask). */
-        uint8_t occupationMask_z;
-        /** Reference voltage for instrument amplifier (HW1: 2.5V). */
-        uint32_t itaRef_uV;
-        /** Reference voltage for analog to digital converter (HW1: 5V). */
-        uint32_t adcRef_uV;
-        /** resolution of analog to digital converter  in bits (HW1: 16bit). */
-        uint8_t adcRrange_bits;
+        /*The size of the sensing area in mm^2*/
+        float sensing_area;
+
+        /*For each FSR sensor there are 3 parameters which can be adjusted*/
+        uint16_t sensorId;
+        float calibration_params[REPRESENTATIONS_SENSOR_ARRAY_CALIBRATION_PARAMS];
+
     } __attribute__((packed));
 #ifdef __cplusplus
 }; //of namespace
