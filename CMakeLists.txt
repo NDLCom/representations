@@ -8,7 +8,7 @@ set(SOURCES
 )
 
 # we are lazy... adding new representations means changing the HEADERS variable. so we glob it
-FILE(GLOB HEADERS include/representations/*.h)
+FILE(GLOB HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/include/representations/*.h)
 
 include_directories(include)
 # this is dirty, because generate-getsize get the "include/repre...h" path, which is not reachable normally...
