@@ -61,6 +61,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {45, "RelayBoardTelemetry"},
     {46, "IMUDataMessage"},
     {47, "RepresentationsWalkingState"},
+    {48, "RepresentationsMarsSpine"},
 
     // actuator messages
     {80, "ServoSpine_Position"},
