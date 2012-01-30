@@ -22,7 +22,10 @@ struct RepresentationsMarsSpine
      * Orientation of the spine as a quaternion.
      * http://eigen.tuxfamily.org/dox-2.0/classEigen_1_1Quaternion.html#details
      */
-    float mOrientationQuaternion[4];
+    float mRotationQuaternionW;
+    float mRotationQuaternionX;
+    float mRotationQuaternionY;
+    float mRotationQuaternionZ;
 
     uint8_t mFlags; ///< Look at macros above.
 } __attribute__((packed));
