@@ -52,7 +52,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {36, "MemoryWrite"},
     {37, "DMSBoardConfig"},
     {38, "DMSBoardConfigQuery"},
-    {39, "RepresentationsTestlegAngles"},
+    {39, "RepresentationsLegAngles"},
     {40, "RepresentationsLegPosition"},
     {41, "RepresentationsPing"},
     {42, "RepresentationsWalkingSpeed"},
