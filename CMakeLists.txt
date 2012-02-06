@@ -21,10 +21,11 @@ set_target_properties(${PROJECT_NAME}_shared PROPERTIES OUTPUT_NAME ${PROJECT_NA
 # define static lib
 add_library(${PROJECT_NAME}_static STATIC ${SOURCES})
 set_target_properties(${PROJECT_NAME}_static PROPERTIES OUTPUT_NAME ${PROJECT_NAME})
+set_target_properties(${PROJECT_NAME}_static PROPERTIES COMPILE_FLAGS "-fPIC")
 
 install(TARGETS ${PROJECT_NAME}_shared ${PROJECT_NAME}_static
-    ARCHIVE DESTINATION ${PROJECT_NAME}/lib
-    LIBRARY DESTINATION ${PROJECT_NAME}/lib
+    ARCHIVE DESTINATION lib
+    LIBRARY DESTINATION lib
 )
 
 #compile a generator-program on
@@ -48,8 +49,8 @@ add_custom_target(create_getsize DEPENDS getsize.c)
 add_dependencies(${PROJECT_NAME}_shared create_id_header create_getsize)
 add_dependencies(${PROJECT_NAME}_static create_id_header create_getsize)
 
-install(FILES ${HEADERS} DESTINATION ${PROJECT_NAME}/include/representations)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/id.h DESTINATION ${PROJECT_NAME}/include/representations)
+install(FILES ${HEADERS} DESTINATION include/representations)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/id.h DESTINATION include/representations)
 
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/${PROJECT_NAME}.pc.in ${PROJECT_NAME}.pc @ONLY)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.pc DESTINATION lib/pkgconfig)
