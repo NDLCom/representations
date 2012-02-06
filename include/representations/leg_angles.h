@@ -9,6 +9,8 @@
 #define REPRESENTATIONS_LEG_ANGLES_TELEMETRY (1 << 2)
 /** This flag bit indicates that the data structure refers to angular velocities. */
 #define REPRESENTATIONS_LEG_ANGLES_SPEED     (1 << 3)
+/** This flag bit indicates that the data structure refers to torques. */
+#define REPRESENTATIONS_LEG_ANGLES_TORQUE    (1 << 4)
 
 struct RepresentationsLegAngles
 {
