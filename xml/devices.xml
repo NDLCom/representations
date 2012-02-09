@@ -1,14 +1,51 @@
 <?xml version="1.0"?>
-<!DOCTYPE dfkiIstructDevices PUBLIC '-//DFKI/iStruct/Devices 0.1//EN' ''>
+<!DOCTYPE dfkiIstructSystem PUBLIC '-//DFKI/RIC/iStruct/System 0.1//EN' ''>
 
-<devices>
-  <device name="mdaq2">
+<!-- Diese Datei ist eine Idee, wie man Register- und Device-IDs 
+     in einer XML-Datei halbwegs schick unterbringen kann... -->
+
+<!-- xml-Kommentare kann man hier natürlich überall einbauen. -->
+
+<system name="BigApe">
+
+  <!-- Klassen fuer gemeinsame Eigenschaften von Devices -->
+  <deviceclass name="bldc-joint">
+    <int16 name="foo" id="1" unit="mm" min="0" max="7">Hier eine tolle Beschreibung.</int16>
+    <uint16 name="bla" id="2" unit="mm" min="0" max="7">Hier eine tolle Beschreibung.</uint16>
+    <float name="blubb" id="3" unit="s" min="0.0" max="10.0" default="4.0">Hier eine tolle Beschreibung.</float>
+  </deviceclass>
+
+  <deviceclass name="mdaq2">
     <int16 name="foo" id="1" unit="mm" min="0" max="7">Hier eine tolle Beschreibung.</int16>
     <uint16 name="bla" id="2" unit="mm" min="0" max="7">Hier eine tolle Beschreibung.</uint16>
     <float name="blubb" id="3" unit="s" min="0.0" max="10.0">Hier eine tolle Beschreibung.</float>
-  </device>
+  </deviceclass>
 
-  <device name="mdaq3">
-    <!-- hat noch keine Register... -->
-  </device>
-</devices>
+  <!-- Subsysteme erweitern die Namen der enthaltenen devices
+       (aus "Hip0" wird dann "Leg-RL:Hip0" oder so -->
+  <subsystem name="Leg-RL"><!-- Diese Elemente könnte man in extra Dateien auslagern (XInclude). -->
+    <device name="Testplatine" id="1" class="mdaq2">
+
+    <device name="mdaq4" id="2">
+      <!-- hat noch keine Register... -->
+    </device>
+
+    <!-- mehrere Instanzen einer Geräteklasse -->
+    <device name="Hip0" id="3" class="bldc-joint" />
+    <device name="Hip1" id="4" class="bldc-joint" />
+    <device name="Hip2" id="5" class="bldc-joint" />
+    <device name="Knee" id="6" class="bldc-joint" />
+
+    <subsystem name="Foot"><!-- Verschachtelt in anderem Subsystem. -->
+
+      <device name="mdaq2-FootLR" id="7" class="mdaq2" />
+
+      <device name="Testplatine" id="8">
+	<!-- hat nur ein festes Register... -->
+	<uint8 name="blink" id="1" unit="Hz" min="0" max="100">Blinkrate.</uint8>
+      </device>
+
+    </subsystem>
+
+  </subsystem>
+</system>
