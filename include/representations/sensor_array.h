@@ -8,7 +8,7 @@
 #define REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X 7
 #define REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X
 #define REPRESENTATIONS_SENSOR_ARRAY_NUMMUXE 3
-#define REPRESENTATIONS_SENSOR_ARRAY_CALIBRATION_PARAMS 3
+#define REPRESENTATIONS_SENSOR_ARRAY_CALIBRATION_PARAMS 4
 #define REPRESENTATIONS_SENSOR_ARRAY_SENSOR_ID(row,col) ((row) * REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X + (col))
 #define REPRESENTATIONS_SENSOR_ARRAY_GET_ROW(id)        ((id) / REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X)
 #define REPRESENTATIONS_SENSOR_ARRAY_GET_COL(id)        ((id) % REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X)
@@ -84,7 +84,7 @@ namespace Representations
         /*The size of the sensing area in mm^2*/
         float sensing_area;
 
-        /*For each FSR sensor there are 3 parameters which can be adjusted*/
+        /*For each FSR sensor there are 3 parameters which can be adjusted (and one for offset compensation)*/
         uint16_t sensorId;
         float calibration_params[REPRESENTATIONS_SENSOR_ARRAY_CALIBRATION_PARAMS];
 
