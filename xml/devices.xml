@@ -16,9 +16,11 @@
     </deviceclass>
 
     <deviceclass name="mdaq2">
-        <int16 name="foo" id="1" unit="mm" min="0" max="7">Hier eine tolle Beschreibung.</int16>
-        <uint16 name="bla" id="2" unit="mm" min="0" max="7">Hier eine tolle Beschreibung.</uint16>
-        <float name="blubb" id="3" unit="s" min="0.0" max="10.0">Hier eine tolle Beschreibung.</float>
+        <uint8 name="BoardId" id="1" min="1" max="254">Current device id. Resides in Flash memory.</uint8>
+        <uint16 name="Vout5V" id="2" unit="mV" min="0" max="6000">Measured voltage on 5V output rail.</uint16>
+        <uint16 name="DefFreq" id="3" unit="Hz" min="1">Default calling frequency of Jobs.</uint16>
+        <uint32 name="TermResistance" id="4" unit="Ohm" min="1">Termination resistance at analog inputs.</uint32>
+        <uint8 name="DebugLevel" id="5" min="0" max="3">Debug Level: xxx</uint8>
     </deviceclass>
 
     <!-- also possible to define bit-fields of different wellformed length'
@@ -30,7 +32,7 @@
     </deviceclass>
 
     <!-- Subsysteme erweitern die Namen der enthaltenen devices (aus "Hip0" wird dann "Leg-RL:Hip0" oder so -->
-    <subsystem name="Leg-RL"><!-- Diese Elemente könnte man in extra Dateien auslagern (XInclude). -->
+    <subsystem name="LFLeg"><!-- Diese Elemente könnte man in extra Dateien auslagern (XInclude). -->
         <device name="Testplatine" id="1" class="mdaq2" />
 
         <device name="mdaq4" id="2">
@@ -45,7 +47,10 @@
 
         <subsystem name="Foot"><!-- Verschachtelt in anderem Subsystem. -->
 
-            <device name="mdaq2-FootLR" id="7" class="mdaq2" />
+            <device name="ForceTorqueBoard" id="16" class="mdaq2">
+                <!-- Zusätzliche Register -->
+                <uint8 name="SensorId" id="6" min="0" max="5">Currently used FT Sensor.</uint8>
+            </device>
 
             <device name="Testplatine" id="8">
                 <!-- hat nur ein festes Register... -->
