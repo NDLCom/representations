@@ -1,5 +1,4 @@
-<?xml version="1.0"?>
-<!DOCTYPE dfkiIstructSystem PUBLIC '-//DFKI/RIC/iStruct/System 0.1//EN' ''>
+<?xml version="1.0" encoding="utf-8"?>
 
 <!-- Diese Datei ist eine Idee, wie man Register- und Device-IDs 
      in einer XML-Datei halbwegs schick unterbringen kann... -->
@@ -23,16 +22,17 @@
         <uint8 name="DebugLevel" id="5" min="0" max="3">Debug Level: xxx</uint8>
     </deviceclass>
 
-    <!-- also possible to define bit-fields of different wellformed length'
-         this will allow displaying a suitable editor just for these values-->
+    <!-- also possible to define bit-fields of different well-formed length'
+         this will allow displaying a suitable editor just for these values. -->
     <deviceclass name="cam_tcm8230md">
         <bit8 name="cam_control" id="1" >register for bitwise edit</bit8>
         <bit8 name="luminosity" id="2" >another one</bit8>
         <bit16 name="dogbarf" id="3" >a bigger one</bit16>
     </deviceclass>
 
-    <!-- Subsysteme erweitern die Namen der enthaltenen devices (aus "Hip0" wird dann "Leg-RL:Hip0" oder so -->
-    <subsystem name="LFLeg"><!-- Diese Elemente könnte man in extra Dateien auslagern (XInclude). -->
+    <!-- Verschachtelte Systeme erweitern die Namen der enthaltenen devices
+	 (aus "Hip0" wird dann "Leg-RL:Hip0" oder so. -->
+    <system name="LFLeg"><!-- Diese Elemente könnte man in extra Dateien auslagern (XInclude). -->
         <device name="Testplatine" id="1" class="mdaq2" />
 
         <device name="mdaq4" id="2">
@@ -45,7 +45,7 @@
         <device name="Hip2" id="5" class="bldc-joint" />
         <device name="Knee" id="6" class="bldc-joint" />
 
-        <subsystem name="Foot"><!-- Verschachtelt in anderem Subsystem. -->
+        <system name="Foot"><!-- Verschachtelt in anderem Subsystem. -->
 
             <device name="ForceTorqueBoard" id="16" class="mdaq2">
                 <!-- Zusätzliche Register -->
@@ -57,7 +57,7 @@
                 <uint8 name="blink" id="1" unit="Hz" min="0" max="100">Blinkrate.</uint8>
             </device>
 
-        </subsystem>
+        </system>
 
-    </subsystem>
+    </system>
 </system>
