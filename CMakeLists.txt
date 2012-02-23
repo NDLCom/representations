@@ -45,7 +45,7 @@ add_custom_command(OUTPUT id.h
 )
 
 add_custom_target(create_id_header DEPENDS id.h)
-add_custom_target(create_getsize DEPENDS getsize.c)
+add_custom_target(create_getsize DEPENDS getsize.c ${HEADERS})
 add_dependencies(${PROJECT_NAME}_shared create_id_header create_getsize)
 add_dependencies(${PROJECT_NAME}_static create_id_header create_getsize)
 
