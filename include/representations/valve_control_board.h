@@ -11,6 +11,24 @@
 
 #define MAX_VALVE_CONTROL_PAYLOAD 16
 
+/** message identifiers from ValveControl to BaseBoard */
+#define VALVECONTROL_BOARD_STATE 1
+#define VALVECONTROL_ENCODER_1 2
+#define VALVECONTROL_ENCODER_2 3
+#define VALVECONTROL_TEMP 4
+#define VALVECONTROL_PRESSURE 5
+#define VALVECONTROL_TEMP_PRES 6
+
+/** message identifiers from BaseBoard to ValveControl */
+#define BASEBOARD_CONTROL_FLAGS 1
+#define BASEBOARD_PWM_COMMAND 2
+#define BASEBOARD_PROGRAM_SENSOR_LIMITS 2
+#define BASEBOARD_VALVE_PROPERTIES 3
+#define BASEBOARD_PROGRAM_CAN_IDENTIFIER 3
+#define BASEBOARD_POSITION_CTRL_CMD_1 4
+#define BASEBOARD_POSITION_CTRL_CMD_2 5
+#define BASEBOARD_SLIP_DETECTION 6
+
 struct RepresentationsValveControl
 {
     /**
