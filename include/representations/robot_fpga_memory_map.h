@@ -2,32 +2,9 @@
 #define __REPRESENTATIONS_ROBOT_FPGA_MEMORY_MAP_H_
 
 #include "representation.h"
+#include "ankle_joint_telemetry.h"
 #include "bldc_joint_telemetry.h"
 #include "imu_data.h"
-
-/**
- * telemetry values which are send
- * by the ankle joints (32 bytes)
- */
-struct AnkleTelemetry
-{
-    uint16_t state;                   // 0
-    uint16_t position_motor1;         // 1
-    uint16_t encoder_pos_low_motor1;  // 2
-    uint16_t encoder_pos_high_motor1; // 3
-    uint16_t speed_motor1;            // 4
-    uint16_t pwm_dir_motor1;          // 5
-    uint16_t current_motor1;          // 6
-    uint16_t free1;                   // 7
-    uint16_t position_motor2;         // 8
-    uint16_t encoder_pos_low_motor2;  // 9
-    uint16_t encoder_pos_high_motor2; // 10
-    uint16_t desired_lut_position;    // 11
-    uint16_t pwm_dir_motor2;          // 12
-    uint16_t current_motor2;          // 13
-    uint16_t free2;                   // 14
-    uint16_t free3;                   // 15
-} __attribute__((packed));
 
 /**
  * telemetry values which are send
@@ -143,7 +120,7 @@ struct SpineCommands
 struct LegTelemetry
 {
     struct BLDCJointTelemetry bldc_joint[4];
-    struct AnkleTelemetry ankle_joint;
+    struct AnkleJointTelemetry ankle_joint;
     struct ToeTelemetry toe_joint;
 } __attribute__((packed));
 
