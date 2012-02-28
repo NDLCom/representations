@@ -23,7 +23,7 @@
 #define VALVECONTROL_PRESSURE 5
 #define VALVECONTROL_PRESSURE_SIZE 8
 #define VALVECONTROL_TEMP_PRES 6
-#define VALVECONTROL_TEMP_SIZE 6
+#define VALVECONTROL_TEMP_PRES_SIZE 6
 
 /** message identifiers from BaseBoard to ValveControl */
 #define BASEBOARD_CONTROL_FLAGS 1
