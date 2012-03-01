@@ -18,17 +18,16 @@ struct RepresentationsLegAngles
 
     struct {
         /**
-         * Rotations. -32767 to 32767: -Pi to Pi
-         * We use larger (int32 instead of int16) variables to send higher speeds than 1 turn per second.
+         * Rotations (position or speed in rad or rad/second). 
          */
-        int32_t mAngleHip0;
-        int32_t mAngleHip1;
-        int32_t mAngleHip2;
-        int32_t mAngleKnee;
+        float mAngleHip0;
+        float mAngleHip1;
+        float mAngleHip2;
+        float mAngleKnee;
 
-        int32_t mAngleAnkleX; ///< roll of ankle joint
-        int32_t mAngleAnkleY; ///< pitch
-        int32_t mAngleAnkleZ; ///< yaw
+        float mAngleAnkleX; ///< roll of ankle joint
+        float mAngleAnkleY; ///< pitch
+        float mAngleAnkleZ; ///< yaw
 
         uint8_t mFlags; ///< Look at macros above. Set to 0 if there is no data for this leg.
     } mLeg[4]; //the number of legs is hard-coded to avoid a dependency of lib/kinematics.
