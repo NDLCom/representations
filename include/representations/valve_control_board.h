@@ -11,6 +11,9 @@
 
 #define MAX_VALVE_CONTROL_PAYLOAD 16
 
+#define VALVECONTROL_ID 2
+#define BASEBOARD_ID 1
+
 /** message identifiers from ValveControl to BaseBoard */
 #define VALVECONTROL_BOARD_STATE 1
 #define VALVECONTROL_BOARD_STATE_SIZE 5
