@@ -30,7 +30,7 @@ struct RepresentationsLegAngles
         float mAngleAnkleZ; ///< yaw
 
         uint8_t mFlags; ///< Look at macros above. Set to 0 if there is no data for this leg.
-    } mLeg[4]; //the number of legs is hard-coded to avoid a dependency of lib/kinematics.
+    } __attribute((packed)) mLeg[4]; //the number of legs is hard-coded to avoid a dependency of lib/kinematics.
 } __attribute__((packed));
 
 #ifdef __cplusplus
