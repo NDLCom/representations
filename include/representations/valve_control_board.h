@@ -59,6 +59,13 @@ struct RepresentationsValveControl
      * @brief this array contains the actual payload
      */
     uint8_t messageContent[MAX_VALVE_CONTROL_PAYLOAD];
+
+    /**
+     *  @brief enhancement that makes it able to distinguish between
+     *         an valve control state that is zero and an inactive valve control.
+     *         this package prevents us sending the packet with a constant frequency
+     */
+    uint8_t isActive;
     
 } __attribute__((packed));
 
