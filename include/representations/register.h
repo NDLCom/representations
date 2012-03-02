@@ -2,7 +2,7 @@
 #define _LIB_REPRESENTATIONS_REGISTER_H
 
 #include "representation.h"
-#include "stdint.h"
+#include "inttypes.h"
 
 #define REPRESENTATIONS_REGISTER_UINT8         0
 #define REPRESENTATIONS_REGISTER_INT8          1
