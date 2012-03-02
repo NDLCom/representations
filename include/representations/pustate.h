@@ -50,9 +50,6 @@ struct RepresentationsPUState
 } __attribute__((packed));
 
 #ifdef __cplusplus
-#include <ostream>
-#include <iomanip>
-
 namespace Representations
 {
     class RepresentationsPUState : public ::RepresentationsPUState {} __attribute__((packed));

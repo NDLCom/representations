@@ -70,9 +70,6 @@ struct RepresentationsValveControl
 } __attribute__((packed));
 
 #ifdef __cplusplus
-#include <ostream>
-#include <iomanip>
-
 namespace Representations
 {
     class RepresentationsValveControl : public ::RepresentationsValveControl {} __attribute__((packed));

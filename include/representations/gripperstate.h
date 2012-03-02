@@ -26,9 +26,6 @@ struct RepresentationsGripperState
 } __attribute__((packed));
 
 #ifdef __cplusplus
-#include <ostream>
-#include <iomanip>
-
 namespace Representations
 {
     class RepresentationsGripperState : public ::RepresentationsGripperState {} __attribute__((packed));
