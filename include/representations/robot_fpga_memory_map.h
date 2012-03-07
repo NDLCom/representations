@@ -4,6 +4,7 @@
 #include "representation.h"
 #include "ankle_joint_telemetry.h"
 #include "bldc_joint_telemetry.h"
+#include "spine_telemetry.h"
 #include "imu_data.h"
 
 /**
@@ -13,15 +14,6 @@
 struct ToeTelemetry
 {
     uint16_t values[16];
-} __attribute__((packed));
-
-/**
- * telemetry values which are send
- * by the spine (128 bytes)
- */
-struct SpineTelemetry
-{
-    uint16_t values[64];
 } __attribute__((packed));
 
 /**
