@@ -4,7 +4,7 @@
 #include "representation.h"
 
 /**
- * 32 byte telemetry values 
+ * 16x2 byte telemetry values 
  * wich are memory mapped in the suzaku
  */
 struct BLDCJointTelemetry
@@ -19,17 +19,20 @@ struct BLDCJointTelemetry
     uint8_t pwm;
     uint8_t direction;
 
+    uint16_t jointVoltage;
+
     uint16_t motorCurrent;
     uint16_t jointCurrent;
     uint16_t phaseCurrent[3];
 
+    uint16_t connectionTemperature;
+    uint16_t powerTemperature;
+
     int16_t positionCtrlInput;
-    int32_t speedCtrlInput;
 
     uint8_t ctrlPWM;
     uint8_t unused;
 
-    uint16_t unused2;
 } __attribute__((packed));
 
 /**
