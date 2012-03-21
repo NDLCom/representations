@@ -10,40 +10,40 @@
     <!-- Klassen fuer gemeinsame Eigenschaften von Devices -->
     <deviceclass name="bldc-joint">
         <register type="int16" name="foo" id="1">Hier eine tolle Beschreibung.</register>
-        <uint16 name="bla" id="2" unit="mm" min="0" max="7">Hier eine tolle Beschreibung.</uint16>
-        <float name="blubb" id="3" unit="s" min="0.0" max="10.0" default="4.0">Hier eine tolle Beschreibung.</float>
+        <register type="uint16" bla="name" id="2" unit="mm" min="0" max="7">Hier eine tolle Beschreibung.</register>
+        <register type="float" name="blubb" id="3" unit="s" min="0.0" max="10.0" default="4.0">Hier eine tolle Beschreibung.</register>
     </deviceclass>
 
     <deviceclass name="mdaq2">
         <!-- All static registers are defined here -->
-        <uint8 name="BoardId" id="1" min="1" max="254">Current device id. Resides in Flash memory</uint8>
-        <uint16 name="Vout5V" id="2" unit="mV" min="0" max="6000">Measured voltage on 5V output rail</uint16>
-        <uint16 name="DefFreq" id="3" unit="Hz" min="1">Default calling frequency of Jobs</uint16>
-        <uint32 name="TermResistance" id="4" unit="Ohm" min="1">Termination resistance at analog inputs</uint32>
+        <register type="uint8" name="BoardId" id="1" min="1" max="254">Current device id. Resides in Flash memory</register>
+        <register type="uint16" name="Vout5V" id="2" unit="mV" min="0" max="6000">Measured voltage on 5V output rail</register>
+        <register type="uint16" name="DefFreq" id="3" unit="Hz" min="1">Default calling frequency of Jobs</register>
+        <register type="uint32" name="TermResistance" id="4" unit="Ohm" min="1">Termination resistance at analog inputs</register>
         <!-- Static registers for Force Torque measurements -->
-        <uint8 name="FT_REMOTE" id="5">0: FT Measurement disabled >0: Id of the receiving node</uint8>
-        <uint16 name="FT_FREQ" id="6" unit="Hz" min="1">Transmission frequency of new FT data</uint16>
-        <uint8 name="FT_SENSOR" id="7" min="0" max="5">0: undefined 1: FT11129 2: FT11481 3: FT11483 4: FT11484 5: FTSpine</uint8>
-        <uint8 name="FT_GAIN" id="8" min="0" max="3">Sets amplification of raw signals to 10^{0-3}</uint8>
-        <uint8 name="FT_CALIBRATE" id="9" min="0" max="1">Trigger offset compensation of FT vector</uint8>
-        <uint8 name="FT_FILTER_TYPE" id="10" min="0" max="3">0: No Filtering 1: Butterworth 2: Median 3: Moving Average</uint8>
-        <uint8 name="FT_FILTER_LEN" id="11" min="1">Length of the buffer used for filtering</uint8>
-        <uint8 name="FT_FILTER_ORDER" id="12" min="1">Order of the butterworth filter</uint8>
-        <float name="FT_FILTER_CUTOFF" id="13">Normalized cutoff frequency of the butterworth filter</float>
-        <float name="FT_FILTER_ATT" id="14">Attenuation at cutoff frequency of the butterworth filter</float>
-        <uint8 name="FT_AJC_REMOTE" id="15">0: Virtual springs disabled >0: Id of the receiving node</uint8>
-        <float name="FT_AJC_PITCHCONST" unit="Nm/deg" id="16">Torsion spring constant at pitch DOF</float>
+        <register type="uint8" name="FT_REMOTE" id="5">0: FT Measurement disabled >0: Id of the receiving node</register>
+        <register type="uint16" name="FT_FREQ" id="6" unit="Hz" min="1">Transmission frequency of new FT data</register>
+        <register type="uint8" name="FT_SENSOR" id="7" min="0" max="5">0: undefined 1: FT11129 2: FT11481 3: FT11483 4: FT11484 5: FTSpine</register>
+        <register type="uint8" name="FT_GAIN" id="8" min="0" max="3">Sets amplification of raw signals to 10^{0-3}</register>
+        <register type="uint8" name="FT_CALIBRATE" id="9" min="0" max="1">Trigger offset compensation of FT vector</register>
+        <register type="uint8" name="FT_FILTER_TYPE" id="10" min="0" max="3">0: No Filtering 1: Butterworth 2: Median 3: Moving Average</register>
+        <register type="uint8" name="FT_FILTER_LEN" id="11" min="1">Length of the buffer used for filtering</register>
+        <register type="uint8" name="FT_FILTER_ORDER" id="12" min="1">Order of the butterworth filter</register>
+        <register type="float" name="FT_FILTER_CUTOFF" id="13">Normalized cutoff frequency of the butterworth filter</register>
+        <register type="float" name="FT_FILTER_ATT" id="14">Attenuation at cutoff frequency of the butterworth filter</register>
+        <register type="uint8" name="FT_AJC_REMOTE" id="15">0: Virtual springs disabled >0: Id of the receiving node</register>
+        <register type="float" name="FT_AJC_PITCHCONST" unit="Nm/deg" id="16">Torsion spring constant at pitch DOF</register>
         <!-- Static registers for Sensor Array measurements -->
-        <uint8 name="SA_REMOTE" id="5">0: SA Measurement disabled >0: Id of the receiving node</uint8>
-        <uint16 name="SA_FREQ" id="6" unit="Hz" min="1">Transmission frequency of new SA data</uint16>
+        <register type="uint8" name="SA_REMOTE" id="5">0: SA Measurement disabled >0: Id of the receiving node</register>
+        <register type="uint16" name="SA_FREQ" id="6" unit="Hz" min="1">Transmission frequency of new SA data</register>
     </deviceclass>
 
     <!-- also possible to define bit-fields of different well-formed length'
          this will allow displaying a suitable editor just for these values. -->
     <deviceclass name="cam_tcm8230md">
-        <bit8 name="cam_control" id="1" >register for bitwise edit</bit8>
-        <bit8 name="luminosity" id="2" >another one</bit8>
-        <bit16 name="dogbarf" id="3" >a bigger one</bit16>
+        <register type="uint8" editor="bitwise" name="cam_control" id="1" >register for bitwise edit</register>
+        <register type="uint8" editor="bitwise" name="luminosity" id="2" >another one</register>
+        <register type="uint16" editor="bitwise" name="dogbarf" id="3" >a bigger one</register>
     </deviceclass>
 
     <!-- Verschachtelte Systeme erweitern die Namen der enthaltenen devices
@@ -67,10 +67,8 @@
 
             <device name="Testplatine" id="8">
                 <!-- hat nur ein festes Register... -->
-                <uint8 name="blink" id="1" unit="Hz" min="0" max="100">Blinkrate.</uint8>
+                <register type="uint8" name="blink" id="1" unit="Hz" min="0" max="100">Blinkrate.</register>
             </device>
-
         </system>
-
     </system>
 </system>
