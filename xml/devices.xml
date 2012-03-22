@@ -38,7 +38,7 @@
         <!-- Static registers for Sensor Array measurements -->
         <register type="uint8" name="SA_REMOTE" id="19">0: SA Measurement disabled >0: Id of the receiving node</register>
         <register type="uint16" name="SA_FREQ" id="20" unit="Hz" min="1">Transmission frequency of new SA data</register>
-        <register type="uint8" name="SA_STATE" id="21" min="0" max="3">Register handling calibration data exchanges (do not use manually)</register>
+        <register type="uint8" name="SA_STATE" id="21" min="0" max="4">Register handling calibration data exchanges (do not use manually)</register>
         <register type="uint8" name="SA_MODE" id="22" min="0" max="3">0-1: Floating point 2-3: Integer</register>
         <register type="uint8" name="SA_OUTPUT" id="23" min="0" max="1">0: Conductances 1: Forces</register>
         <register type="uint32" name="SA_SCALE" id="24" min="1">Scaling of the transmitted values</register>
