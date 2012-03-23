@@ -10,7 +10,7 @@
     <!-- Klassen fuer gemeinsame Eigenschaften von Devices -->
     <deviceclass name="bldc-joint">
         <register type="int16" name="foo" id="1">Hier eine tolle Beschreibung.</register>
-        <register type="uint16" bla="name" id="2" unit="mm" min="0" max="7">Hier eine tolle Beschreibung.</register>
+        <register type="uint16" name="bla" id="2" unit="mm" min="0" max="7">Hier eine tolle Beschreibung.</register>
         <register type="float" name="blubb" id="3" unit="s" min="0.0" max="10.0" default="4.0">Hier eine tolle Beschreibung.</register>
     </deviceclass>
 
