@@ -27,9 +27,9 @@ static const struct RepresentationsNamesEntry representations[] =
     {11, "Acceleration"},
 
     {14, "SensorArray_matrixData"},
-    {15, "SensorArray_vectorData"},
-    {16, "SensorArray_channelData"},
-    {17, "SensorArray_calibration"},
+    {15, "SensorArray_calibration"},
+    {16, "Scope_channelData"},
+
     {18, "JointAngles"},
     {19, "DebugMessage"},
     {20, "DistanceSI1120"},
