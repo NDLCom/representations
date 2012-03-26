@@ -18,31 +18,39 @@
         <!-- All static registers are defined here -->
         <register type="uint8" name="BoardId" id="1" min="1" max="254">Current device id. Resides in Flash memory</register>
         <register type="uint16" name="Vout5V" id="2" unit="mV" min="0" max="6000">Measured voltage on 5V output rail</register>
-        <register type="uint16" name="DefFreq" id="3" unit="Hz" min="1">Default calling frequency of Jobs</register>
-        <register type="uint32" name="TermResistance" id="4" unit="Ohm" min="1">Termination resistance at analog inputs</register>
+        <register type="uint16" name="VoutDAC" id="3" unit="mV" min="0" max="4096">Voltage at the DAC output</register>
+        <register type="uint16" name="DefFreq" id="4" unit="Hz" min="1">Default calling frequency of Jobs</register>
+        <register type="uint32" name="TermResistance" id="5" unit="Ohm" min="1">Termination resistance at analog inputs</register>
         <!-- Static registers for Force Torque measurements -->
-        <register type="uint8" name="FT_REMOTE" id="5">0: FT Measurement disabled >0: Id of the receiving node</register>
-        <register type="uint16" name="FT_FREQ" id="6" unit="Hz" min="1">Transmission frequency of new FT data</register>
-        <register type="uint8" name="FT_SENSOR" id="7" min="0" max="5">0: undefined 1: FT11129 2: FT11481 3: FT11483 4: FT11484 5: FTSpine</register>
-        <register type="uint8" name="FT_GAIN" id="8" min="0" max="3">Sets amplification of raw signals to 10^{0-3}</register>
-        <register type="uint8" name="FT_OFFSET" id="9" min="0" max="1">1: Trigger offset compensation of FT vector</register>
-        <register type="uint8" name="FT_FILTER_TYPE" id="10" min="0" max="3">0: No Filtering 1: Butterworth 2: Median 3: Moving Average</register>
-        <register type="uint8" name="FT_FILTER_LEN" id="11" min="1">Length of the buffer used for filtering</register>
-        <register type="uint8" name="FT_FILTER_ORDER" id="12" min="1">Order of the butterworth filter</register>
-        <register type="float" name="FT_FILTER_CUTOFF" id="13">Normalized cutoff frequency of the butterworth filter</register>
-        <register type="float" name="FT_FILTER_ATT" id="14">Attenuation at cutoff frequency of the butterworth filter</register>
-        <register type="uint8" name="FT_AJC_REMOTE" id="15">0: Virtual springs disabled >0: Id of the receiving node</register>
-        <register type="float" name="FT_AJC_PITCHCONST" unit="Nm/deg" id="16">Torsion spring constant at pitch DOF</register>
-        <register type="float" name="FT_AJC_ROLLCONST" unit="Nm/deg" id="17">Torsion spring constant at roll DOF</register>
-        <register type="float" name="FT_AJC_INERTIA" unit="Nm*s^2" id="18">Moment of inertia seen by the ankle joint</register>
+        <register type="uint8" name="FT_REMOTE" id="6">0: FT Measurement disabled >0: Id of the receiving node</register>
+        <register type="uint16" name="FT_FREQ" id="7" unit="Hz" min="1">Transmission frequency of new FT data</register>
+        <register type="uint8" name="FT_SENSOR" id="8" min="0" max="5">0: undefined 1: FT11129 2: FT11481 3: FT11483 4: FT11484 5: FTSpine</register>
+        <register type="uint8" name="FT_GAIN" id="9" min="0" max="3">Sets amplification of raw signals to 10^{0-3}</register>
+        <register type="uint8" name="FT_OFFSET" id="10" min="0" max="1">1: Trigger offset compensation of FT vector</register>
+        <register type="uint8" name="FT_FILTER_TYPE" id="11" min="0" max="3">0: No Filtering 1: Butterworth 2: Median 3: Moving Average</register>
+        <register type="uint8" name="FT_FILTER_LEN" id="12" min="1">Length of the buffer used for filtering</register>
+        <register type="uint8" name="FT_FILTER_ORDER" id="13" min="1">Order of the butterworth filter</register>
+        <register type="float" name="FT_FILTER_CUTOFF" id="14">Normalized cutoff frequency of the butterworth filter</register>
+        <register type="float" name="FT_FILTER_ATT" id="15">Attenuation at cutoff frequency of the butterworth filter</register>
+        <register type="uint8" name="FT_AJC_REMOTE" id="16">0: Virtual springs disabled >0: Id of the receiving node</register>
+        <register type="float" name="FT_AJC_PITCHCONST" unit="Nm/deg" id="17">Torsion spring constant at pitch DOF</register>
+        <register type="float" name="FT_AJC_ROLLCONST" unit="Nm/deg" id="18">Torsion spring constant at roll DOF</register>
+        <register type="float" name="FT_AJC_INERTIA" unit="Nm*s^2" id="19">Moment of inertia seen by the ankle joint</register>
         <!-- Static registers for Sensor Array measurements -->
-        <register type="uint8" name="SA_REMOTE" id="19">0: SA Measurement disabled >0: Id of the receiving node</register>
-        <register type="uint16" name="SA_FREQ" id="20" unit="Hz" min="1">Transmission frequency of new SA data</register>
-        <register type="uint8" name="SA_STATE" id="21" min="0" max="4">Register handling calibration data exchanges (do not use manually)</register>
-        <register type="uint8" name="SA_MODE" id="22" min="0" max="3">0-1: Floating point 2-3: Integer</register>
-        <register type="uint8" name="SA_OUTPUT" id="23" min="0" max="1">0: Conductances 1: Forces</register>
-        <register type="uint32" name="SA_SCALE" id="24" min="1">Scaling of the transmitted values</register>
-        <register type="uint8" name="SA_OFFSET" id="25" min="0" max="1">1: Trigger offset compensation of each taxel</register>
+        <register type="uint8" name="SA_REMOTE" id="20">0: SA Measurement disabled >0: Id of the receiving node</register>
+        <register type="uint16" name="SA_FREQ" id="21" unit="Hz" min="1">Transmission frequency of new SA data</register>
+        <register type="uint8" name="SA_STATE" id="22" min="0" max="4">Register handling calibration data exchanges (do not use manually)</register>
+        <register type="uint8" name="SA_MODE" id="23" min="0" max="3">0-1: Floating point 2-3: Integer</register>
+        <register type="uint8" name="SA_OUTPUT" id="24" min="0" max="1">0: Conductances 1: Forces</register>
+        <register type="uint32" name="SA_SCALE" id="25" min="1">Scaling of the transmitted values</register>
+        <register type="uint8" name="SA_OFFSET" id="26" min="0" max="1">1: Trigger offset compensation of each taxel</register>
+        <!-- Static registers for Scope Job -->
+        <register type="uint8" name="SCOPE_REMOTE" id="27">0: Scope disabled >0: Id of the receiving node</register>
+        <register type="uint16" name="SCOPE_FREQ" id="28" unit="Hz" min="1">Transmission frequency of new Scope data</register>
+        <register type="uint8" name="SCOPE_MODE" id="29" min="0" max="2">0: Manual select 1: 8CH differential 2: 8CH single-ended</register>
+        <register type="uint8" name="SCOPE_IN+" id="30" min="0" max="7">Positive input channel (manual select)</register>
+        <register type="uint8" name="SCOPE_IN-" id="31" min="0" max="7">Negative input channel (manual select)</register>
+        <register type="uint8" name="SCOPE_OUT" id="32" min="0" max="7">Output channel (manual select)</register>
     </deviceclass>
 
     <!-- also possible to define bit-fields of different well-formed length'
