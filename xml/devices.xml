@@ -8,7 +8,7 @@
 <system name="BigApe">
 
     <!-- Klassen fuer gemeinsame Eigenschaften von Devices -->
-    <deviceclass name="bldc-joint">
+    <deviceclass name="bldc_joint">
         <register type="int16" name="foo" id="1">Hier eine tolle Beschreibung.</register>
         <register type="uint16" name="bla" id="2" unit="mm" min="0" max="7">Hier eine tolle Beschreibung.</register>
         <register type="float" name="blubb" id="3" unit="s" min="0.0" max="10.0" default="4.0">Hier eine tolle Beschreibung.</register>
@@ -48,8 +48,8 @@
         <register type="uint8" name="SCOPE_REMOTE" id="27">0: Scope disabled >0: Id of the receiving node</register>
         <register type="uint16" name="SCOPE_FREQ" id="28" unit="Hz" min="1">Transmission frequency of new Scope data</register>
         <register type="uint8" name="SCOPE_MODE" id="29" min="0" max="2">0: Manual select 1: 8CH differential 2: 8CH single-ended</register>
-        <register type="uint8" name="SCOPE_IN+" id="30" min="0" max="7">Positive input channel (manual select)</register>
-        <register type="uint8" name="SCOPE_IN-" id="31" min="0" max="7">Negative input channel (manual select)</register>
+        <register type="uint8" name="SCOPE_IN_POS" id="30" min="0" max="7">Positive input channel (manual select)</register>
+        <register type="uint8" name="SCOPE_IN_NEG" id="31" min="0" max="7">Negative input channel (manual select)</register>
         <register type="uint8" name="SCOPE_OUT" id="32" min="0" max="7">Output channel (manual select)</register>
     </deviceclass>
 
@@ -71,16 +71,16 @@
         </device>
 
         <!-- mehrere Instanzen einer Geräteklasse -->
-        <device name="Hip0" id="3" class="bldc-joint" />
-        <device name="Hip1" id="4" class="bldc-joint" />
-        <device name="Hip2" id="5" class="bldc-joint" />
-        <device name="Knee" id="6" class="bldc-joint" />
+        <device name="Hip0" id="3" class="bldc_joint" />
+        <device name="Hip1" id="4" class="bldc_joint" />
+        <device name="Hip2" id="5" class="bldc_joint" />
+        <device name="Knee" id="6" class="bldc_joint" />
 
         <system name="Foot"><!-- Verschachtelt in anderem Subsystem. -->
 
-            <device name="ForceTorqueBoard" id="16" class="mdaq2" />
+            <device name="ForceTorqueBoard" id="1" class="mdaq2">Tolle Platine</device>
 
-            <device name="Testplatine" id="8">
+            <device name="TestplatineZwei" id="8">
                 <!-- hat nur ein festes Register... -->
                 <register type="uint8" name="blink" id="1" unit="Hz" min="0" max="100">Blinkrate.</register>
             </device>
