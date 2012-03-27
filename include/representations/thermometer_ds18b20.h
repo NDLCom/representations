@@ -20,17 +20,17 @@ struct ThermometerDS18B20
      */
     struct Representation mBase;
 
-    union {
-	struct {
+    union Rom {
+	struct RomFields {
 	    uint8_t family;
 	    uint8_t serial[6];
 	    uint8_t crc;
 	}  __attribute__((packed)) fields;
 	uint8_t raw[8];
     } __attribute__((packed)) rom;
-    union {
+    union Scratchpad {
 	//@see DS18B20 manual: page 7, figure 8.
-	struct {
+	struct ScratchpadFields {
 	    uint8_t temp_lsb;
 	    uint8_t temp_msb;
 	    uint8_t t_high;
