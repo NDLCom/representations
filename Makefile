@@ -7,7 +7,8 @@ HOSTAR:=ar
 HOST:=$(shell $(HOSTCC) -dumpmachine)
 HOSTLIB:=lib/$(HOST)/librepresentations.a
 
-HEADERS:=$(wildcard include/representations/*.h)
+# get variable containing all header files, but skip the generated id.h
+HEADERS:=$(filter-out include/representations/id.h,$(wildcard include/representations/*.h))
 
 OBJS=build/${TARGET}/names.o build/${TARGET}/getsize.o
 
