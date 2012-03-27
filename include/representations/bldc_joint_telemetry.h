@@ -28,7 +28,7 @@ struct BLDCJointTelemetry
     uint16_t connectionTemperature;
     uint16_t powerTemperature;
 
-    int16_t positionCtrlInput;
+    int16_t desiredPosition;
 
     uint8_t ctrlPWM;
     uint8_t unused;
