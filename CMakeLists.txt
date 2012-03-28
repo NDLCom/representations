@@ -53,7 +53,7 @@ add_dependencies(${PROJECT_NAME}_static create_id_header create_getsize)
 
 install(FILES ${HEADERS} DESTINATION include/representations)
 # the id.h get create below the BINARY dir of cmake, and is merged with the other files into one dir during install
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/representations/id.h DESTINATION include/representations)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h DESTINATION include/representations)
 
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/${PROJECT_NAME}.pc.in ${PROJECT_NAME}.pc @ONLY)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.pc DESTINATION lib/pkgconfig)
