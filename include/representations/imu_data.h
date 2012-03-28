@@ -13,7 +13,7 @@ struct IMUData
     float acceleration[3];
     float turn_rate[3];
     float magnetometer[3];
-    float orientation[3];
+    float orientation[3]; /**< Euler angles in degree. */
 } __attribute__((packed));
 
 /**
