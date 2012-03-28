@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+<!-- http://www.w3schools.com/schema/schema_complex.asp -->
+
+<xs:element name="system" type="system"/>
+
+<xs:complexType name="system" mixed="true">
+    <xs:all>
+      <xs:element name="deviceclass" type="deviceclass" />
+      <xs:element name="device" type="device" />
+      <xs:element name="register" type="register" />
+    </xs:all>
+    <xs:attribute name="name" type="xs:string" />
+</xs:complexType>
+
+<xs:simpleType name="type">
+  <xs:restriction base="xs:string">
+    <xs:enumeration value="uint8" />
+    <xs:enumeration value="int8" />
+    <xs:enumeration value="uint16" />
+    <xs:enumeration value="int16" />
+    <xs:enumeration value="uint32" />
+    <xs:enumeration value="int32" />
+  </xs:restriction>
+</xs:simpleType>
+
+<xs:complexType name="register">
+  <xs:simpleContent>
+    <xs:extension base="xs:string"><!-- Description -->
+      <xs:attribute name="type" type="type" />
+      <xs:attribute name="name" type="xs:string" />
+      <xs:attribute name="id" type="xs:string" />
+      <xs:attribute name="min" type="xs:string" />
+      <xs:attribute name="max" type="xs:string" />
+    </xs:extension>
+  </xs:simpleContent>
+</xs:complexType>
+
+<xs:complexType name="deviceclass" mixed="true">
+  <xs:all>
+    <xs:element name="register" type="register" />
+  </xs:all>
+  <xs:attribute name="name" type="xs:string" />
+</xs:complexType>
+
+<xs:complexType name="device">
+  <xs:simpleContent>
+    <xs:extension base="xs:string"><!-- Description -->
+      <xs:attribute name="name" type="xs:string" />
+      <xs:attribute name="id" type="xs:string" />
+      <xs:attribute name="class" type="xs:string" />
+    </xs:extension>
+  </xs:simpleContent>
+</xs:complexType>
+
+</xs:schema>
