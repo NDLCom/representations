@@ -89,11 +89,11 @@
 
     <!-- also possible to define bit-fields of different well-formed length'
          this will allow displaying a suitable editor just for these values. -->
-    <deviceclass name="cam_tcm8230md">
+    <device name="cam_tcm8230md" id="1">
         <register type="uint8" editor="bitwise" name="cam_control" id="1" >register for bitwise edit</register>
         <register type="uint8" editor="bitwise" name="luminosity" id="2" >another one</register>
         <register type="uint16" editor="bitwise" name="dogbarf" id="3" >a bigger one</register>
-    </deviceclass>
+    </device>
 
     <!-- Verschachtelte Systeme erweitern die Namen der enthaltenen devices
 	 (aus "Hip0" wird dann "Leg-RL:Hip0" oder so. -->
