@@ -8,10 +8,35 @@
 <system name="BigApe">
 
     <!-- Klassen fuer gemeinsame Eigenschaften von Devices -->
-    <deviceclass name="bldc_joint">
-        <register type="int16" name="foo" id="1">Hier eine tolle Beschreibung.</register>
-        <register type="uint16" name="bla" id="2" unit="mm" min="0" max="7">Hier eine tolle Beschreibung.</register>
-        <register type="float" name="blubb" id="3" unit="s" min="0.0" max="10.0" default="4.0">Hier eine tolle Beschreibung.</register>
+    <deviceclass name="BLDC_JOINT">
+        <register type="uint8" name="NODE_ID_REG" id="0">Current node id</register>
+        <register type="uint8" name="SETTINGS_REG" id="1">Settings register</register>
+        <register type="uint8" name="ABSOLUTE_POSITION_OFFSET_REG_0" id="4">IC-Haus Offset (LSB)</register>
+        <register type="uint8" name="ABSOLUTE_POSITION_OFFSET_REG_1" id="5">IC-Haus Offset (MSB)</register>
+        <register type="uint8" name="POSITION_PGAIN_REG_0" id="8">Proportional Weight for the Position Controller (LSB)</register>
+        <register type="uint8" name="POSITION_IGAIN_REG_1" id="9">Proportional Weight for the Position Controller (MSB)</register>
+        <register type="uint8" name="POSITION_IGAIN_REG_0" id="10">Integral Weight for the Position Controller (LSB)</register>
+        <register type="uint8" name="POSITION_DGAIN_REG_1" id="11">Integral Weight for the Position Controller (MSB)</register>
+        <register type="uint8" name="POSITION_DGAIN_REG_0" id="12">Damping Weight for the Position Controller (LSB)</register>
+        <register type="uint8" name="POSITION_DGAIN_REG_1" id="13">Damping Weight for the Position Controller (MSB)</register>
+        <register type="uint8" name="POSITION_IMAX_REG_0" id="14">Maximal I-Value in the Position Controller (LSB)</register>
+        <register type="uint8" name="POSITION_IMAX_REG_1" id="15">Maximal I-Value in the Position Controller (MSB)</register>
+        <register type="uint8" name="SPEED_PGAIN_REG_0" id="16">Proportional Weight for the Speed Controller (LSB)</register>
+        <register type="uint8" name="SPEED_IGAIN_REG_1" id="17">Proportional Weight for the Speed Controller (MSB)</register>
+        <register type="uint8" name="SPEED_IGAIN_REG_0" id="18">Integral Weight for the Speed Controller (LSB)</register>
+        <register type="uint8" name="SPEED_DGAIN_REG_1" id="19">Integral Weight for the Speed Controller (MSB)</register>
+        <register type="uint8" name="SPEED_DGAIN_REG_0" id="20">Damping Weight for the Speed Controller (LSB)</register>
+        <register type="uint8" name="SPEED_DGAIN_REG_1" id="21">Damping Weight for the Speed Controller (MSB)</register>
+        <register type="uint8" name="SPEED_IMAX_REG_0" id="22">Maximal I-Value in the Speed Controller (LSB)</register>
+        <register type="uint8" name="SPEED_IMAX_REG_1" id="23">Maximal I-Value in the Speed Controller (MSB)</register>
+        <register type="uint8" name="MIN_LIMITER_REG_0" id="26">Lower bound limiter value (LSB)</register>
+        <register type="uint8" name="MIN_LIMITER_REG_1" id="27">Lower bound limiter value (MSB)</register>
+        <register type="uint8" name="MAX_LIMITER_REG_0" id="28">Upper bound limiter value (LSB)</register>
+        <register type="uint8" name="MAX_LIMITER_REG_1" id="29">Upper bound limiter value (MSB)</register>
+        <register type="uint8" name="MAX_SPEED_REG_0" id="32">Maximal speed (bit 0-7)</register>
+        <register type="uint8" name="MAX_SPEED_REG_1" id="33">Maximal speed (bit 8-15)</register>
+        <register type="uint8" name="MAX_SPEED_REG_2" id="34">Maximal speed (bit 16-23)</register>
+        <register type="uint8" name="MAX_SPEED_REG_3" id="35">Maximal speed (bit 24-31)</register>
     </deviceclass>
 
     <deviceclass name="mdaq2">
@@ -105,10 +130,10 @@
         </device>
 
         <!-- mehrere Instanzen einer Geräteklasse -->
-        <device name="Hip0" id="3" class="bldc_joint" />
-        <device name="Hip1" id="4" class="bldc_joint" />
-        <device name="Hip2" id="5" class="bldc_joint" />
-        <device name="Knee" id="6" class="bldc_joint" />
+        <device name="Hip0" id="3" class="BLDC_JOINT" />
+        <device name="Hip1" id="4" class="BLDC_JOINT" />
+        <device name="Hip2" id="5" class="BLDC_JOINT" />
+        <device name="Knee" id="6" class="BLDC_JOINT" />
 
         <system name="Foot"><!-- Verschachtelt in anderem Subsystem. -->
 
