@@ -11,6 +11,10 @@ set(SOURCES
 # variable in this file. so we glob it. but that needs a rerun of cmake, since
 # it can't detect this.
 FILE(GLOB HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/include/representations/*.h)
+# temporarily, aslong as there are two build-systems coexisting, we need to
+# exclude this file explicitly. this can be removed when there is no normal
+# Makefile involved anymore.
+LIST(REMOVE_ITEM HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/include/representations/id.h)
 
 include_directories(include)
 
