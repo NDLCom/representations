@@ -36,7 +36,7 @@ install(TARGETS ${PROJECT_NAME}_shared ${PROJECT_NAME}_static
 #the build-host (using the native compiler 'cc').
 add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/getsize.c
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
-    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize ${HEADERS} > ${CMAKE_CURRENT_BINARY_DIR}/getsize.c
+    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize ${HEADERS} > ${CMAKE_CURRENT_BINARY_DIR}/getsize.c || rm ${CMAKE_CURRENT_BINARY_DIR}/getsize.c
     DEPENDS ${HEADERS} ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c
 )
 add_custom_target(create_getsize DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/getsize.c ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h ${HEADERS})
@@ -47,7 +47,7 @@ add_custom_target(create_getsize DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/getsize.c $
 add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h
     COMMAND mkdir -p ${CMAKE_CURRENT_BINARY_DIR}/include/representations
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/generate-c-header-id -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
-    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-header-id > ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h
+    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-header-id > ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h || rm ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c
 )
 add_custom_target(create_id_header DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h)
