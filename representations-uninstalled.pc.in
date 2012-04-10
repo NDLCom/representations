@@ -1,0 +1,8 @@
+libdir=@CMAKE_CURRENT_BINARY_DIR@
+includedir=@CMAKE_CURRENT_SOURCE_DIR@/include
+
+Name: @PROJECT_NAME@
+Description: Data structures for data exchange.
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lrepresentations
+Cflags: -I${includedir}
