@@ -150,7 +150,7 @@ static const struct RepresentationsNamesEntry devices[] =
 
     // debug stuff (90-127)
     {90, "SensorCrumb"},
-    {91, "7x7anadaq"},
+    {91, "anadaq7x7"},
     {92, "DMSBoard_11"},
     {93, "mdaq"},
     {94, "DMSBoard_12"},
