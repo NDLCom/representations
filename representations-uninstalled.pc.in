@@ -4,4 +4,4 @@ Version: @PROJECT_VERSION@
 Libs: -L@CMAKE_CURRENT_BINARY_DIR@/src -lrepresentations
 
 # the explicit binary dir is needed 'cause the generated header "id.h"
-Cflags: -I@CMAKE_CURRENT_SOURCE_DIR@/include -I@CMAKE_CURRENT_BINARY_DIR@/include
+Cflags: -I@CMAKE_CURRENT_SOURCE_DIR@/include -I@CMAKE_CURRENT_BINARY_DIR@/src/include
