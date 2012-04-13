@@ -14,6 +14,7 @@ struct AnkleJointTelemetry
 
     uint16_t pitch;
     uint16_t roll;
+    uint16_t yaw;
 
     int32_t position[2];
     int32_t speed[2];

@@ -29,6 +29,11 @@ struct RepresentationsLegAngles
         float mAngleAnkleY; ///< pitch
         float mAngleAnkleZ; ///< yaw
 
+        float mAngleHeel;     ///< angle between x-y-plane and heel
+        float mAngleFore;     ///< angle between x-y-plane and fore foot
+        float mAngleLeftToe;  ///< angle between fore foot and left toe
+        float mAngleRightToe; ///< angle between fore foot and rigth toe
+
         uint8_t mFlags; ///< Look at macros above. Set to 0 if there is no data for this leg.
     } __attribute((packed)) mLeg[4]; //the number of legs is hard-coded to avoid a dependency of lib/kinematics.
 } __attribute__((packed));
