@@ -13,15 +13,9 @@ FILE(GLOB HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/../include/representations/*.h)
 LIST(REMOVE_ITEM HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/../include/representations/id.h)
 
 # define shared lib
-add_library(${PROJECT_NAME}_shared SHARED ${SOURCES})
-set_target_properties(${PROJECT_NAME}_shared PROPERTIES OUTPUT_NAME ${PROJECT_NAME})
+add_library(${PROJECT_NAME} ${SOURCES})
 
-# define static lib
-add_library(${PROJECT_NAME}_static STATIC ${SOURCES})
-set_target_properties(${PROJECT_NAME}_static PROPERTIES OUTPUT_NAME ${PROJECT_NAME})
-#set_target_properties(${PROJECT_NAME}_static PROPERTIES COMPILE_FLAGS "-fPIC")
-
-install(TARGETS ${PROJECT_NAME}_shared ${PROJECT_NAME}_static
+install(TARGETS ${PROJECT_NAME}
     ARCHIVE DESTINATION lib
     LIBRARY DESTINATION lib
 )
@@ -46,8 +40,7 @@ add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id
 )
 add_custom_target(create_id_header DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h)
 
-add_dependencies(${PROJECT_NAME}_shared create_id_header create_getsize)
-add_dependencies(${PROJECT_NAME}_static create_id_header create_getsize)
+add_dependencies(${PROJECT_NAME} create_id_header create_getsize)
 
 install(FILES ${HEADERS} DESTINATION include/representations)
 # the id.h get create below the BINARY dir of cmake, and is merged with the other files into one dir during install
