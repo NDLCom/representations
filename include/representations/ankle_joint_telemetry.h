@@ -23,8 +23,6 @@ struct AnkleJointTelemetry
     uint8_t direction[2];
 
     uint16_t motorCurrent[2];
-
-    uint16_t unused;
 } __attribute__((packed));
 
 /**
