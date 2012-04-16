@@ -3,7 +3,7 @@
 
 #include "representation.h"
 
-#define MAX_NO_ANGLES 6
+#define MAX_NO_ANGLES 4
 
 struct Angles
 {
@@ -26,7 +26,7 @@ struct Angles
 #ifdef __cplusplus
 namespace Representations
 {
-    struct JointAngles : public ::JointAngles {} __attribute__((packed));
+    struct Angles : public ::Angles {} __attribute__((packed));
 }; //of namespace
 #endif
 
