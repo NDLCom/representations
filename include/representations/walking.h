@@ -36,6 +36,7 @@ struct RepresentationsWalkingSpeed
      * Bit set to enable motors.
      */
     uint32_t mMotorsEnabled;
+    uint8_t mWalkingEnabled;
 } __attribute__((packed));
 
 #ifdef __cplusplus
