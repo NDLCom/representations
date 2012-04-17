@@ -15,6 +15,10 @@ LIST(REMOVE_ITEM HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/../include/representations/
 # define shared lib
 add_library(${PROJECT_NAME} ${SOURCES})
 
+set_target_properties(${PROJECT_NAME} PROPERTIES
+    COMPILE_FLAGS "-fPIC"       #for use in MARS plugin (which is a shared library)
+)
+
 install(TARGETS ${PROJECT_NAME}
     ARCHIVE DESTINATION lib
     LIBRARY DESTINATION lib
