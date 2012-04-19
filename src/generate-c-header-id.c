@@ -5,8 +5,8 @@
 void outputFunctionRepresentationsGetSize(const char* prefix, const char*(queryFkt)(uint8_t))
 {
     /* generate function */
-    uint8_t id;
-    for (id = 1; id < 255; ++id)
+    int id;
+    for (id = 1; id < 256; ++id)
     {
         const char* name;
         if (name = queryFkt(id))
@@ -22,7 +22,7 @@ int main(int argc, char* argv[])
     printf("#ifndef REPRESENTATIONS_ID_H\n"
            "#define REPRESENTATIONS_ID_H\n"
            "\n"
-           "/* GENERATED FILE. DO NOT MODIFY, CHANGES WILL BE LOST! */\n"           
+           "/* GENERATED FILE. DO NOT MODIFY, CHANGES WILL BE LOST! */\n"
            "/* Add your device- or representation-name to names.c instead. */\n"
            "\n"
            );
