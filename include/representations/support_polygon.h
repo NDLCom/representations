@@ -1,10 +1,8 @@
 #ifndef REPRESENTATIONS_SUPPORT_POLYGON_H
 #define REPRESENTATIONS_SUPPORT_POLYGON_H
 
-#define REPRESENTATIONS_SUPPORT_POLYGON_MAX_POINTS   49
-
 #include "representation.h"
-
+#include "representations/sensor_array.h"
 
 struct SupportPolygon
 {
@@ -14,7 +12,7 @@ struct SupportPolygon
     /**
      * Array contains the indices of foot support polygon vertices
      */
-    uint8_t mIndices[REPRESENTATIONS_SUPPORT_POLYGON_MAX_POINTS];
+    uint8_t mIndices[REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X*REPRESENTATIONS_SENSOR_ARRAY_MATRIX_Y];
 
     /**
      * Number of support polygon indices
