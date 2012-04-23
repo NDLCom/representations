@@ -6,6 +6,8 @@ include_directories(include)
 
 # how the generated files are is called and placed
 SET(DEFINES_H ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h)
+# how the generated vhdl is called and placed, note the different default location
+SET(DEFINES_VHD ${CMAKE_CURRENT_SOURCE_DIR}/vhdl/representation_defines.vhd)
 
 SET(GENERATED_GETSIZE ${CMAKE_CURRENT_BINARY_DIR}/getsize.c)
 
@@ -52,6 +54,15 @@ add_custom_command(OUTPUT ${DEFINES_H}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c
     )
 add_custom_target(generate_c_defines ALL DEPENDS ${DEFINES_H} ${HEADERS})
+
+# the same "generator block" as for the c-header "id.h", but for vhd-files generated inside the sourcetree
+add_custom_command(OUTPUT ${DEFINES_VHD}
+    COMMAND mkdir -p `dirname ${DEFINES_VHD}`
+    COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/export-vhd-names -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
+    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/export-vhd-names > ${DEFINES_VHD} || rm ${DEFINES_VHD}
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-names.c
+    )
+add_custom_target(generate_vhd_defines ALL DEPENDS ${DEFINES_VHD} ${HEADERS})
 
 # declaring the install directives: which file is installed where
 install(TARGETS ${PROJECT_NAME}
