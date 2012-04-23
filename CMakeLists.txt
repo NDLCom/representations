@@ -64,6 +64,11 @@ add_custom_command(OUTPUT ${DEFINES_VHD}
     )
 add_custom_target(generate_vhd_defines ALL DEPENDS ${DEFINES_VHD} ${HEADERS})
 
+# clean up the mess we caused, if we are asked to
+set_directory_properties(PROPERTIES
+    ADDITIONAL_MAKE_CLEAN_FILES "${DEFINES_VHD} ${DEFINES_H} ${GENERATED_GETSIZE}"
+    )
+
 # declaring the install directives: which file is installed where
 install(TARGETS ${PROJECT_NAME}
     ARCHIVE DESTINATION lib
