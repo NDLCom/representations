@@ -54,6 +54,7 @@ add_custom_command(OUTPUT ${DEFINES_H}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c
     )
 add_custom_target(generate_c_defines ALL DEPENDS ${DEFINES_H} ${HEADERS})
+add_dependencies(${PROJECT_NAME} generate_c_defines)
 
 # the same "generator block" as for the c-header "id.h", but for vhd-files generated inside the sourcetree
 add_custom_command(OUTPUT ${DEFINES_VHD}
@@ -63,6 +64,7 @@ add_custom_command(OUTPUT ${DEFINES_VHD}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-names.c
     )
 add_custom_target(generate_vhd_defines ALL DEPENDS ${DEFINES_VHD} ${HEADERS})
+add_dependencies(${PROJECT_NAME} generate_vhd_defines)
 
 # clean up the mess we caused, if we are asked to
 set_directory_properties(PROPERTIES
