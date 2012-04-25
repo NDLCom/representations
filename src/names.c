@@ -63,6 +63,9 @@ static const struct RepresentationsNamesEntry representations[] =
     {47, "RepresentationsWalkingState"},
     {48, "RepresentationsMarsSpine"},
 
+    {64, "IspCommand"},
+    {65, "IspData"},
+
     // actuator messages
     {81, "Spine_Pose"},
     {82, "Spine_State"},

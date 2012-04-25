@@ -1,0 +1,34 @@
+#ifndef _LIB_REPRESENTATIONS_ISP_H
+#define _LIB_REPRESENTATIONS_ISP_H
+
+#include "representation.h"
+#include "inttypes.h"
+
+#define ISP_CMD_PROGRAM 0
+#define ISP_CMD_DOWNLOAD 1
+#define ISP_CMD_DATA_REQUEST 2
+
+struct IspCommand
+{
+    struct Representation mBase;
+    uint8_t mCommand;
+    uint32_t mAddress;
+    uint32_t mLength;
+} __attribute__((packed));
+
+struct IspData
+{
+    struct Representation mBase;
+    uint32_t mOffset;
+    uint8_t mData[128];
+} __attribute__((packed));
+
+#ifdef __cplusplus
+namespace Representations
+{
+    struct IspData : public ::IspData {} __attribute__((packed));
+    struct IspCommand : public ::IspCommand {} __attribute__((packed));
+}; //of namespace
+#endif
+
+#endif //_LIB_REPRESENTATIONS_ISP_H
