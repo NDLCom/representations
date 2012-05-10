@@ -9,8 +9,10 @@
 #define ISP_CMD_EXECUTE     2
 #define ISP_CMD_ACK         3
 
-/* datablocksize restricted to power of 2 because of flash page boundarys which should not be
- * crossed during processing of a single packet */
+/* datablocksize restricted to power of 2 and < 255
+ * because of flash page boundarys and packet limits
+ * which should not be crossed during processing of
+ * a single packet */
 #define ISP_DATA_TRANSMISSION_BLOCK_SIZE 128
 
 struct IspCommand
