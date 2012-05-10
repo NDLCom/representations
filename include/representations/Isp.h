@@ -4,9 +4,10 @@
 #include "representation.h"
 #include "inttypes.h"
 
-#define ISP_CMD_PROGRAM 0
-#define ISP_CMD_DOWNLOAD 1
-#define ISP_CMD_DATA_REQUEST 2
+#define ISP_CMD_UPLOAD      0
+#define ISP_CMD_DOWNLOAD    1
+#define ISP_CMD_EXECUTE     2
+#define ISP_CMD_ACK         3
 
 struct IspCommand
 {
