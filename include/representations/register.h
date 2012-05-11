@@ -12,6 +12,8 @@
 #define REPRESENTATIONS_REGISTER_UINT32        5
 #define REPRESENTATIONS_REGISTER_INT32         6
 #define REPRESENTATIONS_REGISTER_DOUBLEFLOAT   7
+#define REPRESENTATIONS_REGISTER_UINT64        8
+#define REPRESENTATIONS_REGISTER_INT64         9
 #define REPRESENTATIONS_REGISTER_ERROR       255
 
 typedef uint16_t RepresentationsRegisterId;
@@ -26,6 +28,8 @@ typedef union
     int32_t int32;
     float singleFloat;
     double doubleFloat;
+    uint64_t uint64;
+    int64_t int64;
 } RepresentationsRegisterValue;
 
 #ifdef __cplusplus
