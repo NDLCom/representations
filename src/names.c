@@ -73,7 +73,7 @@ static const struct RepresentationsNamesEntry representations[] =
     // continue actuator messages
     {102, "BLDCJointTelemetryMessage"},
     {103, "AnkleJointTelemetryMessage"},
-    {104, "SpineTelemetryMessage"},
+    {104, "SpineJointTelemetryMessage"},
     {105, "FpgaDebugMessage"},
 
     // SeeGrip uses this id to denote frame packages... (means 0x81)

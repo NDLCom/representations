@@ -29,7 +29,7 @@ struct SpineMotorTelemetry
  * 128 byte telemetry values 
  * wich are memory mapped in the suzaku
  */
-struct SpineTelemetry
+struct SpineJointTelemetry
 {
     uint8_t config;
     uint8_t state;
@@ -43,13 +43,13 @@ struct SpineTelemetry
 
 /**
  * The message which is send by the Spine 
- * including the SpineTelemetry
+ * including the SpineJointTelemetry
  */
-struct SpineTelemetryMessage
+struct SpineJointTelemetryMessage
 {
     struct Representation mBase;
 
-    struct SpineTelemetry telemetry;
+    struct SpineJointTelemetry telemetry;
 
 } __attribute__((packed));
 
@@ -57,8 +57,8 @@ struct SpineTelemetryMessage
 namespace Representations
 {
     struct SpineMotorTelemetry : public ::SpineMotorTelemetry {} __attribute__((packed));
-    struct SpineTelemetry : public ::SpineTelemetry {} __attribute__((packed));
-    struct SpineTelemetryMessage : public ::SpineTelemetryMessage {} __attribute__((packed));
+    struct SpineJointTelemetry : public ::SpineJointTelemetry {} __attribute__((packed));
+    struct SpineJointTelemetryMessage : public ::SpineJointTelemetryMessage {} __attribute__((packed));
 }; //of namespace
 #endif
 

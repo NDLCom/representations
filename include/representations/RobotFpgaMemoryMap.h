@@ -2,10 +2,9 @@
 #define __REPRESENTATIONS_ROBOT_FPGA_MEMORY_MAP_H_
 
 #include "representation.h"
-#include "ankle_joint_telemetry.h"
-#include "bldc_joint_telemetry.h"
-#include "spine_telemetry.h"
-#include "imu_data.h"
+#include "AnkleJointTelemetry.h"
+#include "BLDCJointTelemetry.h"
+#include "SpineJointTelemetry.h"
 
 /**
  * telemetry values which are send
@@ -19,8 +18,18 @@ struct ToeTelemetry
 /**
  * some defines for the config register in
  * the different joints
+ * There are some values only for the BLDC 
+ * and some only for the AnkleJoints:
+ * BLDC: ENABLE, DIRECT_PWM, POSITION_CTRL, DISABLE_LIMITER
+ * Ankle: ENABLE, SPEED_CTRL, DIRECT_PWM, DISABLE_LIMITER, JOINT_COMMANDS, JOINT_OFFSETS
  */
-enum {ENABLE=1, DIRECT_PWM=4, SPEED_PRE_CONTROL=8, DISABLE_LIMITER=16};
+enum {ENABLE=1,
+      SPEED_CTRL=2,
+      DIRECT_PWM=4,
+      POSITION_CTRL=8,
+      DISABLE_LIMITER=16,
+      JOINT_COMMANDS=32,
+      JOINT_OFFSETS=64};
 
 /**
  * command values which are send
@@ -49,7 +58,7 @@ struct BLDCJointCommands
  * to the ankle joints (8 bytes)
  */
 #ifdef __BIG_ENDIAN__
-struct AnkleCommands
+struct AnkleJointCommands
 {
     int16_t pitch;
     uint8_t unused;
@@ -58,7 +67,7 @@ struct AnkleCommands
     int16_t roll;
 } __attribute__((packed));
 #else
-struct AnkleCommands
+struct AnkleJointCommands
 {
     uint8_t config;
     uint8_t unused;
@@ -96,7 +105,7 @@ struct ToeCommands
  * command values which are send
  * to the spine
  */
-struct SpineCommands
+struct SpineJointCommands
 {
     uint8_t config;
     uint8_t unused1;
@@ -122,7 +131,7 @@ struct LegTelemetry
 struct LegCommands
 {
     struct BLDCJointCommands bldc_joint[4];
-    struct AnkleCommands ankle_joint;
+    struct AnkleJointCommands ankle_joint;
     struct ToeCommands toe_joint;
 } __attribute__((packed));
 
@@ -131,17 +140,17 @@ struct LegCommands
  * which are handled by the fpga on the
  * suzaku board
  */
-struct MotorFPGAMemoryMap
+struct MotorFpgaMemoryMap
 {
     const struct LegTelemetry leg_telemetry[4];
-    const struct SpineTelemetry spine_telemetry;
+    const struct SpineJointTelemetry spine_telemetry;
     struct LegCommands leg_commands[4];
-    struct SpineCommands spine_commands;
+    struct SpineJointCommands spine_commands;
 } __attribute__((packed));
 
 
 #ifdef __BIG_ENDIAN__
-struct RelayBoardFPGAMemoryMap
+struct RelayBoardFpgaMemoryMap
 {
     //uint32_t relay_board_command;
     uint8_t unused1[3];
@@ -153,7 +162,7 @@ struct RelayBoardFPGAMemoryMap
     uint8_t relay_board_relay_status;
 } __attribute__((packed));
 #else
-struct RelayBoardFPGAMemoryMap
+struct RelayBoardFpgaMemoryMap
 {
     uint8_t relay_board_command;
     uint8_t unused1[3];
