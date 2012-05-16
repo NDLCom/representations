@@ -46,6 +46,9 @@ test: compile
 install: compile
 	${MAKE} -j$(JOBS) -C $(BUILDDIR) install
 
+vhdl: build
+	${MAKE} -j$(JOBS) -C $(BUILDDIR) generate_vhd_defines
+
 clean:
 	-${MAKE} -C $(BUILDDIR) clean
 

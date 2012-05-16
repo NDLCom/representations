@@ -63,7 +63,7 @@ add_custom_command(OUTPUT ${DEFINES_VHD}
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/export-vhd-names > ${DEFINES_VHD} || rm ${DEFINES_VHD}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-names.c
     )
-add_custom_target(generate_vhd_defines ALL DEPENDS ${DEFINES_VHD} ${HEADERS})
+add_custom_target(generate_vhd_defines DEPENDS ${DEFINES_VHD} ${HEADERS})
 add_dependencies(${PROJECT_NAME} generate_vhd_defines)
 
 # clean up the mess we caused, if we are asked to
