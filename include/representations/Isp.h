@@ -27,7 +27,7 @@ struct IspCommand
 struct IspData
 {
     struct Representation mBase;
-    uint32_t mOffset;
+    uint32_t mAddress;
     uint8_t mData[ISP_DATA_TRANSMISSION_BLOCK_SIZE];
 } __attribute__((packed));
 
