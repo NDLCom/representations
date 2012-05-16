@@ -7,7 +7,7 @@ include_directories(include)
 # how the generated files are is called and placed
 SET(DEFINES_H ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h)
 # how the generated vhdl is called and placed, note the different default location
-SET(DEFINES_VHD ${CMAKE_CURRENT_SOURCE_DIR}/vhdl/representation_defines.vhd)
+SET(DEFINES_VHD ${CMAKE_CURRENT_SOURCE_DIR}/vhdl/Representations.vhd)
 
 SET(GENERATED_GETSIZE ${CMAKE_CURRENT_BINARY_DIR}/getsize.c)
 
