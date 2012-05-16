@@ -8,6 +8,7 @@
 #define ISP_CMD_DOWNLOAD    1
 #define ISP_CMD_EXECUTE     2
 #define ISP_CMD_ACK         3
+#define ISP_CMD_ABORT       4
 
 /* datablocksize restricted to power of 2 and < 255
  * because of flash page boundarys and packet limits
