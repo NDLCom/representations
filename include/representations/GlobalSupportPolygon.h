@@ -1,0 +1,27 @@
+#ifndef REPRESENTATIONS_GLOBALSUPPORTPOLYGON_H
+#define REPRESENTATIONS_GLOBALSUPPORTPOLYGON_H
+
+#include "representation.h"
+
+struct RepresentationsGlobalSupportPolygon
+{
+
+    struct Representation mBase;
+
+    /* position of the support polygon and the center of pressure */
+    float supportPolygonX;
+    float supportPolygonY;
+
+    float CoPX;
+    float CoPY;
+
+} __attribute__((packed));
+
+#ifdef __cplusplus
+namespace Representations
+{
+    struct GlobalSupportPolygon : public ::RepresentationsGlobalSupportPolygon {} __attribute__((packed));
+}; //of namespace
+#endif
+
+#endif
