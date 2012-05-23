@@ -26,7 +26,7 @@ struct RepresentationsWalkingState
      * Progress inside the active phase.
      * 0 at start to 65535 at (expected) end.
      */
-    uint16_t mActivePhaseProgress;
+    uint16_t mActivePhaseProgress[4];
 
     /*
      * add more data here.
