@@ -1,5 +1,5 @@
 /**
- * @file include/representations/MotionSequence.h
+ * @file include/representations/MotionModeCommands.h
  *
  * @author
  * @date  2012
@@ -12,7 +12,7 @@
 /**
  *
  */
-struct RepresentationsMotionSequence
+struct RepresentationsMotionModeCommands
 {
     /**
      * Struct inheritance the c way: it is always possible to
@@ -31,12 +31,31 @@ struct RepresentationsMotionSequence
     uint8_t mMotionMode;
 } __attribute__((packed));
 
+
+
+struct RepresentationsMotionModeTelemetry
+{
+    struct Representation mBase;
+    uint8_t mMotionMode;
+} __attribute__((packed));
+
+
+
+
 #ifdef __cplusplus
 
 namespace Representations
 {
-	struct MotionSequence : public ::RepresentationsMotionSequence {} __attribute__((packed));
+	struct MotionModeCommands : public ::RepresentationsMotionModeCommands {} __attribute__((packed));
 };
+
+namespace Representations
+{
+    struct MotionModeTelemetry: public ::RepresentationsMotionModeTelemetry {} __attribute__((packed));
+};
+
+
+
 
 #endif/*__cplusplus*/
 

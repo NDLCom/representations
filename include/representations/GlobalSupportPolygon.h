@@ -5,8 +5,10 @@
 
 struct RepresentationsGlobalSupportPolygon
 {
-
     struct Representation mBase;
+
+    /* x, y, and z position for the FL, FR, RL and RR leg */
+    float footPosition[3][4];
 
     /* position of the support polygon and the center of pressure */
     float supportPolygonX;
