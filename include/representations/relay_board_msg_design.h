@@ -39,13 +39,8 @@ struct RelayBoardTelemetry
 namespace Representations
 {
     struct RelayBoardCommands : public ::RelayBoardCommands {} __attribute__((packed));
-};
-
-namespace Representations
-{
     struct RelayBoardTelemetry : public ::RelayBoardTelemetry {} __attribute__((packed));
 };
-
 
 #endif
 

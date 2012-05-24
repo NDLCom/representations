@@ -62,8 +62,8 @@ static const struct RepresentationsNamesEntry representations[] =
     {46, "IMUDataMessage"},
     {47, "RepresentationsWalkingState"},
     {48, "RepresentationsMarsSpine"},
-    {49, "RepresentationsMotionModeCommands"},
-    {50, "RepresentationsMotionModeTelemetry"},
+    {49, "RepresentationsSequenceCommand"},
+    {50, "RepresentationsMotionMode"},
     {51, "RepresentationsGlobalSupportPolygon"},
 
     {64, "IspCommand"},
