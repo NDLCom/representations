@@ -12,4 +12,13 @@ struct RESET {  struct Representation mBase; } __attribute__((packed));
 struct STOP {  struct Representation mBase; } __attribute__((packed));
 struct RESUME {  struct Representation mBase; } __attribute__((packed));
 
+#ifdef __cplusplus
+namespace representations
+{
+    struct RESET : public ::RESET {} __attribute__((packed));
+    struct STOP : public ::STOP {} __attribute__((packed));
+    struct RESUME : public ::RESUME {} __attribute__((packed));
+}; //of namespace
+#endif
+
 #endif
