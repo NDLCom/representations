@@ -3,38 +3,40 @@
 
 #include "representation.h"
 
+enum RepresentationsFootState
+{
+    swing = 0,
+    stance
+};
+
+/* a 3D coordinate in robot reference frame, given in mm */
+struct RepresentationsCoordinate
+{
+    float x;
+    float y;
+    float z;
+} __attribute__((packed));
+
+struct RepresentationsFoot
+{
+    struct RepresentationsCoordinate position;
+    uint8_t state;
+} __attribute__((packed));
+
 struct RepresentationsGlobalSupportPolygon
 {
 
-    enum State
-    {
-        swing = 0,
-        stance
-    };
-
     struct Representation mBase;
 
-    /* a 3D coordinate in robot reference frame, given in mm */
-    struct Coordinate
-    {
-        float x;
-        float y;
-        float z;
-    } __attribute__((packed));
 
     /* x, y, and z position for the FL, FR, RL and RR leg aswell as the current state of the foot */
-    struct Foot
-    {
-        Coordinate position;
-        uint8_t state;
-    } __attribute__((packed));
-    Foot feet[4];
+    struct RepresentationsFoot feet[4];
 
     /* the calculated center of the polygon of all touch'downed feet */
-    Coordinate CenterOfSupportPolygon;
+    struct RepresentationsCoordinate centerOfSupportPolygon;
 
     /* the calculated center of pressure of all touch'downed feet */
-    Coordinate CenterOfPressure;
+    struct RepresentationsCoordinate centerOfPressure;
 
 } __attribute__((packed));
 
