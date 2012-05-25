@@ -17,7 +17,7 @@ struct Temperature
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct Temperature : public ::Temperature {} __attribute__((packed));
 };

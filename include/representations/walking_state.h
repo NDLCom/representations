@@ -18,7 +18,7 @@ struct RepresentationsWalkingState
 
     /**
      * Current phase for each leg.
-     * \sa enum Kinematics::Walking::Phase.
+     * \sa enum kinematics::Walking::Phase.
      */
     uint8_t mActivePhase[4];
 
@@ -35,7 +35,7 @@ struct RepresentationsWalkingState
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     typedef ::RepresentationsWalkingState WalkingState;
 };

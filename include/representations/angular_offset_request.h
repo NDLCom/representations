@@ -21,7 +21,7 @@ struct AngularOffsetRequest
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
   struct AngularOffsetRequest : public ::AngularOffsetRequest {} __attribute__((packed));
 }; //of namespace

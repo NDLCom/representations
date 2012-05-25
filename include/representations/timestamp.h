@@ -23,7 +23,7 @@ struct RepresentationsTimestamp
 
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     /** Also add Timestamp to the Representations namespace for C++ */
     struct Timestamp : public ::RepresentationsTimestamp {} __attribute__((packed));

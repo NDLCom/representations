@@ -22,7 +22,7 @@ struct DmsRaw
     uint16_t temp[REPRESENTATIONS_DMS_RAW_TEMP_NUM];
 } __attribute__((packed));
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct DmsRaw : public ::DmsRaw {} __attribute__((packed));
 }; //of namespace

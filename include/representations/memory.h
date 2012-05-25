@@ -47,7 +47,7 @@
     } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct MemoryRead : public ::MemoryRead {} __attribute__((packed));
     struct MemoryData : public ::MemoryData {} __attribute__((packed));

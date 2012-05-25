@@ -22,7 +22,7 @@ struct JointAngles
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct JointAngles : public ::JointAngles {} __attribute__((packed));
 }; //of namespace

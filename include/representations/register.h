@@ -33,7 +33,7 @@ typedef union
 } RepresentationsRegisterValue;
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     typedef RepresentationsRegisterId RegisterId;
     typedef RepresentationsRegisterValue RegisterValue;
@@ -85,7 +85,7 @@ struct RegisterDescriptionResponse
 
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct RegisterValueQuery : public ::RegisterValueQuery {} __attribute__((packed));
     struct RegisterValueWrite : public ::RegisterValueWrite {} __attribute__((packed));

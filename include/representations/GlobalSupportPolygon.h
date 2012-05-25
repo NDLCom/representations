@@ -20,7 +20,7 @@ struct RepresentationsGlobalSupportPolygon
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct GlobalSupportPolygon : public ::RepresentationsGlobalSupportPolygon {} __attribute__((packed));
 }; //of namespace

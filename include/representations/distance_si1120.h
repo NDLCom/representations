@@ -13,7 +13,7 @@ struct DistanceSI1120
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct DistanceSI1120 : public ::DistanceSI1120 {} __attribute__((packed));
 

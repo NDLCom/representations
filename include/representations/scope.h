@@ -18,7 +18,7 @@ struct Scope_channelData
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     class Scope_channelData: public ::Scope_channelData {} __attribute__((packed));
 };
