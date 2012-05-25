@@ -34,7 +34,7 @@ struct RepresentationsWalkingSpeed
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct WalkingSpeed : public ::RepresentationsWalkingSpeed {} __attribute__((packed));
 };

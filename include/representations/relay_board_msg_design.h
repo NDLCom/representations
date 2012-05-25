@@ -36,7 +36,7 @@ struct RelayBoardTelemetry
 
 #ifdef __cplusplus
 
-namespace Representations
+namespace representations
 {
     struct RelayBoardCommands : public ::RelayBoardCommands {} __attribute__((packed));
     struct RelayBoardTelemetry : public ::RelayBoardTelemetry {} __attribute__((packed));

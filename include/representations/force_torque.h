@@ -20,7 +20,7 @@ struct ForceTorque
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct ForceTorque : public ::ForceTorque {} __attribute__((packed));
 

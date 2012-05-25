@@ -54,7 +54,7 @@ struct SpineJointTelemetryMessage
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct SpineMotorTelemetry : public ::SpineMotorTelemetry {} __attribute__((packed));
     struct SpineJointTelemetry : public ::SpineJointTelemetry {} __attribute__((packed));

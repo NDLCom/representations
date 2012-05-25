@@ -40,7 +40,7 @@ struct SheetMetalMessage
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct SheetMetalMessage : public ::SheetMetalMessage {} __attribute__((packed));
 }; //of namespace

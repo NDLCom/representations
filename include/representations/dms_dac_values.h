@@ -18,7 +18,7 @@ struct DMSDACValues
     uint16_t dac[REPRESENTATIONS_DMS_DAC_VALUES_NUM];
 } __attribute__((packed));
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct DMSDACValues : public ::DMSDACValues {} __attribute__((packed));
 }; //of namespace

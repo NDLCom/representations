@@ -74,7 +74,7 @@ create a new header file which will keep all neccessary stuff:
 
  // also, we want to have C++, to we define the corresponding class:
  #ifdef __cplusplus
- namespace Representations
+ namespace representations
  {
      struct BasicExample : public ::BasicExample {} __attribute__((packed));
  };
@@ -179,7 +179,7 @@ int representationsGetSize(uint8_t id);
 
 #ifdef __cplusplus
 /**
- * @namespace Representations
+ * @namespace representations
  *
  * @brief Common code for data storage shared by microcontroller and
  *        GUI programs.
@@ -189,9 +189,9 @@ int representationsGetSize(uint8_t id);
  * Example: if you have a datatype struct Foo, it is not clear from which
  *          library this type is defined.
  * Instead, use struct RepresentationsFoo for plain C,
- *          and Representations::Foo for C++.
+ *          and representations::Foo for C++.
  */
-namespace Representations
+namespace representations
 {
     /**
      * Create class in Representations-Namespace.

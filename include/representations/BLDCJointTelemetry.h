@@ -51,7 +51,7 @@ struct BLDCJointTelemetryMessage
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace Representations
+namespace representations
 {
     struct BLDCJointTelemetryMessage : public ::BLDCJointTelemetryMessage {} __attribute__((packed));
 }; //of namespace
