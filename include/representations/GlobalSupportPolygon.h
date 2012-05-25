@@ -5,17 +5,36 @@
 
 struct RepresentationsGlobalSupportPolygon
 {
+
+    enum State
+    {
+        inair = 0,
+        touchdown
+    };
+
     struct Representation mBase;
 
-    /* x, y, and z position for the FL, FR, RL and RR leg */
-    float footPosition[3][4];
+    /* a 3D coordinate in robot reference frame, given in mm */
+    struct Coordinate
+    {
+        float x;
+        float y;
+        float z;
+    } __attribute__((packed));
 
-    /* position of the support polygon and the center of pressure */
-    float supportPolygonX;
-    float supportPolygonY;
+    /* x, y, and z position for the FL, FR, RL and RR leg aswell as the current state of the foot */
+    struct Foot
+    {
+        Coordinate position;
+        uint8_t state;
+    } __attribute__((packed));
+    Foot feet[4];
 
-    float CoPX;
-    float CoPY;
+    /* the calculated center of the polygon of all touch'downed feet */
+    Coordinate CenterOfSupportPolygon;
+
+    /* the calculated center of pressure of all touch'downed feet */
+    Coordinate CenterOfPressure;
 
 } __attribute__((packed));
 
