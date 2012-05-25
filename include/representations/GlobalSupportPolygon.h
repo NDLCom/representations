@@ -8,8 +8,8 @@ struct RepresentationsGlobalSupportPolygon
 
     enum State
     {
-        inair = 0,
-        touchdown
+        swing = 0,
+        stance
     };
 
     struct Representation mBase;
