@@ -41,7 +41,7 @@ struct AnkleJointTelemetryMessage
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct AnkleJointTelemetryMessage : public ::AnkleJointTelemetryMessage {} __attribute__((packed));
 }; //of namespace

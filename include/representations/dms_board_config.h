@@ -29,7 +29,7 @@ struct DMSBoardConfigQuery
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct DMSBoardConfig : public ::DMSBoardConfig {} __attribute__((packed));
     struct DMSBoardConfigQuery : public ::DMSBoardConfigQuery {} __attribute__((packed));

@@ -31,7 +31,7 @@ struct RepresentationsMarsSpine
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct MarsSpine : public RepresentationsMarsSpine {} __attribute__((packed));
 }; //of namespace

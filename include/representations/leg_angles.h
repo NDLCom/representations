@@ -39,7 +39,7 @@ struct RepresentationsLegAngles
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct LegAngles : public RepresentationsLegAngles {} __attribute__((packed));
 }; //of namespace

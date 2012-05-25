@@ -24,7 +24,7 @@ struct Angles
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct Angles : public ::Angles {} __attribute__((packed));
 }; //of namespace

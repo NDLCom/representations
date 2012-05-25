@@ -14,7 +14,7 @@ struct CAM_TCM8230MD
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct CAM_TCM8230MD : public ::CAM_TCM8230MD {} __attribute__((packed));
 };

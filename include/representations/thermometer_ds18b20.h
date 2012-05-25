@@ -9,7 +9,7 @@
  * Data to transmit all register values from the DS18B20 1-Wire
  * chip.
  * This is _not_ meant for a simple temperature measurement, use
- * representations::Temperature for that!
+ * Representations::Temperature for that!
  */
 struct ThermometerDS18B20
 {
@@ -46,7 +46,7 @@ struct ThermometerDS18B20
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct ThermometerDS18B20 : public ::ThermometerDS18B20 {} __attribute__((packed));
 };

@@ -45,7 +45,7 @@ struct RepresentationsMotionMode
 
 #ifdef __cplusplus
 
-namespace representations
+namespace Representations
 {
     struct SequenceCommand : public ::RepresentationsSequenceCommand {} __attribute__((packed));
     struct MotionMode: public ::RepresentationsMotionMode {} __attribute__((packed));

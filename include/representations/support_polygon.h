@@ -22,7 +22,7 @@ struct SupportPolygon
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct SupportPolygon : public ::SupportPolygon {} __attribute__((packed));
 }; //of namespace

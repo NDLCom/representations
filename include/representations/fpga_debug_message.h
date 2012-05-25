@@ -15,7 +15,7 @@ struct FpgaDebugMessage
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct FpgaDebugMessage : public ::FpgaDebugMessage {} __attribute__((packed));
 }; //of namespace

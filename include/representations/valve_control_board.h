@@ -70,7 +70,7 @@ struct RepresentationsValveControl
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     class RepresentationsValveControl : public ::RepresentationsValveControl {} __attribute__((packed));
 };

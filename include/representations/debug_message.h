@@ -18,7 +18,7 @@
 
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct DebugMessage: public ::DebugMessage {} __attribute__((packed));
 }; //of namespace

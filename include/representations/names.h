@@ -14,25 +14,25 @@ extern "C"
 #endif
 
 /**
- * \relates representations::Names
+ * \relates Representations::Names
  * search for the id of the represenation by the (class-)name.
  */
 uint8_t representationsNamesGetRepresentationId(const char* name);
 
 /**
- * \relates representations::Names
+ * \relates Representations::Names
  * search for the id(=address) of the device by the name.
  */
 uint8_t representationsNamesGetDeviceId(const char* name);
 
 /**
- * \relates representations::Names
+ * \relates Representations::Names
  * get c-string of the (class-)name of a representation by it's id.
  */
 const char* representationsNamesGetRepresentationName(uint8_t id);
 
 /**
- * \relates representations::Names
+ * \relates Representations::Names
  * get c-string of the device-name by it's id.
  */
 const char* representationsNamesGetDeviceName(uint8_t id);
@@ -42,7 +42,7 @@ const char* representationsNamesGetDeviceName(uint8_t id);
 #endif
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     /**
      * Class with functions for name-id mapping.

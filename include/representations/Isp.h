@@ -32,7 +32,7 @@ struct IspData
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct IspData : public ::IspData {} __attribute__((packed));
     struct IspCommand : public ::IspCommand {} __attribute__((packed));

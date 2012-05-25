@@ -37,7 +37,7 @@ struct RepresentationsPose
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct Pose : public ::RepresentationsPose {} __attribute__((packed));
 }; //of namespace

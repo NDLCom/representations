@@ -25,7 +25,7 @@ struct RepresentationsLegPosition
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct LegPosition : public ::RepresentationsLegPosition {} __attribute__((packed));
 }; //of namespace

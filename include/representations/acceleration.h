@@ -16,7 +16,7 @@ struct Acceleration
 } __attribute__((packed));
 
 #ifdef __cplusplus
-namespace representations
+namespace Representations
 {
     struct Acceleration : public ::Acceleration {} __attribute__((packed));
 };
