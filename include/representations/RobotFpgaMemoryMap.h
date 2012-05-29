@@ -38,18 +38,26 @@ enum {ENABLE=1,
 #ifdef __BIG_ENDIAN__
 struct BLDCJointCommands
 {
-    int16_t position; // (-45degree: -2950, 0degree: 0, 45degree: 2950)
-    uint8_t unused;
-    uint8_t config;
-    uint32_t speed; // only 24 bits are used (slow speed: <2000, high speed: ca. 20000)
+    uint16_t unused1;
+    int16_t position;
+    uint16_t unused3;
+    uint16_t unused2;
+    //int16_t position; // (-45degree: -2950, 0degree: 0, 45degree: 2950)
+    //uint8_t unused;
+    //uint8_t config;
+    //uint32_t speed; // only 24 bits are used (slow speed: <2000, high speed: ca. 20000)
 } __attribute__((packed));
 #else
 struct BLDCJointCommands
 {
-    uint8_t config;
-    uint8_t unused;
-    int16_t position; // (-45degree: -2950, 0degree: 0, 45degree: 2950)
-    uint32_t speed; // only 24 bits are used (slow speed: <2000, high speed: ca. 20000)
+    int16_t position;
+    uint16_t unused1;
+    uint16_t unused2;
+    uint16_t unused3;
+    //uint8_t config;
+    //uint8_t unused;
+    //int16_t position; // (-45degree: -2950, 0degree: 0, 45degree: 2950)
+    //uint32_t speed; // only 24 bits are used (slow speed: <2000, high speed: ca. 20000)
 } __attribute__((packed));
 #endif
 
@@ -60,20 +68,28 @@ struct BLDCJointCommands
 #ifdef __BIG_ENDIAN__
 struct AnkleJointCommands
 {
-    int16_t pitch;
-    uint8_t unused;
-    uint8_t config;
-    uint16_t speed;
     int16_t roll;
+    int16_t pitch;
+    uint16_t unused2;
+    uint16_t unused1;
+    //int16_t pitch;
+    //uint8_t unused;
+    //uint8_t config;
+    //uint16_t speed;
+    //int16_t roll;
 } __attribute__((packed));
 #else
 struct AnkleJointCommands
 {
-    uint8_t config;
-    uint8_t unused;
     int16_t pitch;
     int16_t roll;
-    uint16_t speed;
+    uint16_t unused1;
+    uint16_t unused2;
+    //uint8_t config;
+    //uint8_t unused;
+    //int16_t pitch;
+    //int16_t roll;
+    //uint16_t speed;
 } __attribute__((packed));
 #endif
 

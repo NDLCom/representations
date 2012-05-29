@@ -27,28 +27,12 @@ struct RepresentationsSequenceCommand
 
 } __attribute__((packed));
 
-struct RepresentationsMotionMode
-{
-    struct Representation mBase;
-
-    /**
-     * Bit set to enable motors.
-     */
-    uint32_t mMotorsEnabled;
-
-    /**
-     * Bit set to set the motion mode
-     */
-    uint8_t mMotionMode;
-} __attribute__((packed));
-
 
 #ifdef __cplusplus
 
 namespace representations
 {
     struct SequenceCommand : public ::RepresentationsSequenceCommand {} __attribute__((packed));
-    struct MotionMode: public ::RepresentationsMotionMode {} __attribute__((packed));
 };
 
 #endif/*__cplusplus*/
