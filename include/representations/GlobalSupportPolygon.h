@@ -23,11 +23,10 @@ struct RepresentationsFoot
     uint8_t state;
 } __attribute__((packed));
 
+
 struct RepresentationsGlobalSupportPolygon
 {
-
     struct Representation mBase;
-
 
     /* x, y, and z position for the FL, FR, RL and RR leg aswell as the current state of the foot */
     struct RepresentationsFoot feet[4];
