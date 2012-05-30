@@ -3,12 +3,6 @@
 
 #include "representation.h"
 
-enum RepresentationsFootState
-{
-    FOOTSTATE_SWING = 0,
-    FOOTSTATE_STANCE
-};
-
 /* a 3D coordinate in robot reference frame, given in mm */
 struct RepresentationsCoordinate
 {
@@ -20,7 +14,7 @@ struct RepresentationsCoordinate
 struct RepresentationsFoot
 {
     struct RepresentationsCoordinate position;
-    uint8_t state;
+    uint8_t state; /* this in fact is the enum in "kinemtaics::Walking" which can be found in "kinematics/walking.h" */
 } __attribute__((packed));
 
 
