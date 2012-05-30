@@ -158,12 +158,7 @@ static const struct RepresentationsNamesEntry devices[] =
     {93, "mdaq"},
     {94, "DMSBoard_12"},
     {95, "mdaq2"},
-    {96, "HipJoint1"},
-    {97, "HipJoint2"},
-    {98, "HipJoint3"},
-    {99, "KneeJoint"},
-    {100, "AnkleActuator1"},
-    {101, "AnkleActuator2"},
+
     {102, "ServoSpine"},
     {103, "DevelMotor1"},
     {104, "DevelMotor2"},
