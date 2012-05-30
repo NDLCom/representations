@@ -5,8 +5,8 @@
 
 enum RepresentationsFootState
 {
-    swing = 0,
-    stance
+    FOOTSTATE_SWING = 0,
+    FOOTSTATE_STANCE
 };
 
 /* a 3D coordinate in robot reference frame, given in mm */
