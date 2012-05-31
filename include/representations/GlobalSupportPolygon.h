@@ -14,7 +14,7 @@ struct RepresentationsCoordinate
 struct RepresentationsFoot
 {
     struct RepresentationsCoordinate position;
-    uint8_t state; /* this in fact is the enum in "kinemtaics::Walking" which can be found in "kinematics/walking.h" */
+    uint8_t groundContact; /* this in fact is an bool, whith "true" for groundcontact, and "false" for in air */
 } __attribute__((packed));
 
 
