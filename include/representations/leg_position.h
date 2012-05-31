@@ -20,8 +20,8 @@ struct RepresentationsLegPosition
 
     /**
      * Position in X, Y, Z. Unit: mm in Leg-System.
-     */    
-    int16_t mPos[3];    
+     */
+    int16_t mPos[3];
 } __attribute__((packed));
 
 #ifdef __cplusplus
