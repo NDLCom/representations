@@ -23,7 +23,8 @@ struct RepresentationsSequenceCommand
      */
     struct Representation mBase;
 
-    float jointLeg [7][4]; // the number of legs is hard-coded to avoid a dependency of lib/kinematics.
+    float mTimeToReachPosition; //in seconds
+    float jointLeg [7][4]; // the number of legs is hard-coded to avoid a dependency of lib/kinematics. unit: radian
 
 } __attribute__((packed));
 
