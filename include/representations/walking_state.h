@@ -40,7 +40,7 @@ namespace representations
     typedef ::RepresentationsWalkingState WalkingState;
 };
 
-         
+
 #endif
 
 #endif
