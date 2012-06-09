@@ -1,15 +1,15 @@
 /**
- * @file include/representations/MotionModeCommands.h
+ * @file include/representations/SequenceCommnd.h
  *
  * @author
  * @date  2012
  */
-#ifndef REPRESENTATIONS_MOTIONMODE_H
-#define REPRESENTATIONS_MOTIONMODE_H
+#ifndef REPRESENTATIONS_SEQUENCECOMMAND_H
+#define REPRESENTATIONS_SEQUENCECOMMAND_H
 
 #include "representation.h"
 
-enum { STOP=0, WALKING, SEQUENCE };
+enum { STOP=0, WALKING, SEQUENCE }; // TODO: das muesste hier weg und in eine 'globalere' Datei
 
 /**
  *
@@ -26,6 +26,8 @@ struct RepresentationsSequenceCommand
     float mTimeToReachPosition; //in seconds
     float jointLeg [7][4]; // the number of legs is hard-coded to avoid a dependency of lib/kinematics. unit: radian
 
+    float spinePose [6]; // 0-2 x,y,z Translation and 3-5 x,y,z Rotation
+
 } __attribute__((packed));
 
 
@@ -38,5 +40,5 @@ namespace representations
 
 #endif/*__cplusplus*/
 
-#endif/*REPRESENTATIONS_MOTIONMODE_H*/
+#endif/*REPRESENTATIONS_SEQUENCECOMMAND_H*/
 

@@ -38,10 +38,16 @@ enum {ENABLE=1,
 #ifdef __BIG_ENDIAN__
 struct BLDCJointCommands
 {
-    uint16_t unused1;
     int16_t position;
+    uint16_t unused1;
     uint16_t unused3;
     uint16_t unused2;
+
+    /* uint16_t unused1; */
+    /* int16_t position; */
+    /* uint16_t unused3; */
+    /* uint16_t unused2; */
+
     //int16_t position; // (-45degree: -2950, 0degree: 0, 45degree: 2950)
     //uint8_t unused;
     //uint8_t config;

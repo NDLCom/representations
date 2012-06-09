@@ -46,7 +46,7 @@ struct BLDCJointTelemetryMessage
 
     struct BLDCJointTelemetry telemetry;
 
-    uint16_t debug[16];
+    //uint16_t debug[16];
     
 } __attribute__((packed));
 
