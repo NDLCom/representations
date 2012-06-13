@@ -21,7 +21,7 @@ CMAKE_FLAGS+=-DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_INSTALL_PREFIX=$(INSTALL
 
 ## working area ###
 
-all: compile
+all: compile vhdl
 
 info:
 	@echo "srcdir (here):"
