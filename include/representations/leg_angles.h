@@ -11,6 +11,8 @@
 #define REPRESENTATIONS_LEG_ANGLES_SPEED     (1 << 3)
 /** This flag bit indicates that the data structure refers to torques. */
 #define REPRESENTATIONS_LEG_ANGLES_TORQUE    (1 << 4)
+/** This flag indicates that the measured data is from the absolute encoders (ICHAUS). Still in radian! */
+#define REPRESENTATIONS_LEG_ANGLES_ICHAUS    (1 << 5)
 
 struct RepresentationsLegAngles
 {
