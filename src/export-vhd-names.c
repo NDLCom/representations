@@ -39,9 +39,9 @@ int main(int argc, char* argv[])
            "library IEEE;\n"
            "use IEEE.STD_LOGIC_1164.ALL;\n\n"
            "package representations is\n",myFilename);
-    outputConstantsList("List of device identifiers",
-                    "Device_Id_",
-                    representationsNamesGetDeviceName);
+    /* outputConstantsList("List of device identifiers", */
+    /*                 "Device_Id_", */
+    /*                 representationsNamesGetDeviceName); */
     outputConstantsList("List of representation identifiers",
                     "Representation_Id_",
                     representationsNamesGetRepresentationName);
