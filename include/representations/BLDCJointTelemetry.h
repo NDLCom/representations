@@ -9,10 +9,10 @@
  */
 struct BLDCJointTelemetry
 {
-    uint8_t config;
     uint8_t state;
+    uint8_t error;
 
-    uint16_t absolutePosition;
+    int16_t absolutePosition;
     int16_t position;
     int32_t speed;
 
