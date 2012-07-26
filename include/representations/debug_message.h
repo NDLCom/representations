@@ -3,24 +3,39 @@
 
 #include "representation.h"
 
+#define REPRESENTATIONS_DEBUG_MESSAGE_DEBUG 0
+#define REPRESENTATIONS_DEBUG_MESSAGE_INFO 1
+#define REPRESENTATIONS_DEBUG_MESSAGE_WARNING 2
+#define REPRESENTATIONS_DEBUG_MESSAGE_ERROR 3
+struct DebugMessage
+{
+    /**
+     * Sruct inheritance the c way: it is always possible to
+     * cast a struct Timestamp pointer to struct Representation pointer
+     * and access the members (base.mId).
+     */
+    struct Representation mBase;
 
-    struct DebugMessage
-    {
-        /**
-         * Sruct inheritance the c way: it is always possible to
-         * cast a struct Timestamp pointer to struct Representation pointer
-         * and access the members (base.mId).
-         */
-        struct Representation mBase;
+    /** Use values from the defindes above or the c++ enum below */
+    uint8_t mLevel;
 
-        /* append string after this struct (this allows a dynamic size) */
-    } __attribute__((packed));
+    /* append string after this struct (this allows a dynamic size) */
+} __attribute__((packed));
 
 
 #ifdef __cplusplus
 namespace representations
 {
-    struct DebugMessage: public ::DebugMessage {} __attribute__((packed));
+    struct DebugMessage: public ::DebugMessage
+    {
+        enum Level
+        {
+            DEBUG = REPRESENTATIONS_DEBUG_MESSAGE_DEBUG,
+            INFO = REPRESENTATIONS_DEBUG_MESSAGE_INFO,
+            WARNING = REPRESENTATIONS_DEBUG_MESSAGE_WARNING,
+            ERROR = REPRESENTATIONS_DEBUG_MESSAGE_ERROR
+        };
+    } __attribute__((packed));
 }; //of namespace
 #endif
 
