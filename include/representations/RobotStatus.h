@@ -5,7 +5,7 @@
 
 struct RepresentationsRobotStatusJoint
 {
-    uint8_t mFlags;
+    uint8_t mError;
 } __attribute__((packed));
 
 struct RepresentationsRobotStatus
