@@ -5,6 +5,7 @@
 
 struct RepresentationsRobotStatusJoint
 {
+    uint8_t mState;
     uint8_t mError;
 } __attribute__((packed));
 

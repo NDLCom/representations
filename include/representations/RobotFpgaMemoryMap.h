@@ -12,7 +12,9 @@
  */
 struct ToeTelemetry
 {
-    uint16_t values[16];
+    uint8_t state;
+    uint8_t error;
+    uint16_t values[15];
 } __attribute__((packed));
 
 /**
