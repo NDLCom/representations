@@ -166,8 +166,8 @@ struct LegCommands
  */
 struct MotorFpgaMemoryMap
 {
-    const struct LegTelemetry leg_telemetry[4];
-    const struct SpineJointTelemetry spine_telemetry;
+    struct LegTelemetry leg_telemetry[4]; //needs write access for reset at monsterpp startup
+    struct SpineJointTelemetry spine_telemetry;
     struct LegCommands leg_commands[4];
     struct SpineJointCommands spine_commands;
 } __attribute__((packed));
