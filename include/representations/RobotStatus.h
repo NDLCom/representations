@@ -3,24 +3,25 @@
 
 #include "representation.h"
 
-struct RepresentationRobotStatusJoint
+struct RepresentationsRobotStatusJoint
 {
-  uint8_t mFlags;
+    uint8_t mFlags;
 } __attribute__((packed));
 
-struct RepresentationRobotStatus
+struct RepresentationsRobotStatus
 {
     struct Representation mBase;
 
     //the number of legs is hard-coded to avoid a dependency of lib/kinematics.
-    RepresentationRobotStatusJoint mLegJoints[4][6];
-    RepresentationRobotStatusJoint mSpine;
+    struct RepresentationsRobotStatusJoint mLegJoints[4][6];
+    struct RepresentationsRobotStatusJoint mSpine;
 } __attribute__((packed));
 
 #ifdef __cplusplus
 namespace representations
 {
-    typedef RepresentationsRobotStatus RobotStatus;
+    //typedef RobotStatus RepresentationsRobotStatus;
+    struct RobotStatus : public ::RepresentationsRobotStatus {} __attribute__((packed));
 }; //of namespace
 #endif
 
