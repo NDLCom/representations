@@ -31,8 +31,8 @@ struct SpineMotorTelemetry
  */
 struct SpineJointTelemetry
 {
-    uint8_t config;
     uint8_t state;
+    uint8_t error;
 
     struct SpineMotorTelemetry motor[6];
 
