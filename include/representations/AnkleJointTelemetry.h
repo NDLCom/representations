@@ -9,8 +9,8 @@
  */
 struct AnkleJointTelemetry
 {
-    uint8_t config;
     uint8_t state;
+    uint8_t error;
 
     uint16_t pitch;
     uint16_t roll;
