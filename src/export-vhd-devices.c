@@ -41,6 +41,6 @@ int main(int argc, char* argv[])
     outputConstantsList("List of device identifiers",
                     "Device_Id_",
                     representationsNamesGetDeviceName);
-    printf("end representations;\n");
+    printf("end devices;\n");
     return 0;
 }
