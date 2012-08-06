@@ -131,12 +131,15 @@ struct ToeCommands
  */
 struct SpineJointCommands
 {
-    uint8_t config;
-    uint8_t unused1;
-    int16_t position[6];
-    uint16_t speed;
-    uint16_t unused[8];
-    //uint8_t values[32];
+    float translation[3];
+    float rotation[3];
+    uint8_t unused[8];
+
+    //uint8_t config;
+    //uint8_t unused1;
+    //int16_t position[6];
+    //uint16_t speed;
+    //uint16_t unused[8];
 } __attribute__((packed));
 
 /**
