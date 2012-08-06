@@ -18,7 +18,7 @@ INCLUDES += -Isrc -Iinclude
 
 REPRESENTATIONS_CFLAGS := -fPIC
 
-EXPORT = lib/export/RepresentationsNames.vhd lib/export/RepresentationsNames.m lib/export/RepresentationsNames.dox
+EXPORT = lib/export/RepresentationsNames.m lib/export/RepresentationsNames.dox
 
 .PHONY: doc
 

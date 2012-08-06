@@ -1,8 +1,7 @@
 /**
- * @file export-vhd-names.c
+ * @file export-vhd-devices.c
  *
- * prints two tables in vhdl-syntax containing all known representations and
- * their ids aswell as all known representations and their ids
+ * prints one table in vhdl-syntax containing all known devices and their ids
  *
  * @author Armin Burchardt
  * @date 2011
@@ -39,12 +38,9 @@ int main(int argc, char* argv[])
            "library IEEE;\n"
            "use IEEE.STD_LOGIC_1164.ALL;\n\n"
            "package representations is\n",myFilename);
-    /* outputConstantsList("List of device identifiers", */
-    /*                 "Device_Id_", */
-    /*                 representationsNamesGetDeviceName); */
-    outputConstantsList("List of representation identifiers",
-                    "Representation_Id_",
-                    representationsNamesGetRepresentationName);
+    outputConstantsList("List of device identifiers",
+                    "Device_Id_",
+                    representationsNamesGetDeviceName);
     printf("end representations;\n");
     return 0;
 }
