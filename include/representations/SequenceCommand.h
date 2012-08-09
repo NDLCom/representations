@@ -9,7 +9,7 @@
 
 #include "representation.h"
 
-enum { STOP=0, WALKING, SEQUENCE }; // TODO: das muesste hier weg und in eine 'globalere' Datei
+enum { STOP=0, WALKING, SEQUENCE, POSTURE }; // TODO: das muesste hier weg und in eine 'globalere' Datei
 
 /**
  *
