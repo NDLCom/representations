@@ -65,6 +65,8 @@ static const struct RepresentationsNamesEntry representations[] =
     {49, "RepresentationsSequenceCommand"},
     {50, "RepresentationsGlobalSupportPolygon"},
     {51, "RepresentationsRobotStatus"},
+    {52, "RepresentationsLegTemperature"},
+    {53, "RepresentationsLegCurrent"},
 
     {64, "IspCommand"},
     {65, "IspData"},
