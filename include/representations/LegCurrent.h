@@ -11,13 +11,13 @@ struct RepresentationsLegCurrent
         /**
          * Motor Current (TODO: in mA (?))
          */
-        uint16_t mCurrentHip0;
-        uint16_t mCurrentHip1;
-        uint16_t mCurrentHip2;
-        uint16_t mCurrentKnee;
-        uint16_t mCurrentAnkleMotorLeft;
-        uint16_t mCurrentAnkleMotorRight;
-        uint16_t mCurrentToe;
+        float mCurrentHip0;
+        float mCurrentHip1;
+        float mCurrentHip2;
+        float mCurrentKnee;
+        float mCurrentAnkleMotorLeft;
+        float mCurrentAnkleMotorRight;
+        float mCurrentToe;
 
     } __attribute((packed)) mLeg[4]; //the number of legs is hard-coded to avoid a dependency of lib/kinematics.
 } __attribute__((packed));
