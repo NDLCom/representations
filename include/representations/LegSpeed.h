@@ -11,13 +11,13 @@ struct RepresentationsLegSpeed
         /**
          * Motor Speed (TODO: UNIT???)
          */
-        uint16_t mSpeedHip0;
-        uint16_t mSpeedHip1;
-        uint16_t mSpeedHip2;
-        uint16_t mSpeedKnee;
-        uint16_t mSpeedAnkleMotorLeft;
-        uint16_t mSpeedAnkleMotorRight;
-        uint16_t mSpeedToe;
+        float mSpeedHip0;
+        float mSpeedHip1;
+        float mSpeedHip2;
+        float mSpeedKnee;
+        float mSpeedAnkleMotorLeft;
+        float mSpeedAnkleMotorRight;
+        float mSpeedToe;
 
     } __attribute((packed)) mLeg[4]; //the number of legs is hard-coded to avoid a dependency of lib/kinematics.
 } __attribute__((packed));
