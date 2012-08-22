@@ -88,6 +88,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {131, "RepresentationsPUState"},
     {132, "RepresentationsGripperState"},
     {133, "RepresentationsValveControl"},
+    {134, "RepresentationsSensorCoordinates"},
     // end-of-list
     {0,0}
 };
