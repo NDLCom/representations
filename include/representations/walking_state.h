@@ -34,10 +34,27 @@ struct RepresentationsWalkingState
      */
 } __attribute__((packed));
 
+struct RepresentationsCurrentPhase
+{
+    /**
+     * Struct inheritance the c way: it is always possible to
+     * cast a RepresentationsPing-pointer to struct Representation pointer
+     * and access the members (pPing->mBase.mId will be accessible as pRepr->mId).
+     */
+    struct Representation mBase;
+
+    /**
+     * Current phase detected by sensor processing devices
+     * \sa enum kinematics::Walking::Phase.
+     */
+    uint8_t mCurrentPhase;
+} __attribute__((packed));
+
 #ifdef __cplusplus
 namespace representations
 {
     typedef ::RepresentationsWalkingState WalkingState;
+    typedef ::RepresentationsCurrentPhase CurrentPhase;
 };
 
 
