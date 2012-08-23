@@ -27,8 +27,8 @@ struct RepresentationsLegAngles
         float mAngleHip2;
         float mAngleKnee;
 
-        float mAngleAnkleX; ///< roll of ankle joint
-        float mAngleAnkleY; ///< pitch
+        float mAngleAnkleX; ///< roll of ankle joint (Noe is pitch ?? WARUM ?? TODO !!)
+        float mAngleAnkleY; ///< pitch (Noe is roll ?? WARUM ?? TODO !!)
         float mAngleAnkleZ; ///< yaw
 
         float mAngleHeel;     ///< angle between x-y-plane and heel
