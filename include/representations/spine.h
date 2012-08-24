@@ -6,7 +6,7 @@
 /**
  * @brief This telegram contains the pose data sent to the Central Spine Electronics
  */
-struct Spine_Pose
+struct SpinePose
 {
     /**
      * Sruct inheritance the c way: it is always possible to
@@ -32,7 +32,7 @@ struct Spine_Pose
 /**
  * @brief This telegram contains the current spine state necessary to compute the FT-vector
  */
-struct Spine_State
+struct SpineState
 {
     /**
      * Sruct inheritance the c way: it is always possible to
@@ -56,8 +56,8 @@ struct Spine_State
 #ifdef __cplusplus
 namespace representations
 {
-    class Spine_State: public ::Spine_State {} __attribute__((packed));
-    class Spine_Pose: public ::Spine_Pose {} __attribute__((packed));
+    class SpineState: public ::SpineState {} __attribute__((packed));
+    class SpinePose: public ::SpinePose {} __attribute__((packed));
 };
 #endif
 
