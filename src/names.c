@@ -57,7 +57,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {40, "RepresentationsLegPosition"},
     {41, "RepresentationsPing"},
     {42, "RepresentationsWalkingSpeed"},
-    {43, "RepresentationsPose"},
+    //{43, "RepresentationsPose"},
     {44, "RelayBoardCommands"},
     {45, "RelayBoardTelemetry"},
     {46, "IMUDataMessage"},
@@ -166,20 +166,13 @@ static const struct RepresentationsNamesEntry devices[] =
     {94, "DMSBoard_12"},
     {95, "mdaq2"},
 
-    {102, "ServoSpine"},
-    {103, "DevelMotor1"},
-    {104, "DevelMotor2"},
-    {105, "DevelMotor3"},
-    {106, "DevelMotor4"},
-    {107, "DevelMotor5"},
-    {108, "DevelMotor6"},
-    {109, "SpineMotor1"},
-    {110, "SpineMotor2"},
-    {111, "SpineMotor3"},
-    {112, "SpineMotor4"},
-    {113, "SpineMotor5"},
-    {114, "SpineMotor6"},
-
+    {96, "HipJoint1"},
+    {97, "HipJoint2"},
+    {98, "HipJoint3"},
+    {99, "KneeJoint"},
+    {100, "DevelMotor"},
+    {101, "ServoSpine"},
+ 
     // second segment (128-254): SeeGrip
     // --------------------------------------------
     {129, "CAM_TCM8230MD"},
