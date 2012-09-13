@@ -13,6 +13,11 @@
 #define REPRESENTATIONS_SENSOR_ARRAY_GET_ROW(id)        ((id) / REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X)
 #define REPRESENTATIONS_SENSOR_ARRAY_GET_COL(id)        ((id) % REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X)
 
+// This value is passed back if a sensing element might be affected by a short circuit
+#define REPRESENTATIONS_SENSOR_ARRAY_AFFECTED (-1)
+// This value is passed back if a sensing element probably causes a short circuit
+#define REPRESENTATIONS_SENSOR_ARRAY_SHORT    (-2)
+
 /**
  * \brief This telegram contains the data of all possible channels.
  * a complete measurement
