@@ -19,10 +19,32 @@ struct ForceTorque
     float torqueZ;
 } __attribute__((packed));
 
+struct ForceTorqueOverall
+{
+    /**
+     * Sruct inheritance the c way: it is always possible to
+     * cast a struct Timestamp pointer to struct Representation pointer
+     * and access the members (base.mId).
+     */
+    struct Representation mBase;
+    struct {
+        float forceX;
+        float forceY;
+        float forceZ;
+        float torqueX;
+        float torqueY;
+        float torqueZ;
+    } __attribute((packed)) mLeg[4]; //the number of legs is hard-coded to avoid a dependency of lib/kinematics.
+} __attribute__((packed));
+
+
+
+
 #ifdef __cplusplus
 namespace representations
 {
     struct ForceTorque : public ::ForceTorque {} __attribute__((packed));
+    struct ForceTorqueOverall : public ::ForceTorqueOverall {} __attribute__((packed));
 
 }; //of namespace
 #endif
