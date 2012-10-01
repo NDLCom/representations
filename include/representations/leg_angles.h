@@ -20,15 +20,16 @@ struct RepresentationsLegAngles
 
     struct {
         /**
-         * Rotations (position or speed in rad or rad/second). 
+         * Rotations (position or speed in rad or rad/second).
+         * order of the joints is the same as in the kinematic chain.
          */
         float mAngleHip0;
         float mAngleHip1;
         float mAngleHip2;
         float mAngleKnee;
 
-        float mAngleAnkleX; ///< roll of ankle joint (Noe is pitch ?? WARUM ?? TODO !!)
-        float mAngleAnkleY; ///< pitch (Noe is roll ?? WARUM ?? TODO !!)
+        float mAngleAnkleY; ///< pitch of ankle joint
+        float mAngleAnkleX; ///< roll
         float mAngleAnkleZ; ///< yaw
 
         float mAngleHeel;     ///< angle between x-y-plane and heel
