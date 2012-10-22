@@ -18,6 +18,10 @@ struct RepresentationsLegAngles
 {
     struct Representation mBase;
 
+    /** Progress in walking cycle from 0 (front-left touchdown)
+     *  to 1. */
+    float mWalkingCycleProgress;
+
     struct {
         /**
          * Rotations (position or speed in rad or rad/second).
