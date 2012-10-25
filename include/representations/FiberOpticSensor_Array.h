@@ -19,6 +19,8 @@ struct RepresentationsFiberOpticSensor
     struct Representation mBase;
 
     uint8_t sensorId;
+
+    uint8_t frameCounter;
 	
     struct {
       uint8_t cameraId;
