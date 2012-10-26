@@ -94,7 +94,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {135, "RepresentationsSensorConfigData"},
     {136, "RepresentationsRequestSensorCoordinates"},
     {137, "RepresentationsRequestSensorConfigData"},
-    {128, "RepresentationsFiberOpticSensor"},
+    {138, "RepresentationsFiberOpticSensor"},
     // end-of-list
     {0,0}
 };
