@@ -4,6 +4,7 @@
 #include "representation.h"
 #include "inttypes.h"
 
+/* ATTENTION: CHANGING THIS WILL BREAK FPGA-CODE */
 #define ISP_CMD_UPLOAD      0
 #define ISP_CMD_DOWNLOAD    1
 #define ISP_CMD_EXECUTE     2
@@ -13,7 +14,8 @@
 /* datablocksize restricted to power of 2 and < 255
  * because of flash page boundarys and packet limits
  * which should not be crossed during processing of
- * a single packet */
+ * a single packet 
+ * ATTENTION: CHANGING THIS WILL BREAK FPGA-CODE */
 #define ISP_DATA_TRANSMISSION_BLOCK_SIZE 128
 
 struct IspCommand
