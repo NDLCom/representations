@@ -8,7 +8,6 @@ include_directories(include)
 SET(DEFINES_H ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h)
 # how the generated vhdl is called and placed, note the different default location
 SET(REPRESENTATIONS_VHD ${CMAKE_CURRENT_SOURCE_DIR}/vhdl/Representations.vhd)
-SET(DEVICES_VHD ${CMAKE_CURRENT_SOURCE_DIR}/vhdl/Devices.vhd)
 
 SET(GENERATED_GETSIZE ${CMAKE_CURRENT_BINARY_DIR}/getsize.c)
 
@@ -59,22 +58,19 @@ add_dependencies(${PROJECT_NAME} generate_c_defines)
 
 # the same "generator block" as for the c-header "id.h", but containing code
 # for two generated files for vhd: representations and id
-add_custom_command(OUTPUT ${DEVICES_VHD} ${REPRESENTATIONS_VHD}
-    COMMAND mkdir -p `dirname ${DEVICES_VHD}`
-    # block1: devices
-    COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/export-vhd-devices -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-devices.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
-    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/export-vhd-devices > ${DEVICES_VHD} || rm ${DEVICES_VHD}
-    # block2: representations
+add_custom_command(OUTPUT ${REPRESENTATIONS_VHD}
+    COMMAND mkdir -p `dirname ${REPRESENTATIONS_VHD}`
+    # representations
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/export-vhd-representations -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-representations.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/export-vhd-representations > ${REPRESENTATIONS_VHD} || rm ${REPRESENTATIONS_VHD}
-    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-devices.c ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-representations.c
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-representations.c
     )
-add_custom_target(generate_vhd_defines DEPENDS ${REPRESENTATIONS_VHD} ${DEVICES_VHD} ${HEADERS})
+add_custom_target(generate_vhd_defines DEPENDS ${REPRESENTATIONS_VHD} ${HEADERS})
 add_dependencies(${PROJECT_NAME} generate_vhd_defines)
 
 # clean up the mess we caused, if we are asked to
 set_directory_properties(PROPERTIES
-    ADDITIONAL_MAKE_CLEAN_FILES "${DEVICES_VHD} ${REPRESENTATIONS_VHD} ${DEFINES_H} ${GENERATED_GETSIZE}"
+    ADDITIONAL_MAKE_CLEAN_FILES "${REPRESENTATIONS_VHD} ${DEFINES_H} ${GENERATED_GETSIZE}"
     )
 
 # declaring the install directives: which file is installed where

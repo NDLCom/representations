@@ -26,7 +26,7 @@ int main(int argc, char* argv[])
            "/* Add your device- or representation-name to names.c instead. */\n"
            "\n"
            );
-    outputFunctionRepresentationsGetSize("REPRESENTATIONS_DEVICE_ID_", representationsNamesGetDeviceName);
+    //outputFunctionRepresentationsGetSize("REPRESENTATIONS_DEVICE_ID_", representationsNamesGetDeviceName);
     outputFunctionRepresentationsGetSize("REPRESENTATIONS_REPRESENTATION_ID_", representationsNamesGetRepresentationName);
     printf("\n"
            "#endif\n");

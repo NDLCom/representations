@@ -21,21 +21,9 @@ uint8_t representationsNamesGetRepresentationId(const char* name);
 
 /**
  * \relates representations::Names
- * search for the id(=address) of the device by the name.
- */
-uint8_t representationsNamesGetDeviceId(const char* name);
-
-/**
- * \relates representations::Names
  * get c-string of the (class-)name of a representation by it's id.
  */
 const char* representationsNamesGetRepresentationName(uint8_t id);
-
-/**
- * \relates representations::Names
- * get c-string of the device-name by it's id.
- */
-const char* representationsNamesGetDeviceName(uint8_t id);
 
 #ifdef __cplusplus
 }; //of extern "C"
@@ -55,19 +43,9 @@ namespace representations
             return representationsNamesGetRepresentationId(name);
         }
 
-        static uint8_t getDeviceId(const char* name)
-        {
-            return representationsNamesGetDeviceId(name);
-        }
-
         static const char* getRepresentationName(uint8_t id)
         {
             return representationsNamesGetRepresentationName(id);
-        }
-
-        static const char* getDeviceName(uint8_t id)
-        {
-            return representationsNamesGetDeviceName(id);
         }
     };
 }; //of namespace
