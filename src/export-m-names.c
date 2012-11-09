@@ -44,9 +44,6 @@ int main(int argc, char* argv[])
            "%%\n"
            "%% iStruct device names\n"
            "%%%%\n\n",myFilename);
-    outputConstantsList("List of device identifiers",
-                    "Device_Id",
-                    representationsNamesGetDeviceName);
     outputConstantsList("List of representation identifiers",
                     "Representation_Id",
                     representationsNamesGetRepresentationName);

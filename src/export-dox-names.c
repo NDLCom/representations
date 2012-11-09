@@ -27,21 +27,6 @@ void outputRepreseList(const char* title, const char* prefix, const char*(queryF
     }
     printf("</table>\n");
 }
-void outputDeviceList(const char* title, const char* prefix, const char*(queryFkt)(uint8_t))
-{
-    uint8_t id;
-    printf("<table>\n");
-    printf("<tr><th>%s</th><th>%s (hex)</th><th>%s (int)</th></tr>\n",title,prefix,prefix);
-    for (id = 1; id < 255; ++id)
-    {
-        const char* name;
-        if (name = queryFkt(id))
-        {
-            printf("<tr><td>%s</td><td>%i</td><td>0x%x</td></tr>\n",name,id,id);
-        }
-    }
-    printf("</table>\n");
-}
 
 int main(int argc, char* argv[])
 {
@@ -57,10 +42,6 @@ int main(int argc, char* argv[])
     printf("@{\n");
     printf("@section auto Representation\n");
     printf("This is a automatically generated file, containing all known Representations.\nCreated by %s\n",myFilename);
-    printf("@subsection device Device Names\n");
-    outputDeviceList("DeviceName",
-                    "DeviceId",
-                    representationsNamesGetDeviceName);
     printf("@subsection representatio Representation Names\n");
     outputRepreseList("RepresentationName",
                     "RepresentationId",
