@@ -16,6 +16,11 @@ struct RepresentationsWalkingState
      */
     struct Representation mBase;
 
+    /** Progress in walking cycle from 0 (front-left touchdown)
+     *  to 65535.
+     */
+    uint16_t mWalkingCycleProgress;
+
     /**
      * Current phase for each leg.
      * \sa enum kinematics::Walking::Phase.
