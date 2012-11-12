@@ -40,9 +40,13 @@ add_custom_command(OUTPUT ${GENERATED_GETSIZE}
     COMMAND mkdir -p `dirname ${GENERATED_GETSIZE}`
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize ${HEADERS} > ${GENERATED_GETSIZE} || rm ${GENERATED_GETSIZE}
-    DEPENDS ${HEADERS} ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c
+    DEPENDS ${HEADERS} ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c ${HEADERS}
 )
-add_custom_target(generate_c_getsize ALL DEPENDS ${GENERATED_GETSIZE} ${HEADERS})
+# no explicit custom target is needed. the ${GENERATED_GETSIZE} is part of the
+# ${SOURCES} for librepresentations, and therefore automagically added as an
+# dependency and therefore built always. adding it here would trigger a second,
+# possibly parallel, command
+#add_custom_target(${PROJECT_NAME}-generate_c_getsize ALL DEPENDS ${GENERATED_GETSIZE})
 
 #compile a generator-program on
 #the build-host (using the native compiler 'cc').
@@ -51,10 +55,9 @@ add_custom_command(OUTPUT ${DEFINES_H}
     COMMAND mkdir -p `dirname ${DEFINES_H}`
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/generate-c-header-id -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-header-id > ${DEFINES_H} || rm ${DEFINES_H}
-    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c ${HEADERS}
     )
-add_custom_target(generate_c_defines ALL DEPENDS ${DEFINES_H} ${HEADERS})
-add_dependencies(${PROJECT_NAME} generate_c_defines)
+add_custom_target(${PROJECT_NAME}-generate_c_defines ALL DEPENDS ${DEFINES_H})
 
 # the same "generator block" as for the c-header "id.h", but containing code
 # for two generated files for vhd: representations and id
@@ -63,14 +66,15 @@ add_custom_command(OUTPUT ${REPRESENTATIONS_VHD}
     # representations
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/export-vhd-representations -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-representations.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/export-vhd-representations > ${REPRESENTATIONS_VHD} || rm ${REPRESENTATIONS_VHD}
-    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-representations.c
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-representations.c ${HEADERS}
     )
-add_custom_target(generate_vhd_defines DEPENDS ${REPRESENTATIONS_VHD} ${HEADERS})
-add_dependencies(${PROJECT_NAME} generate_vhd_defines)
+add_custom_target(${PROJECT_NAME}-generate_vhd_defines ALL DEPENDS ${REPRESENTATIONS_VHD})
 
 # clean up the mess we caused, if we are asked to
 set_directory_properties(PROPERTIES
-    ADDITIONAL_MAKE_CLEAN_FILES "${REPRESENTATIONS_VHD} ${DEFINES_H} ${GENERATED_GETSIZE}"
+    ADDITIONAL_MAKE_CLEAN_FILES ${REPRESENTATIONS_VHD}
+    ADDITIONAL_MAKE_CLEAN_FILES ${DEFINES_H}
+    ADDITIONAL_MAKE_CLEAN_FILES ${GENERATED_GETSIZE}
     )
 
 # declaring the install directives: which file is installed where
