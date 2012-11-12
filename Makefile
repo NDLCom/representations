@@ -1,76 +1,66 @@
+# 423d7ddbc -- unique string to find this makefile without sourcecontrol...
 
-#defaults to native build
-TARGET:=$(shell $(CC) -dumpmachine)
+# allows automatical multicore build sessions!
+JOBS?=$(shell getconf _NPROCESSORS_ONLN)
 
-HOSTCC:=gcc
-HOSTAR:=ar
-HOST:=$(shell $(HOSTCC) -dumpmachine)
-HOSTLIB:=lib/$(HOST)/librepresentations.a
+# we wanna use absolute path' where possible
+SRCDIR=$(shell pwd)
 
-# get variable containing all header files, but skip the generated id.h
-HEADERS:=$(filter-out include/representations/id.h,$(wildcard include/representations/*.h))
+# carefull -- we ask the c++ compiler, not the c-compiler!
+# additionally the environment variable CXX is asked, so not neccessarily the native compiler!
+ARCH?=$(shell ${CXX} -dumpmachine)
+# by default, we use a compiler dependent build and install directory.
+INSTALLDIR=$(shell readlink -m ~/DFKI.install/$(ARCH))
+BUILDDIR=$(shell readlink -m ./build/$(ARCH))
 
-OBJS=build/${TARGET}/names.o build/${TARGET}/getsize.o
+# SILENCE!
+override MAKEFLAGS=--no-print-directory
 
-LIB=lib/$(TARGET)/librepresentations.a
+# configure cmake:
+override CMAKE_FLAGS+=-DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_INSTALL_PREFIX=$(INSTALLDIR)
 
-INCLUDES += -Isrc -Iinclude 
+## working area ###
 
-REPRESENTATIONS_CFLAGS := -fPIC
+all: compile
 
-EXPORT = lib/export/RepresentationsNames.m lib/export/RepresentationsNames.dox
+info:
+	@echo "srcdir (here):"
+	@echo $(SRCDIR)
+	@echo "installdir:"
+	@echo $(INSTALLDIR)
+	@echo "builddir:"
+	@echo $(BUILDDIR)
+	@echo "arch:"
+	@echo $(ARCH)
+	@echo "cmake_flags:"
+	@echo $(CMAKE_FLAGS)
 
-.PHONY: doc
+# so we have "build" as a shorthand for creating a new build environment
+build: $(BUILDDIR)/Makefile
 
-all: lib/$(TARGET)/librepresentations.a include/representations/id.h $(EXPORT)
+$(BUILDDIR)/Makefile: Makefile
+	mkdir -p $(BUILDDIR);\
+	sh -c "cd $(BUILDDIR); cmake $(SRCDIR) $(CMAKE_FLAGS)"
 
-distclean: clean
+link_dependency_graph: build
+	mkdir -p $(BUILDDIR)
+	sh -c "cd $(BUILDDIR); cmake $(SRCDIR) --graphviz=link_dependency_graph.dot"
+	dot $(BUILDDIR)/link_dependency_graph.dot -Tpng > $(SRCDIR)/link_dependency_graph.png
+
+compile: build
+	${MAKE} -j$(JOBS) -C $(BUILDDIR)
+
+test: compile
+	${MAKE} -j$(JOBS) -C $(BUILDDIR) test
+
+install: compile
+	${MAKE} -j$(JOBS) -C $(BUILDDIR) install
 
 clean:
-	-rm -rf build
-	-rm -rf lib
-	-rm -f include/representations/id.h
+	-${MAKE} -C $(BUILDDIR) clean
 
-doc:
-	doxygen doc/Doxyfile
+distclean: clean
+	-rm -rf $(BUILDDIR)
+	@rm -f link_dependency_graph.png
 
-# if this Makefile was started as a crosscompiler, use recursion
-# to build native lib.
-ifneq ($(TARGET),$(HOST))
-$(HOSTLIB):
-	$(MAKE) CC=$(HOSTCC) CFLAGS="" AR=$(HOSTAR) $(HOSTLIB)
-endif
-
-# compile an export program using the library
-build/$(HOST)/%: src/%.c $(HOSTLIB)
-	@mkdir -p "build/${HOST}"
-	$(HOSTCC) -o $@ $(INCLUDES) $< -Llib/$(HOST) -lrepresentations
-build/$(HOST)/generate-c-getsize: src/generate-c-getsize.c src/names.c
-	@mkdir -p "build/${HOST}"
-	$(HOSTCC) -o $@ $(INCLUDES) $< src/names.c
-build/$(HOST)/generate-c-header-id: src/generate-c-header-id.c src/names.c
-	@mkdir -p "build/${HOST}"
-	$(HOSTCC) -o $@ $(INCLUDES) $< src/names.c
-
-# run the generated export programs
-lib/export/RepresentationsNames.%: build/$(HOST)/export-%-names
-	@mkdir -p lib/export
-	build/$(HOST)/export-$*-names > $@
-
-include/representations/id.h: build/$(HOST)/generate-c-header-id
-	$< > $@
-
-build/$(TARGET)/getsize.c: build/$(HOST)/generate-c-getsize $(HEADERS)
-	$< $(addprefix representations/,$(notdir $(HEADERS))) > $@
-
-build/$(TARGET)/getsize.o: build/$(TARGET)/getsize.c
-	@mkdir -p "build/${TARGET}"
-	$(CC) $(INCLUDES) ${CFLAGS} ${REPRESENTATIONS_CFLAGS} -c -o $@ $<
-
-build/${TARGET}/%.o: src/%.c
-	@mkdir -p "build/${TARGET}"
-	$(CC) $(INCLUDES) ${CFLAGS} ${REPRESENTATIONS_CFLAGS} -c -o $@ $<
-
-${LIB}: ${OBJS}
-	@mkdir -p "lib/${TARGET}"
-	${AR} rs $@ ${OBJS}
+.PHONY: compile
