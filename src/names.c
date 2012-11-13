@@ -71,6 +71,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {54, "RepresentationsLegSpeed"},
     {55, "RepresentationsLegPWM"},
     {56, "ForceTorqueOverall"},
+    {57, "RepresentationsDebugPlot"},
 
     {64, "IspCommand"},
     {65, "IspData"},
