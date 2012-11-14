@@ -2,19 +2,43 @@
 #include <stdio.h>
 #include <unistd.h> /* for stderr */
 
-void outputFunctionRepresentationsGetSize(const char* prefix, const char*(queryFkt)(uint8_t))
+void outputDefineRepresentationId()
 {
     /* generate function */
     int id;
     for (id = 1; id < 256; ++id)
     {
         const char* name;
-        if (name = queryFkt(id))
+        if (name = representationsNamesGetRepresentationName(id))
         {
             printf("#define %s%s 0x%02x\n",
-                   prefix, name, id);
+                   "REPRESENTATIONS_REPRESENTATION_ID_", name, id);
         }
     }
+}
+
+void outputCppClassWithEnums()
+{
+    printf("\n\n#ifdef __cplusplus\n"
+           "namespace representations\n"
+           "{\n"
+           "    class Id\n"
+           "    {\n"
+           "    public:\n"
+           "        enum {\n");
+    int id;
+    for (id = 1; id < 256; ++id)
+    {
+        const char* name;
+        if (name = representationsNamesGetRepresentationName(id))
+        {
+            printf("            %s = %d,\n", name, id);
+        }
+    }
+    printf("        };\n"
+           "    };\n"
+           "} //of namespace\n"
+           "#endif\n\n\n");
 }
 
 int main(int argc, char* argv[])
@@ -26,8 +50,11 @@ int main(int argc, char* argv[])
            "/* Add your device- or representation-name to names.c instead. */\n"
            "\n"
            );
-    //outputFunctionRepresentationsGetSize("REPRESENTATIONS_DEVICE_ID_", representationsNamesGetDeviceName);
-    outputFunctionRepresentationsGetSize("REPRESENTATIONS_REPRESENTATION_ID_", representationsNamesGetRepresentationName);
+    outputDefineRepresentationId();
+
+    //generate output for c++ to allow "representations::Id::ControlGUI"
+    outputCppClassWithEnums();
+
     printf("\n"
            "#endif\n");
     return 0;
