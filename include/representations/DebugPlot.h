@@ -21,7 +21,7 @@ struct RepresentationsDebugPlot
     float mValue;
 
     /** Name of the data-vault (null-terminated!) */
-    char mName[64];
+    char mName[REPRESENTATIONS_DEBUG_PLOT_STRLEN + 1];
 
     /* append string after this struct (this allows a dynamic size) */
 } __attribute__((packed));
