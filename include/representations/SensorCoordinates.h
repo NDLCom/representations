@@ -13,6 +13,10 @@
 struct RepresentationsSensorCoordinates
 {
   struct Representation mBase;
+  
+  uint8_t sensorId;
+
+  uint8_t cameraId;
 
   uint8_t numSenselsDetected;
 

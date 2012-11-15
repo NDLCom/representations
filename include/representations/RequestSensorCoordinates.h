@@ -14,6 +14,8 @@ struct RepresentationsRequestSensorCoordinates
 {
   struct Representation mBase;
 
+  uint8_t sensorId;
+
   uint8_t cameraId;
 
 } __attribute__((packed));

@@ -24,6 +24,7 @@ struct RepresentationsFiberOpticSensor
 	
     struct {
       uint8_t cameraId;
+      uint8_t numSenselsDetected;
       uint8_t sensorValues[60];
     } __attribute__((packed)) sensorData[3];
 
