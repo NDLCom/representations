@@ -22,8 +22,8 @@ struct BLDCJointTelemetry
     uint16_t jointCurrent;
     uint16_t phaseCurrent[3];
 
-    uint16_t connectionTemperature;
-    uint16_t powerTemperature;
+    int16_t connectionTemperature;
+    int16_t powerTemperature;
 
     int16_t desiredPosition;
     int16_t ctrlPWM;

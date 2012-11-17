@@ -10,12 +10,12 @@
  * telemetry values which are send
  * by the Toes (32 bytes)
  */
-struct ToeTelemetry
-{
-    uint8_t state;
-    uint8_t error;
-    uint16_t values[15];
-} __attribute__((packed));
+/* struct ToeTelemetry */
+/* { */
+/*     uint8_t state; */
+/*     uint8_t error; */
+/*     uint16_t values[15]; */
+/* } __attribute__((packed)); */
 
 /**
  * command values which are send
@@ -65,25 +65,25 @@ struct AnkleJointCommands
  * command values which are send
  * to the toes (8 bytes)
  */
-#ifdef __BIG_ENDIAN__
-struct ToeCommands
-{
-    uint8_t config;
-    uint8_t unused;
-    int16_t position;
-    uint16_t speed;
-    uint16_t unused1;
-} __attribute__((packed));
-#else
-struct ToeCommands
-{
-    int16_t position;
-    uint8_t unused;
-    uint8_t config;
-    uint16_t unused1;
-    uint16_t speed;
-} __attribute__((packed));
-#endif
+/* #ifdef __BIG_ENDIAN__ */
+/* struct ToeCommands */
+/* { */
+/*     uint8_t config; */
+/*     uint8_t unused; */
+/*     int16_t position; */
+/*     uint16_t speed; */
+/*     uint16_t unused1; */
+/* } __attribute__((packed)); */
+/* #else */
+/* struct ToeCommands */
+/* { */
+/*     int16_t position; */
+/*     uint8_t unused; */
+/*     uint8_t config; */
+/*     uint16_t unused1; */
+/*     uint16_t speed; */
+/* } __attribute__((packed)); */
+/* #endif */
 
 /**
  * command values which are send
@@ -103,7 +103,7 @@ struct LegTelemetry
 {
     struct BLDCJointTelemetry bldc_joint[4];
     struct AnkleJointTelemetry ankle_joint;
-    struct ToeTelemetry toe_joint;
+    struct BLDCJointTelemetry toe_joint;
 } __attribute__((packed));
 
 /**
@@ -113,7 +113,7 @@ struct LegCommands
 {
     struct BLDCJointCommands bldc_joint[4];
     struct AnkleJointCommands ankle_joint;
-    struct ToeCommands toe_joint;
+    struct BLDCJointCommands toe_joint;
 } __attribute__((packed));
 
 /**
