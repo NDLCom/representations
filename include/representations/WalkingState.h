@@ -1,5 +1,5 @@
 /**
- * @file include/representations/walking_state.h
+ * @file include/representations/WalkingState.h
  */
 
 #ifndef REPRESENTATIONS_WALKING_STATE
@@ -19,19 +19,19 @@ struct RepresentationsWalkingState
     /** Progress in walking cycle from 0 (front-left touchdown)
      *  to 65535.
      */
-    uint16_t mWalkingCycleProgress;
+    uint16_t cycleProgress;
 
     /**
      * Current phase for each leg.
      * \sa enum kinematics::Walking::Phase.
      */
-    uint8_t mActivePhase[4];
+    uint8_t activePhase[4];
 
     /**
      * Progress inside the active phase.
      * 0 at start to 65535 at (expected) end.
      */
-    uint16_t mActivePhaseProgress[4];
+    uint16_t activePhaseProgress[4];
 
     /*
      * add more data here.
@@ -58,8 +58,10 @@ struct RepresentationsCurrentPhase
 #ifdef __cplusplus
 namespace representations
 {
-    typedef ::RepresentationsWalkingState WalkingState;
-    typedef ::RepresentationsCurrentPhase CurrentPhase;
+    //if we use typedef here, there can not be a forward-declaration
+    //like "namespace representations { struct WalkingState; }".
+    struct WalkingState: ::RepresentationsWalkingState {};
+    struct CurrentPhase: ::RepresentationsCurrentPhase {};
 };
 
 
