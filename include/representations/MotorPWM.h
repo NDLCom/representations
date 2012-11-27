@@ -8,20 +8,20 @@ struct LegPWM
     /**
      * Motor PWM
      */
-    uint8_t pwmHip0;
-    uint8_t pwmHip1;
-    uint8_t pwmHip2;
-    uint8_t pwmKnee;
+    int16_t pwmHip0;
+    int16_t pwmHip1;
+    int16_t pwmHip2;
+    int16_t pwmKnee;
     uint8_t pwmAnkleMotorLeft;
     uint8_t pwmAnkleMotorRight;
-    uint8_t pwmToe;
+    int16_t pwmToe;
 };
 
 struct RepresentationsMotorPWM
 {
     struct Representation mBase;
     struct LegPWM leg[4];
-    uint8_t spinePWM [6];
+    int16_t spinePWM [6];
 
 } __attribute__((packed));
 
