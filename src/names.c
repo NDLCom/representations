@@ -67,9 +67,9 @@ static const struct RepresentationsNamesEntry representations[] =
     {50, "RepresentationsGlobalSupportPolygon"},
     {51, "RepresentationsRobotStatus"},
     {52, "RepresentationsLegTemperature"},
-    {53, "RepresentationsLegCurrent"},
-    {54, "RepresentationsLegSpeed"},
-    {55, "RepresentationsLegPWM"},
+    {53, "RepresentationsMotorCurrent"},
+    {54, "RepresentationsMotorSpeed"},
+    {55, "RepresentationsMotorPWM"},
     {56, "ForceTorqueOverall"},
     {57, "RepresentationsDebugPlot"},
 
