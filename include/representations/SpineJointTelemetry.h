@@ -12,17 +12,13 @@ struct SpineMotorTelemetry
     uint16_t absolutePosition;
     int16_t position;
     int32_t speed;
+    int16_t pwm;
 
-    uint8_t pwm;
-    uint8_t direction;
-
-    uint16_t motorCurrent;
+    uint16_t current;
 
     int16_t desiredPosition;
     int32_t desiredSpeed;
-
-    uint8_t ctrlPWM;
-    uint8_t unused;
+    int16_t ctrlPWM;
 } __attribute__((packed));
 
 /**

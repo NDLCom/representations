@@ -17,16 +17,15 @@ struct BLDCJointTelemetry
     int32_t speed;
     int16_t pwm;
 
-    uint16_t jointVoltage;
-    uint16_t motorCurrent;
-    uint16_t jointCurrent;
-    uint16_t phaseCurrent[3];
+    uint16_t voltage;
+    uint16_t current;
 
-    int16_t connectionTemperature;
-    int16_t powerTemperature;
+    int16_t temperature[3];
 
     int16_t desiredPosition;
     int16_t ctrlPWM;
+
+    int16_t unused[3];
 
 } __attribute__((packed));
 
