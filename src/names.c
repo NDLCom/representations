@@ -1,4 +1,5 @@
 #include "representations/names.h"
+#include "representations/representation.h"
 #include <string.h>
 
 struct RepresentationsNamesEntry {
@@ -137,4 +138,15 @@ const char* representationsNamesGetRepresentationName(uint8_t id)
 uint8_t representationsNamesGetRepresentationId(const char* name)
 {
     return representationsNamesGetId(name, representations);
+}
+
+/* returns the actual pointer to the mId from the memory region where we think a representations packet is */
+const uint8_t* representationsAccessExtractId(const void* data, size_t len)
+{
+    if (sizeof(struct Representation) < len)
+        return 0;
+
+    const struct Representation* r = (const struct Representation*)data;
+
+    return &r->mId;
 }

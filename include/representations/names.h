@@ -7,6 +7,7 @@
 #define REPRESENTATIONS_NAMES_H
 
 #include <stdint.h>
+#include <stddef.h>
 
 #ifdef __cplusplus
 extern "C"
@@ -24,6 +25,14 @@ uint8_t representationsNamesGetRepresentationId(const char* name);
  * get c-string of the (class-)name of a representation by it's id.
  */
 const char* representationsNamesGetRepresentationName(uint8_t id);
+
+
+/**
+ * \relates representations::Names
+ * interpret a given raw-memory to extract the representation id from it. allows "automatic" c-style
+ * casts if the mId-byte should move in the future.
+ */
+const uint8_t* representationsAccessExtractId(const void* data, size_t len);
 
 #ifdef __cplusplus
 }; //of extern "C"
@@ -46,6 +55,18 @@ namespace representations
         static const char* getRepresentationName(uint8_t id)
         {
             return representationsNamesGetRepresentationName(id);
+        }
+    };
+
+    /**
+     * class with a function where some automatic static cast is performed... more for the lazy
+     * typist than for the efficient language usage
+     */
+    class Access
+    {
+        static const uint8_t* extractId(const void* data, size_t len)
+        {
+            return representationsAccessExtractId(data, len);
         }
     };
 }; //of namespace
