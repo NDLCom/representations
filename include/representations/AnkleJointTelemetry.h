@@ -12,15 +12,14 @@ struct AnkleJointTelemetry
     uint8_t state;
     uint8_t error;
 
-    uint16_t pitch;
-    uint16_t roll;
-    uint16_t yaw;
+    int16_t pitch;
+    int16_t roll;
+    int16_t yaw;
 
     int32_t position[2];
     int32_t speed[2];
 
-    uint8_t pwm[2];
-    uint8_t direction[2];
+    int16_t pwm[2];
 
     uint16_t motorCurrent[2];
 } __attribute__((packed));
