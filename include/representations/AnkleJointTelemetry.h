@@ -12,9 +12,9 @@ struct AnkleJointTelemetry
     uint8_t state;
     uint8_t error;
 
-    int16_t pitch;
-    int16_t roll;
-    int16_t yaw;
+    int16_t pitch; // y
+    int16_t roll; // x
+    int16_t yaw; // z
 
     int32_t position[2];
     int32_t speed[2];

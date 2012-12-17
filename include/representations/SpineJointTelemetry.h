@@ -9,7 +9,7 @@
  */
 struct SpineMotorTelemetry
 {
-    uint16_t absolutePosition;
+    uint16_t absolutePosition; // TODO: check uint <-> int
     int16_t position;
     int32_t speed;
     int16_t pwm;
