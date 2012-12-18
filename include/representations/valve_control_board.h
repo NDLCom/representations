@@ -37,6 +37,14 @@
 #define BASEBOARD_CTRL_CMD 4
 #define BASEBOARD_SLIP_DETECTION 6
 
+/* temporary defines, to be removed later... */
+#define FINGER_LEFT 0
+#define FINGER_MIDDLE 1
+#define FINGER_RIGHT 2
+#define SWING 3
+#define PROXIMAL 0
+#define DISTAL 1
+
 struct RepresentationsValveControl
 {
     /**
