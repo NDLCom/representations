@@ -53,7 +53,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {36, "MemoryWrite"},
     {37, "DMSBoardConfig"},
     {38, "DMSBoardConfigQuery"},
-    {39, "RepresentationsLegAngles"},
+
     {40, "RepresentationsLegPosition"},
     {41, "RepresentationsPing"},
     {42, "RepresentationsWalkingSpeed"},
@@ -72,6 +72,12 @@ static const struct RepresentationsNamesEntry representations[] =
     {55, "RepresentationsMotorPWM"},
     {56, "ForceTorqueOverall"},
     {57, "RepresentationsDebugPlot"},
+    {58, "LegAnglesRequested"},
+    {59, "LegAnglesMeasured"},
+    {61, "LegAnglesMeasuredIcHaus"},
+    {60, "LegAnglesRequestedVelocity"},
+    {62, "LegAnglesRequestedTorque"},
+    {63, "LegAnglesMeasuredTorque"},
 
     {64, "IspCommand"},
     {65, "IspData"},
