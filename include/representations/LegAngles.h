@@ -69,7 +69,7 @@ struct LegAnglesMeasuredTorque
 namespace representations
 {
     /* within the representations-namepace.
-     * To make forward-declarations possible, don't use typedef here. */ 
+     * To make forward-declarations possible, don't use typedef here. */
     struct LegAnglesRequested: public ::LegAnglesRequested {} __attribute__((packed));
     struct LegAnglesMeasured: public ::LegAnglesMeasured {} __attribute__((packed));
     struct LegAnglesRequestedVelocity: public ::LegAnglesRequestedVelocity {} __attribute__((packed));

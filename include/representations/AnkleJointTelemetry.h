@@ -4,7 +4,7 @@
 #include "representation.h"
 
 /**
- * 32 byte telemetry values 
+ * 32 byte telemetry values
  * wich are memory mapped in the suzaku
  */
 struct AnkleJointTelemetry
@@ -36,7 +36,7 @@ struct AnkleJointTelemetryMessage
     struct AnkleJointTelemetry telemetry;
 
     //uint16_t debug[16];
-    
+
 } __attribute__((packed));
 
 #ifdef __cplusplus

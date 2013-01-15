@@ -4,7 +4,7 @@
 #include "representation.h"
 
 /**
- * 16x2 byte telemetry values 
+ * 16x2 byte telemetry values
  * wich are memory mapped in the suzaku
  */
 struct BLDCJointTelemetry
@@ -41,7 +41,7 @@ struct BLDCJointTelemetryMessage
     struct BLDCJointTelemetry telemetry;
 
     //uint16_t debug[16];
-    
+
 } __attribute__((packed));
 
 #ifdef __cplusplus
