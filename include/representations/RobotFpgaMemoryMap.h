@@ -129,6 +129,27 @@ struct MotorFpgaMemoryMap
     struct SpineJointCommands spine_commands;
 } __attribute__((packed));
 
+struct JointTelemetryMemoryMap
+{
+    struct LegTelemetry leg_telemetry[4]; //needs write access for reset at monsterpp startup
+    struct SpineJointTelemetry spine_telemetry;
+} __attribute__((packed));
+
+struct JointCommandsMemoryMap
+{
+    struct LegCommands leg_commands[4];
+    struct SpineJointCommands spine_commands;
+} __attribute__((packed));
+
+struct RelayBoardMemoryMap
+{
+    uint8_t relay_board_command;
+    uint8_t unused[3];
+    uint8_t relay_board_relay_status;
+    uint8_t relay_board_fuse_status;
+    uint8_t relay_board_mosfet_status;
+    uint8_t relay_board_error_status;
+} __attribute__((packed));
 
 #ifdef __BIG_ENDIAN__
 struct RelayBoardFpgaMemoryMap
