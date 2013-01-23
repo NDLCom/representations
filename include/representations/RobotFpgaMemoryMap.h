@@ -149,6 +149,7 @@ struct RelayBoardMemoryMap
     uint8_t relay_board_fuse_status;
     uint8_t relay_board_mosfet_status;
     uint8_t relay_board_error_status;
+    uint8_t relay_board_voltage;
 } __attribute__((packed));
 
 #ifdef __BIG_ENDIAN__
