@@ -30,6 +30,7 @@ struct RelayBoardTelemetry
 {
     struct Representation mBase; //msg id 
 	uint8_t channelTelemetry[8];
+	float batteryVoltage;
 	
 } __attribute__((packed));
 
