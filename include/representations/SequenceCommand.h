@@ -26,7 +26,12 @@ struct RepresentationsSequenceCommand
     float mTimeToReachPosition; //in seconds
     float jointLeg [7][4]; // the number of legs is hard-coded to avoid a dependency of lib/kinematics. unit: radian
 
-    float spinePose [6]; // 0-2 x,y,z Translation and 3-5 x,y,z Rotation
+    float spineX;
+    float spineY;
+    float spineZ;
+    float spineYaw;
+    float spinePitch;
+    float spineRoll;
 
 } __attribute__((packed));
 
