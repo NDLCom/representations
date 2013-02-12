@@ -23,9 +23,13 @@ struct SpinePose
 
     /**
      * Rotation vector (handled by the IK in Spine Central Electronics)
-     * This vector contains the angles in grad by which the hip plane will be rotated relative to the shoulder plane
+     * This vector contains the angles in grad by which the hip plane
+     * will be rotated relative to the shoulder plane in
+     * yaw-pitch-roll(z,y,x) order.
      */
-    float mRotation[3];
+    float mRotationYaw;
+    float mRotationPitch;
+    float mRotationRoll;
 
 } __attribute__((packed));
 
