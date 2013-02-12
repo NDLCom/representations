@@ -29,6 +29,7 @@ struct RepresentationsSequenceCommand
     float spineX;
     float spineY;
     float spineZ;
+    /** Rotation in yaw-pitch-roll order (executed after translation from shoulder to hip part) */
     float spineYaw;
     float spinePitch;
     float spineRoll;
