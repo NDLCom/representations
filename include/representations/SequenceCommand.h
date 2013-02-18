@@ -12,6 +12,18 @@
 enum { STOP=0, WALKING, SEQUENCE, POSTURE };
 
 /**
+ * This names a current "MotionMode" for the robot. Actually a register in monsterpp and can be
+ * queried/changed by the gui.
+ */
+enum MonsterMotionMode
+{
+    STOP = 0,
+    WALKING,
+    JOINT_SPACE_SEQUENCE
+};
+
+
+/**
  *
  */
 struct RepresentationsSequenceCommand
