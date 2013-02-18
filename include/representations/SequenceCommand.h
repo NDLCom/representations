@@ -9,6 +9,8 @@
 
 #include "representation.h"
 
+enum { STOP=0, WALKING, SEQUENCE, POSTURE };
+
 /**
  *
  */
