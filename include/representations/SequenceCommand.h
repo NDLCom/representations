@@ -9,11 +9,9 @@
 
 #include "representation.h"
 
-enum { STOP=0, WALKING, SEQUENCE, POSTURE };
-
 /**
- * This names a current "MotionMode" for the robot. Actually a register in monsterpp and can be
- * queried/changed by the gui.
+ * This names a current "MotionMode" for the robot. Actually the content of a register in monsterpp.
+ * can be queried/changed by the gui _and_ inside monsterpp.
  */
 enum MonsterMotionMode
 {
