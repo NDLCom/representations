@@ -96,14 +96,18 @@ struct SpineJointCommands
     uint8_t unused[8];
 } __attribute__((packed));
 
+struct BLDCJointTelemetry_Timestamp
+{
+} __attribute__((packed));
+
 /**
  * telemetry values of a whole leg
  */
 struct LegTelemetry
 {
-    struct BLDCJointTelemetry bldc_joint[4];
-    struct AnkleJointTelemetry ankle_joint;
-    struct BLDCJointTelemetry toe_joint;
+    struct BLDCJointTelemetryMemoryMap bldc_joint[4];
+    struct AnkleJointTelemetryMemoryMap ankle_joint;
+    struct BLDCJointTelemetryMemoryMap toe_joint;
 } __attribute__((packed));
 
 /**
@@ -124,7 +128,7 @@ struct LegCommands
 struct MotorFpgaMemoryMap
 {
     struct LegTelemetry leg_telemetry[4]; //needs write access for reset at monsterpp startup
-    struct SpineJointTelemetry spine_telemetry;
+    struct SpineJointTelemetryMemoryMap spine_telemetry;
     struct LegCommands leg_commands[4];
     struct SpineJointCommands spine_commands;
 } __attribute__((packed));

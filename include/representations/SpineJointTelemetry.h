@@ -37,6 +37,14 @@ struct SpineJointTelemetry
     uint16_t unused[2];
 } __attribute__((packed));
 
+struct SpineJointTelemetryMemoryMap
+{
+    uint64_t timestamp;
+
+    struct SpineJointTelemetry telemetry;
+
+} __attribute__((packed));
+
 /**
  * The message which is send by the Spine 
  * including the SpineJointTelemetry

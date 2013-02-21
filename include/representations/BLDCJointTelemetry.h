@@ -27,6 +27,14 @@ struct BLDCJointTelemetry
     int16_t unused[5];
 } __attribute__((packed));
 
+struct BLDCJointTelemetryMemoryMap
+{
+    uint64_t timestamp;
+
+    struct BLDCJointTelemetry telemetry;
+
+} __attribute__((packed));
+
 /**
  * The message which is send by the BLDC Joints
  * including the BLDCJointTelemetry and some

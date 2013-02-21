@@ -31,6 +31,14 @@ struct AnkleJointTelemetry
     int16_t unused[3];
 } __attribute__((packed));
 
+struct AnkleJointTelemetryMemoryMap
+{
+    uint64_t timestamp;
+
+    struct AnkleJointTelemetry telemetry;
+
+} __attribute__((packed));
+
 /**
  * The message which is send by the Ankle Joints
  * including the AnkleJointTelemetry and some
