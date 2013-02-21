@@ -157,6 +157,7 @@ versa during runtime.
 struct Representation
 {
     uint8_t mId; /** the Representation-Id */
+    uint64_t timestamp;
 }  __attribute__((packed));
 
 #ifdef __cplusplus
