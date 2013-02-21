@@ -12,21 +12,19 @@ struct BLDCJointTelemetry
     uint8_t state;
     uint8_t error;
 
-    int16_t absolutePosition; // evt. nach unten (debug)
+    int16_t absolutePosition;
     int16_t position;
     int32_t speed;
-    int16_t pwm; // evt. nach unten (debug)
+    int16_t pwm;
 
     uint16_t voltage;
     uint16_t current;
+    int16_t temperature; // nur maximalwert
 
-    int16_t temperature[3]; // evt. nur maximalwert
-
+    // debug
     int16_t desiredPosition;
     int16_t ctrlPWM;
-
-    int16_t unused[3];
-
+    int16_t unused[5];
 } __attribute__((packed));
 
 /**

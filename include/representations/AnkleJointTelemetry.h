@@ -4,7 +4,7 @@
 #include "representation.h"
 
 /**
- * 32 byte telemetry values
+ * 48 byte telemetry values
  * wich are memory mapped in the suzaku
  */
 struct AnkleJointTelemetry
@@ -13,15 +13,22 @@ struct AnkleJointTelemetry
     uint8_t error;
 
     int16_t pitch; // y
-    int16_t roll; // x
-    int16_t yaw; // z
+    int16_t roll;  // x
+    int16_t yaw;   // z
 
     int32_t position[2];
     int32_t speed[2];
-
     int16_t pwm[2];
-
     uint16_t motorCurrent[2];
+
+    uint16_t voltage;
+    uint16_t current;
+    int16_t temperature; // nur maximalwert
+
+    // debug
+    int16_t desiredPitch;
+    int16_t desiredRoll;
+    int16_t unused[3];
 } __attribute__((packed));
 
 /**
