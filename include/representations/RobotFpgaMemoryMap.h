@@ -136,7 +136,7 @@ struct MotorFpgaMemoryMap
 struct JointTelemetryMemoryMap
 {
     struct LegTelemetry leg_telemetry[4]; //needs write access for reset at monsterpp startup
-    struct SpineJointTelemetry spine_telemetry;
+    struct SpineJointTelemetryMemoryMap spine_telemetry;
 } __attribute__((packed));
 
 struct JointCommandsMemoryMap
