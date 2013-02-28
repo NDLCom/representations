@@ -156,7 +156,10 @@ versa during runtime.
  */
 struct Representation
 {
-    uint8_t mId; /** the Representation-Id */
+    /** the Representation-Id, possible range of 0-255 */
+    uint8_t mId;
+    /** a timestamp, chosable by sender, a property of _every_ representation.
+     * gives the time as a interger in µs */
     uint64_t timestamp;
 }  __attribute__((packed));
 
@@ -164,7 +167,7 @@ struct Representation
 extern "C"
 {
 #endif/*__cplusplus*/
-    
+
 /**
  * representationsGetSize -- query the size of a representation
  *
