@@ -14,7 +14,7 @@ struct RepresentationsCoordinate
 struct RepresentationsFoot
 {
     struct RepresentationsCoordinate position;
-    uint8_t groundContact; /* this in fact is an bool, whith "true" for groundcontact, and "false" for in air */
+    uint8_t groundContact; /* this in fact is an bool, with "true" for ground contact, and "false" for in air */
 } __attribute__((packed));
 
 
@@ -22,7 +22,7 @@ struct RepresentationsGlobalSupportPolygon
 {
     struct Representation mBase;
 
-    /* x, y, and z position for the FL, FR, RL and RR leg aswell as the current state of the foot */
+    /* x, y, and z position for the FL, FR, RL and RR leg as well as the current state of the foot */
     struct RepresentationsFoot feet[4];
 
     /* the calculated center of the polygon of all touch'downed feet */
