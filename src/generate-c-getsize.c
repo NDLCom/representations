@@ -24,7 +24,7 @@ void outputFunctionRepresentationsGetSize(const char*(queryFkt)(uint8_t))
     for (id = 1; id < 4; ++id)
     {
         printf("    case 0x%02x:\n"
-               "        return 1;\n", id);
+               "        return sizeof(struct Representation);\n", id);
     }
     /* structs */
     for (id = 4; id < 255; ++id)
