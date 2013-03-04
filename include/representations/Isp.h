@@ -11,7 +11,7 @@
 #define ISP_CMD_ACK         3
 #define ISP_CMD_ABORT       4
 
-/* datablocksize restricted to power of 2 and < 255
+/* datablocksize restricted to power of 2 and < 255 - sizeof(Representation)
  * because of flash page boundarys and packet limits
  * which should not be crossed during processing of
  * a single packet 
