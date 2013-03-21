@@ -20,10 +20,12 @@ set(SOURCES
 # variable in this file. so we glob it. but that needs a rerun of cmake once in
 # a while, since it can't detect adding of new files
 FILE(GLOB HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/include/representations/*.h)
-# FIXME temporarily, aslong as there are two build-systems coexisting, we need
-# to exclude this file explicitly. this can be removed when there is no normal
-# Makefile involved anymore.
-LIST(REMOVE_ITEM HEADERS ${DEFINES_H})
+# we wann be sure that no "legacy" id.h is present in the globbed list from the include-dir
+SET(ID_H ${CMAKE_CURRENT_SOURCE_DIR}/include/representations/id.h)
+LIST(FIND HEADERS ${ID_H} ID_H_INDEX_IN_LIST)
+if (NOT ${ID_H_INDEX_IN_LIST} EQUAL "-1")
+    message(FATAL_ERROR "${PROJECT_NAME}: found to-be-generated id.h in your include-dir. thats awkward.")
+endif()
 
 # define lib
 add_library(${PROJECT_NAME}
