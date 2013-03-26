@@ -41,8 +41,11 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
 add_custom_command(OUTPUT ${GENERATED_GETSIZE}
     COMMAND mkdir -p `dirname ${GENERATED_GETSIZE}`
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
-    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize ${HEADERS} > ${GENERATED_GETSIZE} || rm ${GENERATED_GETSIZE}
+    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize ${HEADERS} > ${GENERATED_GETSIZE}_tmp
+    # create a ${DEFINES_H}_tmp file and only if this succeeds, rename it to ${DEFINES_H}
+    COMMAND mv ${GENERATED_GETSIZE}_tmp ${GENERATED_GETSIZE}
     DEPENDS ${HEADERS} ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c ${HEADERS}
+    DEPENDS ${DEFINES_H}
 )
 # no explicit custom target is needed. the ${GENERATED_GETSIZE} is part of the
 # ${SOURCES} for librepresentations, and therefore automagically added as an
@@ -56,10 +59,13 @@ add_custom_command(OUTPUT ${GENERATED_GETSIZE}
 add_custom_command(OUTPUT ${DEFINES_H}
     COMMAND mkdir -p `dirname ${DEFINES_H}`
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/generate-c-header-id -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
-    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-header-id > ${DEFINES_H} || rm ${DEFINES_H}
+    # create a ${DEFINES_H}_tmp file and only if this succeeds, rename it to ${DEFINES_H}
+    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-header-id > ${DEFINES_H}_tmp
+    COMMAND mv ${DEFINES_H}_tmp ${DEFINES_H}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c ${HEADERS}
     )
-add_custom_target(${PROJECT_NAME}-generate_c_defines ALL DEPENDS ${DEFINES_H})
+add_custom_target(${PROJECT_NAME}-generate_c_defines DEPENDS ${DEFINES_H})
+add_dependencies(${PROJECT_NAME} ${PROJECT_NAME}-generate_c_defines)
 
 # the same "generator block" as for the c-header "id.h", but containing code
 # for two generated files for vhd: representations and id
