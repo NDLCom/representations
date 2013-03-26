@@ -48,9 +48,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {31, "RegisterDescriptionResponse"},
     {32, "DMSDACValues"},
     {33, "AngularOffsetRequest"},
-    {34, "MemoryRead"},
-    {35, "MemoryData"},
-    {36, "MemoryWrite"},
+
     {37, "DMSBoardConfig"},
     {38, "DMSBoardConfigQuery"},
 
