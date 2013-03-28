@@ -64,8 +64,17 @@ add_custom_command(OUTPUT ${DEFINES_H}
     COMMAND mv ${DEFINES_H}_tmp ${DEFINES_H}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c ${HEADERS}
     )
+
 add_custom_target(${PROJECT_NAME}-generate_c_defines DEPENDS ${DEFINES_H})
 add_dependencies(${PROJECT_NAME} ${PROJECT_NAME}-generate_c_defines)
+
+# Compile (on build-system) and run a test-program which checks the sizes of the representation structs.
+add_custom_target(${PROJECT_NAME}-test-size
+    COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/test-size -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/test-size.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_BINARY_DIR}/getsize.c
+    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test-size
+    DEPENDS ${GENERATED_GETSIZE}
+)
+add_dependencies(${PROJECT_NAME} ${PROJECT_NAME}-test-size)
 
 # the same "generator block" as for the c-header "id.h", but containing code
 # for two generated files for vhd: representations and id
