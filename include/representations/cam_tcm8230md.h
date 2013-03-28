@@ -9,7 +9,9 @@ struct CAM_TCM8230MD
     struct Representation mBase;
 
     uint16_t sequenceNumber;
-    uint8_t imageData[252];
+
+    /* all bytes left are used for the image data */
+    uint8_t imageData[255-(sizeof(uint16_t)+sizeof(struct Representation))];
 
 } __attribute__((packed));
 
