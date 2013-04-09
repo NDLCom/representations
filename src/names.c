@@ -72,10 +72,6 @@ static const struct RepresentationsNamesEntry representations[] =
     {57, "RepresentationsDebugPlot"},
     {58, "LegAnglesRequested"},
     {59, "LegAnglesMeasured"},
-    {61, "LegAnglesMeasuredIcHaus"},
-    {60, "LegAnglesRequestedVelocity"},
-    {62, "LegAnglesRequestedTorque"},
-    {63, "LegAnglesMeasuredTorque"},
 
     {64, "IspCommand"},
     {65, "IspData"},
