@@ -3,9 +3,7 @@
 
 #include "representation.h"
 
-#define MAX_NO_ANGLES 4
-
-struct Angles
+struct FootAngles
 {
     /**
      * Sruct inheritance the c way: it is always possible to
@@ -14,19 +12,19 @@ struct Angles
      */
     struct Representation mBase;
     /**
-     * Number of valid angles
-     */
-    uint8_t mNumberOfAngles;
-    /**
      * Angles: -32767 to 32767: -Pi to Pi
      */
-    int16_t mAngle[MAX_NO_ANGLES];
+    int16_t toeLeft;
+    int16_t toeRight;
+    int16_t heel;
+    int16_t arc;
+
 } __attribute__((packed));
 
 #ifdef __cplusplus
 namespace representations
 {
-    struct Angles : public ::Angles {} __attribute__((packed));
+    struct FootAngles : public ::FootAngles {} __attribute__((packed));
 }; //of namespace
 #endif
 
