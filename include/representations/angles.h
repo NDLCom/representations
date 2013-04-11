@@ -12,7 +12,7 @@ struct FootAngles
      */
     struct Representation mBase;
     /**
-     * Angles: -32767 to 32767: -Pi to Pi
+     * Angles: -32768 to 32767: -Pi to nearly Pi
      */
     int16_t toeLeft;
     int16_t toeRight;
