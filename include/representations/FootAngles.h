@@ -1,10 +1,9 @@
-#ifndef REPRESENTATIONS_JOINT_ANGLES_H
-#define REPRESENTATIONS_JOINT_ANGLES_H
+#ifndef REPRESENTATIONS_ANGLES_H
+#define REPRESENTATIONS_ANGLES_H
 
-#include "representation.h"
+#include "Representation.h"
 
-
-struct JointAngles
+struct FootAngles
 {
     /**
      * Sruct inheritance the c way: it is always possible to
@@ -12,19 +11,20 @@ struct JointAngles
      * and access the members (base.mId).
      */
     struct Representation mBase;
-
     /**
-     * Rotation around x-Axis. -32767 to 32767: -Pi to Pi
+     * Angles: -32768 to 32767: -Pi to nearly Pi
      */
-    int16_t rotX;
-    int16_t rotY;
-    int16_t rotZ;
+    int16_t toeLeft;
+    int16_t toeRight;
+    int16_t heel;
+    int16_t arc;
+
 } __attribute__((packed));
 
 #ifdef __cplusplus
 namespace representations
 {
-    struct JointAngles : public ::JointAngles {} __attribute__((packed));
+    struct FootAngles : public ::FootAngles {} __attribute__((packed));
 }; //of namespace
 #endif
 

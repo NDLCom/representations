@@ -1,7 +1,7 @@
 #ifndef _LIB_REPRESENTATIONS_REGISTER_H
 #define _LIB_REPRESENTATIONS_REGISTER_H
 
-#include "representation.h"
+#include "Representation.h"
 #include "inttypes.h"
 
 #define REPRESENTATIONS_REGISTER_UINT8         0

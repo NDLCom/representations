@@ -7,7 +7,7 @@
 #ifndef REPRESENTATIONS_PU_STATE_H
 #define REPRESENTATIONS_PU_STATE_H
 
-#include "representation.h"
+#include "Representation.h"
 
 #define REPRESENTATIONS_PUSTATE_BASEBOARD 1
 #define REPRESENTATIONS_PUSTATE_SENSORFUSION 2

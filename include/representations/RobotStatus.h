@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_ROBOT_STATUS_H
 #define REPRESENTATIONS_ROBOT_STATUS_H
 
-#include "representation.h"
+#include "Representation.h"
 
 struct RepresentationsRobotStatusJoint
 {

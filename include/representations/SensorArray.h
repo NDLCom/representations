@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_SENSOR_ARRAY_H
 #define REPRESENTATIONS_SENSOR_ARRAY_H
 
-#include "representation.h"
+#include "Representation.h"
 #include "stdint.h"
 
 #define REPRESENTATIONS_SENSOR_ARRAY_VECTOR_LEN 14
@@ -21,7 +21,7 @@
 /**
  * \brief This telegram contains one complete sensor array readout
  */
-struct SensorArray_matrixData
+struct SensorArrayMatrix
 {
     struct Representation mBase;
 
@@ -33,7 +33,7 @@ struct SensorArray_matrixData
 /**
  * \brief Contains calibration parameters of a single sensor array element
  */
-struct SensorArray_calibration
+struct SensorArrayCalibration
 {
     struct Representation mBase;
 
@@ -51,8 +51,8 @@ struct SensorArray_calibration
 #ifdef __cplusplus
 namespace representations
 {
-    class SensorArray_calibration: public ::SensorArray_calibration {} __attribute__((packed));
-    class SensorArray_matrixData: public ::SensorArray_matrixData {} __attribute__((packed));
+    class SensorArrayCalibration: public ::SensorArrayCalibration {} __attribute__((packed));
+    class SensorArrayMatrix: public ::SensorArrayMatrix {} __attribute__((packed));
 };
 #endif
 

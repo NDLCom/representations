@@ -7,7 +7,7 @@
 #ifndef REPRESENTATIONS_PING_H
 #define REPRESENTATIONS_PING_H
 
-#include "representation.h"
+#include "Representation.h"
 
 #define REPRESENTATIONS_PING_REQUEST 0x01
 #define REPRESENTATIONS_PING_REPLY 0x02

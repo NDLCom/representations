@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_LEG_PWM_H
 #define REPRESENTATIONS_LEG_PWM_H
 
-#include "representation.h"
+#include "Representation.h"
 
 struct RepresentationsLegPWM
 {

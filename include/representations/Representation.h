@@ -1,5 +1,5 @@
 /**
- * @file lib/representations/include/representations/representation.h
+ * @file lib/representations/include/representations/Representation.h
  *
  * @brief  Define a struct as a common base for representations.
  *         This file can be included in C files.
@@ -57,7 +57,7 @@ create a new header file which will keep all neccessary stuff:
  #ifndef REPRESENTATIONS_BASIC_EXAMPLE_H
  #define REPRESENTATIONS_BASIC_EXAMPLE_H
 
- #include "representation.h"
+ #include "Representation.h"
 
  struct BasicExample
  {

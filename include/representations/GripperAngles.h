@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_GRIPPERANGLES_H
 #define REPRESENTATIONS_GRIPPERANGLES_H
 
-#include "representations/representation.h"
+#include "representations/Representation.h"
 
 struct RepresentationsGripperAngles
 {

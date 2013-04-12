@@ -7,7 +7,7 @@
 #ifndef REPRESENTATIONS_WALKING_H
 #define REPRESENTATIONS_WALKING_H
 
-#include "representation.h"
+#include "Representation.h"
 
 /**
  * Command to set the desired walking speed in reference to the body coordinate system.

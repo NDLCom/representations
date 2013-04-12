@@ -7,7 +7,7 @@
 #ifndef REPRESENTATIONS_GRIPPER_STATE_H
 #define REPRESENTATIONS_GRIPPER_STATE_H
 
-#include "representation.h"
+#include "Representation.h"
 #include "pustate.h"
 
 struct RepresentationsGripperState

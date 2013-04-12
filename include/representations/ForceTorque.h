@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_FORCE_TORQUE_H
 #define REPRESENTATIONS_FORCE_TORQUE_H
 
-#include "representation.h"
+#include "Representation.h"
 
 struct ForceTorque
 {

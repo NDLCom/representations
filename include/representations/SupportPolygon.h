@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_SUPPORT_POLYGON_H
 #define REPRESENTATIONS_SUPPORT_POLYGON_H
 
-#include "representation.h"
+#include "Representation.h"
 
 #define MAX_POLYGON_VERTICES 16
 

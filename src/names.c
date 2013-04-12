@@ -1,5 +1,5 @@
 #include "representations/names.h"
-#include "representations/representation.h"
+#include "representations/Representation.h"
 #include <string.h>
 
 struct RepresentationsNamesEntry {
@@ -27,35 +27,30 @@ static const struct RepresentationsNamesEntry representations[] =
     {11, "Acceleration"},
 
     {13, "RepresentationsCurrentPhase"},
-    {14, "SensorArray_matrixData"},
-    {15, "SensorArray_calibration"},
-    {16, "Scope_channelData"},
+    {14, "SensorArrayMatrix"},
+    {15, "SensorArrayCalibration"},
+    {16, "ScopeData"},
     {17, "FootAngles"},
-    {18, "JointAngles"},
+
     {19, "DebugMessage"},
     {20, "DistanceSI1120"},
     {21, "ForceTorque"},
     {22, "SupportPolygon"},
 
-    {23, "ThermometerDS18B20"},
     {24, "Temperature"},
-    {25, "DmsRaw"},
-    /*{26, ""},*/
+
     {27, "RegisterValueQuery"},
     {28, "RegisterValueWrite"},
     {29, "RegisterValueResponse"},
     {30, "RegisterDescriptionQuery"},
     {31, "RegisterDescriptionResponse"},
-    {32, "DMSDACValues"},
-    {33, "ClockInfo"},
 
-    {37, "DMSBoardConfig"},
-    {38, "DMSBoardConfigQuery"},
+    {33, "ClockInfo"},
 
     {40, "RepresentationsLegPosition"},
     {41, "RepresentationsPing"},
     {42, "RepresentationsWalkingSpeed"},
-    //{43, "RepresentationsPose"},
+
     {44, "RelayBoardCommands"},
     {45, "RelayBoardTelemetry"},
     {46, "IMUDataMessage"},
@@ -83,7 +78,6 @@ static const struct RepresentationsNamesEntry representations[] =
     {102, "BLDCJointTelemetryMessage"},
     {103, "AnkleJointTelemetryMessage"},
     {104, "SpineJointTelemetryMessage"},
-    {105, "FpgaDebugMessage"},
 
     // SeeGrip uses this id to denote frame packages... (means 0x81)
     {129, "CAM_TCM8230MD"},

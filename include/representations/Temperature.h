@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_TEMPERATURE_H
 #define REPRESENTATIONS_TEMPERATURE_H
 
-#include "representation.h"
+#include "Representation.h"
 #include "stdint.h"
 
 

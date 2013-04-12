@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_DEBUG_PLOT_H
 #define REPRESENTATIONS_DEBUG_PLOT_H
 
-#include "representation.h"
+#include "Representation.h"
 
 /** Length of the mName (without the terminating 0,
  *  how strlen returns the value)). */

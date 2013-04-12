@@ -1,7 +1,7 @@
 #ifndef _SHEETMETALMESSAGE_H_
 #define _SHEETMETALMESSAGE_H_
 
-#include "representation.h"
+#include "Representation.h"
 
 #define REPRESENTATIONS_SHEET_METAL_HAND_MSG_TYPE_FPGA_TO_ControlGUI 0
 #define REPRESENTATIONS_SHEET_METAL_HAND_MSG_TYPE_ControlGUI_TO_FPGA 1

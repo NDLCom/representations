@@ -8,7 +8,7 @@
  * @date 2011-09-15
  */
 #include "representations/names.h"
-#include "representations/representation.h"
+#include "representations/Representation.h"
 #include <stdio.h>
 #include <unistd.h>
 

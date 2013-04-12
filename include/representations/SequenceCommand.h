@@ -7,7 +7,7 @@
 #ifndef REPRESENTATIONS_SEQUENCECOMMAND_H
 #define REPRESENTATIONS_SEQUENCECOMMAND_H
 
-#include "representation.h"
+#include "Representation.h"
 
 /**
  * This names a current "MotionMode" for the robot. Actually the content of a register in monsterpp.

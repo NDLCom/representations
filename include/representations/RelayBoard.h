@@ -1,7 +1,7 @@
 #ifndef RELAY_BOARD_MSG_DESIGN_H
 #define RELAY_BOARD_MSG_DESIGN_H
 
-#include "representation.h"
+#include "Representation.h"
 #include "stdint.h"
 
 

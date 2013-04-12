@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_DISTANCE_SI1120_H
 #define REPRESENTATIONS_DISTANCE_SI1120_H
 
-#include "representation.h"
+#include "Representation.h"
 
 
 struct DistanceSI1120

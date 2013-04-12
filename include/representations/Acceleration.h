@@ -1,7 +1,7 @@
 #ifndef _REPRESENTATIONS_ACCELERATION_H_
 #define _REPRESENTATIONS_ACCELERATION_H_
 
-#include "representation.h"
+#include "Representation.h"
 
 struct Acceleration
 {

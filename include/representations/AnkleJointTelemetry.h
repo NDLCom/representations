@@ -1,7 +1,7 @@
 #ifndef _ANKLEJOINTTELEMETRY_H_
 #define _ANKLEJOINTTELEMETRY_H_
 
-#include "representation.h"
+#include "Representation.h"
 
 /**
  * 48 byte telemetry values

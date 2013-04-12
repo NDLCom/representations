@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_CLOCK_INFO_H
 #define REPRESENTATIONS_CLOCK_INFO_H
 
-#include "representation.h"
+#include "Representation.h"
 
 struct ClockInfo
 {

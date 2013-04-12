@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_MOTOR_CURRENT_H
 #define REPRESENTATIONS_MOTOR_CURRENT_H
 
-#include "representation.h"
+#include "Representation.h"
 
 struct LegCurrent
 {

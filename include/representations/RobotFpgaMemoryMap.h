@@ -1,7 +1,7 @@
 #ifndef __REPRESENTATIONS_ROBOT_FPGA_MEMORY_MAP_H_
 #define __REPRESENTATIONS_ROBOT_FPGA_MEMORY_MAP_H_
 
-#include "representation.h"
+#include "Representation.h"
 #include "AnkleJointTelemetry.h"
 #include "BLDCJointTelemetry.h"
 #include "SpineJointTelemetry.h"

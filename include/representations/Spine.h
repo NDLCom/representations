@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_SPINE_H
 #define REPRESENTATIONS_SPINE_H
 
-#include "representation.h"
+#include "Representation.h"
 
 /**
  * @brief This telegram contains the pose data sent to the Central Spine Electronics

@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_GLOBALSUPPORTPOLYGON_H
 #define REPRESENTATIONS_GLOBALSUPPORTPOLYGON_H
 
-#include "representation.h"
+#include "Representation.h"
 
 /* a 3D coordinate in robot reference frame, given in mm */
 struct RepresentationsCoordinate

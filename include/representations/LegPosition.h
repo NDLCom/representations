@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_LEG_POSITION_H
 #define REPRESENTATIONS_LEG_POSITION_H
 
-#include "representation.h"
+#include "Representation.h"
 
 
 struct RepresentationsLegPosition

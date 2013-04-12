@@ -8,7 +8,7 @@
 #ifndef REPRESENTATIONS_SENSORCONFIGDATA_H
 #define REPRESENTATIONS_SENSORCONFIGDATA_H
 
-#include "representation.h"
+#include "Representation.h"
 
 struct RepresentationsSensorConfigData
 {

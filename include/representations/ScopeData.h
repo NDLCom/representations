@@ -1,13 +1,13 @@
 #ifndef REPRESENTATIONS_SCOPE_H
 #define REPRESENTATIONS_SCOPE_H
 
-#include "representation.h"
+#include "Representation.h"
 #include "stdint.h"
 
 /**
  * \brief This telegram contains all informations of a measurement at the mdaq2 board.
  */
-struct Scope_channelData
+struct ScopeData
 {
     struct Representation mBase;
 
@@ -20,7 +20,7 @@ struct Scope_channelData
 #ifdef __cplusplus
 namespace representations
 {
-    class Scope_channelData: public ::Scope_channelData {} __attribute__((packed));
+    class ScopeData: public ::ScopeData {} __attribute__((packed));
 };
 #endif
 

@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_LEG_TEMPERATURE_H
 #define REPRESENTATIONS_LEG_TEMPERATURE_H
 
-#include "representation.h"
+#include "Representation.h"
 
 struct RepresentationsLegTemperature
 {

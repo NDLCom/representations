@@ -7,7 +7,7 @@
 #ifndef VALVE_CONTROL_BOARD_H
 #define VALVE_CONTROL_BOARD_H
 
-#include "representation.h"
+#include "Representation.h"
 
 #define MAX_VALVE_CONTROL_PAYLOAD 60
 

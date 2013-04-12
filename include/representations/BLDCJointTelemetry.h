@@ -1,7 +1,7 @@
 #ifndef _BLDCJOINTTELEMETRY_H_
 #define _BLDCJOINTTELEMETRY_H_
 
-#include "representation.h"
+#include "Representation.h"
 
 /**
  * 16x2 byte telemetry values

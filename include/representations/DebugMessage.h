@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_DEBUG_MESSAGE_H
 #define REPRESENTATIONS_DEBUG_MESSAGE_H
 
-#include "representation.h"
+#include "Representation.h"
 
 #define REPRESENTATIONS_DEBUG_MESSAGE_DEBUG 0
 #define REPRESENTATIONS_DEBUG_MESSAGE_INFO 1

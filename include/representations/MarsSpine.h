@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_MARS_SPINE_H
 #define REPRESENTATIONS_MARS_SPINE_H
 
-#include "representation.h"
+#include "Representation.h"
 
 /* defines for the mFlags value */
 #define REPRESENTATIONS_MARS_SPINE_COMMAND   (1 << 0)

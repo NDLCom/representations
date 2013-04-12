@@ -8,7 +8,7 @@
 #ifndef REPRESENTATIONS_SENSORCOORDINATES_H
 #define REPRESENTATIONS_SENSORCOORDINATES_H
 
-#include "representation.h"
+#include "Representation.h"
 
 struct RepresentationsSensorCoordinates
 {

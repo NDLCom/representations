@@ -7,7 +7,7 @@
 #ifndef REPRESENTATIONS_PIEZOSENSOR_H_
 #define REPRESENTATIONS_PIEZOSENSOR_H_
 
-#include "representation.h"
+#include "Representation.h"
 
 struct RepresentationsPiezoSensor
 {

@@ -1,7 +1,7 @@
 #ifndef _LIB_REPRESENTATIONS_ISP_H
 #define _LIB_REPRESENTATIONS_ISP_H
 
-#include "representation.h"
+#include "Representation.h"
 #include "inttypes.h"
 
 /* ATTENTION: CHANGING THIS WILL BREAK FPGA-CODE */

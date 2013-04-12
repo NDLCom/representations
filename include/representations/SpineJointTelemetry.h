@@ -1,7 +1,7 @@
 #ifndef _SPINETELEMETRY_H_
 #define _SPINETELEMETRY_H_
 
-#include "representation.h"
+#include "Representation.h"
 
 /**
  * 20 byte telemetry values

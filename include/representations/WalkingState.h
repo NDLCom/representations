@@ -5,7 +5,7 @@
 #ifndef REPRESENTATIONS_WALKING_STATE
 #define REPRESENTATIONS_WALKING_STATE
 
-#include "representation.h"
+#include "Representation.h"
 
 struct RepresentationsWalkingState
 {

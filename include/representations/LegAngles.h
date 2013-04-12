@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONS_LEG_ANGLES_H
 #define REPRESENTATIONS_LEG_ANGLES_H
 
-#include "representation.h"
+#include "Representation.h"
 
 /** The target positions of the motors. */
 struct LegAnglesRequested

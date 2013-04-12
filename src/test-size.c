@@ -1,4 +1,4 @@
-#include "representations/representation.h"
+#include "representations/Representation.h"
 #include "representations/names.h"
 
 #include <stdio.h>
