@@ -50,7 +50,7 @@ struct RepresentationsCurrentPhase
 
     /**
      * Current phase detected by sensor processing devices
-     * \sa enum kinematics::Walking::Phase.
+     * 0: STANCE other values: NOT STANCE
      */
     uint8_t mCurrentPhase;
 } __attribute__((packed));
