@@ -10,9 +10,11 @@ struct RepresentationsCapioMotor
      * over all three values.
      */
     struct Representation mBase;
-    uint8_t a;
-    uint8_t b;
-    uint8_t c;
+    uint8_t flags;
+    uint8_t icHaus_MU1[3];
+    uint8_t icHaus_MH_1_2[3];
+    uint8_t icHaus_MU2[3];
+    uint8_t icHaus_MU3[3];
 } __attribute__((packed));
 
 #ifdef __cplusplus
@@ -22,4 +24,4 @@ namespace representations
 };
 #endif
 
-#endif/*_REPRESENTATIONS_CAPIO_LINEAR_MOTOR_H_*/
+#endif/*_REPRESENTATIONS_CAPIO_MOTOR_H_*/
