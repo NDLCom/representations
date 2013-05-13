@@ -94,6 +94,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {138, "RepresentationsFiberOpticSensor"},
     {139, "RepresentationsGripperAngles"},
     {140, "RepresentationsPiezoSensor"},
+    {150, "RepresentationsCapioMotor"},
     // end-of-list
     {0,0}
 };
