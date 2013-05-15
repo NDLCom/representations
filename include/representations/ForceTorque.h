@@ -35,6 +35,14 @@ struct ForceTorqueOverall
         float torqueY;
         float torqueZ;
     } __attribute((packed)) mLeg[4]; //the number of legs is hard-coded to avoid a dependency of lib/kinematics.
+    struct {
+        float forceX;
+        float forceY;
+        float forceZ;
+        float torqueX;
+        float torqueY;
+        float torqueZ;
+    } __attribute((packed)) mSpine;
 } __attribute__((packed));
 
 
