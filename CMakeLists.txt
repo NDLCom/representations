@@ -64,9 +64,15 @@ add_custom_command(OUTPUT ${DEFINES_H}
     COMMAND mv ${DEFINES_H}_tmp ${DEFINES_H}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c ${HEADERS}
     )
-
 add_custom_target(${PROJECT_NAME}-generate_c_defines DEPENDS ${DEFINES_H})
-add_dependencies(${PROJECT_NAME} ${PROJECT_NAME}-generate_c_defines)
+
+# TODO this additional dependency is only needed for small cmake version, but
+# breaks later ones... so someone might remove this if everyone moved past
+# ubuntu 11.10
+if(${CMAKE_VERSION} VERSION_LESS 2.8.5)
+    message("-- ${PROJECT_NAME}: adding manual dependency for generated id.h as fix for old cmake-version ${CMAKE_VERSION}")
+    add_dependencies(${PROJECT_NAME} ${PROJECT_NAME}-generate_c_defines)
+endif()
 
 # Compile (on build-system) and run a test-program which checks the sizes of the representation structs.
 add_custom_target(${PROJECT_NAME}-test-size
