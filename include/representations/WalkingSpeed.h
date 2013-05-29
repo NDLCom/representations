@@ -23,14 +23,14 @@ struct RepresentationsWalkingSpeed
     struct Representation mBase;
 
     /**
-     * Translational speed. Unit: mm/s.
+     * Translational velocity in mm/s.
      */
-    int16_t mX, mY, mZ;
+    float x, y, z;
 
     /**
-     * Rotational speed. Unit: 1024*rad/s.
+     * Rotational velocity in rad/s.
      */
-    int16_t mRotX, mRotY, mRotZ;
+    float yaw, pitch, roll;
 } __attribute__((packed));
 
 #ifdef __cplusplus
