@@ -12,8 +12,8 @@ struct LegCurrent
     float currentHip1;
     float currentHip2;
     float currentKnee;
-    float currentAnkleMotorLeft;
-    float currentAnkleMotorRight;
+    float currentAnkleMotor1;
+    float currentAnkleMotor2;
     float currentToe;
 };
 
