@@ -26,9 +26,8 @@ struct AnkleJointTelemetry
     int16_t temperature; // nur maximalwert
 
     // debug
-    int16_t desiredPitch;
-    int16_t desiredRoll;
-    int16_t unused[3];
+    int32_t desiredPosition[2];
+    int16_t unused[1];
 } __attribute__((packed));
 
 struct AnkleJointTelemetryMemoryMap

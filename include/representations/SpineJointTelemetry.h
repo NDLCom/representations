@@ -1,5 +1,5 @@
-#ifndef _SPINETELEMETRY_H_
-#define _SPINETELEMETRY_H_
+#ifndef _SPINEJOINTTELEMETRY_H_
+#define _SPINEJOINTTELEMETRY_H_
 
 #include "Representation.h"
 
@@ -16,6 +16,7 @@ struct SpineMotorTelemetry
 
     uint16_t current;
 
+    // debug
     int16_t desiredPosition;
     int32_t desiredSpeed;
     int16_t ctrlPWM;
@@ -33,8 +34,9 @@ struct SpineJointTelemetry
     struct SpineMotorTelemetry motor[6];
 
     uint16_t jointCurrent;
+    int16_t temperature; // nur maximalwert
 
-    uint16_t unused[2];
+    uint16_t unused[1];
 } __attribute__((packed));
 
 struct SpineJointTelemetryMemoryMap
@@ -66,4 +68,4 @@ namespace representations
 }; //of namespace
 #endif
 
-#endif //_SPINETELEMETRY_H_
+#endif //_SPINEJOINTTELEMETRY_H_
