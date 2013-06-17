@@ -31,6 +31,9 @@ struct RepresentationsGlobalSupportPolygon
     /* the calculated center of pressure of all touch'downed feet */
     struct RepresentationsCoordinate centerOfPressure;
 
+    /* the calculated zero moment point */
+    struct RepresentationsCoordinate zeroMomentPoint;
+
 } __attribute__((packed));
 
 #ifdef __cplusplus
