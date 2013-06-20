@@ -14,6 +14,9 @@ struct LegAnglesRequested
         float knee;
         float ankleY;
         float ankleX;
+        // 20130620: to be discussed: needed fo rankle joint controller debugging, but will break old protologs
+        //float ankleMotor1;
+        //float ankleMotor2;
         float toeMotor;
     } legs[4];
 } __attribute__((packed));
