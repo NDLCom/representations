@@ -34,6 +34,9 @@ struct RepresentationsGlobalSupportPolygon
     /* the calculated zero moment point */
     struct RepresentationsCoordinate zeroMomentPoint;
 
+    /* the calculated Center of Mass */
+    struct RepresentationsCoordinate centerOfMass;
+
 } __attribute__((packed));
 
 #ifdef __cplusplus
