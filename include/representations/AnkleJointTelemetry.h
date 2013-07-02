@@ -5,12 +5,12 @@
 
 /**
  * 48 byte telemetry values
- * wich are memory mapped in the suzaku
  */
 struct AnkleJointTelemetry
 {
-    uint8_t state;
+    uint16_t state;
     uint8_t error;
+    uint8_t warning;
 
     int16_t pitch; // y
     int16_t roll;  // x
@@ -21,15 +21,17 @@ struct AnkleJointTelemetry
     int16_t pwm[2];
     uint16_t motorCurrent[2];
 
-    uint16_t voltage;
-    uint16_t current;
-    int16_t temperature; // nur maximalwert
+    uint16_t voltage;    // mV
+    uint16_t current;    // mA
+    int16_t temperature; // m°C (max)
 
     // debug
     int32_t desiredPosition[2];
-    int16_t unused[1];
 } __attribute__((packed));
 
+/**
+ * This struct is for memory mapping
+ */
 struct AnkleJointTelemetryMemoryMap
 {
     uint64_t timestamp;
@@ -40,16 +42,13 @@ struct AnkleJointTelemetryMemoryMap
 
 /**
  * The message which is send by the Ankle Joints
- * including the AnkleJointTelemetry and some
- * debug values
+ * including the AnkleJointTelemetry
  */
 struct AnkleJointTelemetryMessage
 {
     struct Representation mBase;
 
     struct AnkleJointTelemetry telemetry;
-
-    //uint16_t debug[16];
 
 } __attribute__((packed));
 

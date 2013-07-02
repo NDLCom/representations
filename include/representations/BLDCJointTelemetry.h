@@ -4,29 +4,32 @@
 #include "Representation.h"
 
 /**
- * 16x2 byte telemetry values
- * wich are memory mapped in the suzaku
+ * 32 byte telemetry values
  */
 struct BLDCJointTelemetry
 {
-    uint8_t state;
+    uint16_t state;
     uint8_t error;
+    uint8_t warning;
 
     int16_t absolutePosition;
     int16_t position;
     int32_t speed;
     int16_t pwm;
 
-    uint16_t voltage;
-    uint16_t current;
-    int16_t temperature; // nur maximalwert
+    uint16_t voltage;    // mV
+    uint16_t current;    // mA
+    int16_t temperature; // m°C (max)
 
     // debug
     int16_t desiredPosition;
     int16_t ctrlPWM;
-    int16_t unused[5];
+    int16_t unused[4];
 } __attribute__((packed));
 
+/**
+ * This struct is for memory mapping
+ */
 struct BLDCJointTelemetryMemoryMap
 {
     uint64_t timestamp;
@@ -37,16 +40,13 @@ struct BLDCJointTelemetryMemoryMap
 
 /**
  * The message which is send by the BLDC Joints
- * including the BLDCJointTelemetry and some
- * debug values
+ * including the BLDCJointTelemetry
  */
 struct BLDCJointTelemetryMessage
 {
     struct Representation mBase;
 
     struct BLDCJointTelemetry telemetry;
-
-    //uint16_t debug[16];
 
 } __attribute__((packed));
 

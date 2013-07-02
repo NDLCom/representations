@@ -9,36 +9,42 @@
  */
 struct SpineMotorTelemetry
 {
-    uint16_t absolutePosition; // TODO: check uint <-> int
+    int16_t absolutePosition;
     int16_t position;
     int32_t speed;
     int16_t pwm;
 
-    uint16_t current;
+    uint16_t current; // mA
 
     // debug
     int16_t desiredPosition;
-    int32_t desiredSpeed;
     int16_t ctrlPWM;
+    int16_t unused[2];
 } __attribute__((packed));
 
 /**
- * 128 byte telemetry values 
- * wich are memory mapped in the suzaku
+ * 136 byte telemetry values of the
+ * whole spine with all motors
  */
 struct SpineJointTelemetry
 {
-    uint8_t state;
+    uint16_t state;
     uint8_t error;
+    uint8_t warning;
 
     struct SpineMotorTelemetry motor[6];
 
-    uint16_t jointCurrent;
-    int16_t temperature; // nur maximalwert
+    uint16_t voltage; // mV
+    uint16_t current; // mA
+    int16_t temperature; // m°C (max)
 
-    uint16_t unused[1];
+    // debug
+    int16_t unused[3];
 } __attribute__((packed));
 
+/**
+ * This struct is for memory mapping
+ */
 struct SpineJointTelemetryMemoryMap
 {
     uint64_t timestamp;
