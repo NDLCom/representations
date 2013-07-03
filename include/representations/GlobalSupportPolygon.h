@@ -37,6 +37,10 @@ struct RepresentationsGlobalSupportPolygon
     /* the calculated Center of Mass */
     struct RepresentationsCoordinate centerOfMass;
 
+    /* the estimated floor from MotionFloorEstimator Module*/
+    struct RepresentationsCoordinate estimatedFloor[3];
+    struct RepresentationsCoordinate estimatedSafeFloor[3];
+
 } __attribute__((packed));
 
 #ifdef __cplusplus
