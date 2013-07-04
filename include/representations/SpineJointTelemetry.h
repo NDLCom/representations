@@ -34,9 +34,9 @@ struct SpineJointTelemetry
 
     struct SpineMotorTelemetry motor[6];
 
-    uint16_t voltage; // mV
-    uint16_t current; // mA
-    int16_t temperature; // m°C (max)
+    uint16_t voltage;    // mV
+    uint16_t current;    // mA
+    int16_t temperature; // °C (8.8 fixed float)
 
     // debug
     int16_t unused[3];

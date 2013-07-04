@@ -23,7 +23,7 @@ struct AnkleJointTelemetry
 
     uint16_t voltage;    // mV
     uint16_t current;    // mA
-    int16_t temperature; // m°C (max)
+    int16_t temperature; // °C (8.8 fixed float)
 
     // debug
     int32_t desiredPosition[2];

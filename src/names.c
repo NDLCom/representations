@@ -38,6 +38,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {22, "SupportPolygon"},
 
     {24, "Temperature"},
+    {25, "MaxTemperature"},
 
     {27, "RegisterValueQuery"},
     {28, "RegisterValueWrite"},
@@ -59,19 +60,21 @@ static const struct RepresentationsNamesEntry representations[] =
     {49, "RepresentationsSequenceCommand"},
     {50, "RepresentationsGlobalSupportPolygon"},
     {51, "RepresentationsRobotStatus"},
-    {52, "RepresentationsLegTemperature"},
+    {52, "RepresentationsJointTemperature"},
     {53, "RepresentationsMotorCurrent"},
     {54, "RepresentationsMotorSpeed"},
     {55, "RepresentationsMotorPWM"},
     {56, "ForceTorqueOverall"},
     {57, "RepresentationsDebugPlot"},
-    {58, "LegAnglesRequested"},
-    {59, "LegAnglesMeasured"},
+    {58, "JointPoseRequested"},
+    {59, "JointPoseMeasured"},
     {60, "RobotPoseRequest"},
     {61, "RobotPoseMeasured"},
+    {62, "MotorPositionsDesired"},
+    {63, "MotorPositionsMeasured"},
 
-    {64, "IspCommand"},
-    {65, "IspData"},
+    {70, "IspCommand"},
+    {71, "IspData"},
 
     // actuator messages
     {81, "SpinePose"},
