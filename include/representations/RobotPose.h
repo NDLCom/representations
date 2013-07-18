@@ -16,8 +16,8 @@ struct RobotPoseRequest
 {
     struct Representation mBase;
     struct MyRobotPose legs[4];
-    struct MyRobotPose bodyFront2rest;
-    struct MyRobotPose bodyRear2rest;
+    struct MyRobotPose bodyFront2rest; // actually is shoulder2body but renaming would break plot scripts
+    struct MyRobotPose bodyRear2rest; // actually is hip2body but renaming would break plot scripts
 } __attribute__((packed));
 
 struct RobotPoseMeasured
