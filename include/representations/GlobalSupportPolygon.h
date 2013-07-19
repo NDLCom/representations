@@ -38,8 +38,7 @@ struct RepresentationsGlobalSupportPolygon
     struct RepresentationsCoordinate centerOfMass;
 
     /* the estimated floor from MotionFloorEstimator Module*/
-    struct RepresentationsFoot estimatedFloor[4];
-    struct RepresentationsFoot estimatedSafeFloor[4];
+    struct RepresentationsCoordinate estimatedFloorNormal;
 
 } __attribute__((packed));
 
