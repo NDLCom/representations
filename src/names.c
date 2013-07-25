@@ -48,6 +48,7 @@ static const struct RepresentationsNamesEntry representations[] =
 
     {33, "ClockInfo"},
 
+    {39, "RepresentationsDebugPlotVector"},
     {40, "RepresentationsLegPosition"},
     {41, "RepresentationsPing"},
     {42, "RepresentationsWalkingSpeed"},
