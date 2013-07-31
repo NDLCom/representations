@@ -1,5 +1,5 @@
-#ifndef _IMUDATA_H_
-#define _IMUDATA_H_
+#ifndef REPRESENTATIONS_IMUDATA_H_
+#define REPRESENTATIONS_IMUDATA_H_
 
 #include "Representation.h"
 
@@ -10,10 +10,11 @@
 struct IMUData
 {
     float temperature;
-    float acceleration[3]; /** transmitted  in m/s^2 */
+    float acceleration[3]; /** transmitted  in mm/s^2 -- not what the actual imu output, but what
+                             monsterpp uses internally */
     float turn_rate[3];
     float magnetometer[3];
-    float orientation[3]; /**< Euler angles in degree. by convention we use YawPitchRoll. but the
+    float orientation[3]; /**< Euler angles in radian. by convention we use YawPitchRoll. but the
                             xsens IMU are sending in RollPitchYaw, which is changed by monsterpp in
                             the FpgaReadModule. so always where you'll encounter this packet, please
                             assume YawPitchRoll!!! */
@@ -37,4 +38,4 @@ namespace representations
 }; //of namespace
 #endif
 
-#endif //_IMUDATA_H_
+#endif //REPRESENTATIONS_IMUDATA_H_
