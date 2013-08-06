@@ -25,8 +25,9 @@ struct RobotPoseMeasured
 {
     struct Representation mBase;
     struct MyRobotPose legs[4];
-    struct MyRobotPose bodyFront2rest;
-    struct MyRobotPose bodyRear2rest;
+    struct MyRobotPose body2rest;
+    struct MyRobotPose shoulder2body;
+    struct MyRobotPose hip2body;
 } __attribute__((packed));
 
 #ifdef __cplusplus
@@ -34,7 +35,7 @@ namespace representations
 {
     /* within the representations-namepace.
      * To make forward-declarations possible, don't use typedef here. */
-    struct RobotPoseMeasured: public ::RobotPoseRequest {} __attribute__((packed));
+    struct RobotPoseMeasured: public ::RobotPoseMeasured {} __attribute__((packed));
     struct RobotPoseRequest: public ::RobotPoseRequest {} __attribute__((packed));
 }; //of namespace
 #endif
