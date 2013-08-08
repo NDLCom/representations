@@ -9,7 +9,7 @@
 struct SpinePose
 {
     /**
-     * Sruct inheritance the c way: it is always possible to
+     * Struct inheritance the c way: it is always possible to
      * cast a struct Timestamp pointer to struct Representation pointer
      * and access the members (base.mId).
      */
@@ -39,7 +39,7 @@ struct SpinePose
 struct SpineState
 {
     /**
-     * Sruct inheritance the c way: it is always possible to
+     * Struct inheritance the c way: it is always possible to
      * cast a struct Timestamp pointer to struct Representation pointer
      * and access the members (base.mId).
      */

@@ -61,7 +61,7 @@ create a new header file which will keep all neccessary stuff:
 
  struct BasicExample
  {
-     // Sruct inheritance the C way: it is always possible to
+     // Struct inheritance the C way: it is always possible to
      // cast a struct example pointer to struct Representation pointer
      // and access the members (mBase.mId). This is "only" an 1Byte ID,
 	 // where one can look at to decide which casting to do.
