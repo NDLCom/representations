@@ -20,12 +20,11 @@ struct RelayBoardCommands
 
 
 // designing message: telemetry values
-/*
- * 0 bit = active channel
- * 1 bit = error flag
- * 2 bit = tripped fuse
- * 3 bit = mosfet dead
- */
+#define RELAYBOARD_CHANNEL_ACTIVE_BIT 0x01
+#define RELAYBOARD_CHANNEL_ERROR_BIT 0x02
+#define RELAYBOARD_CHANNEL_FUSE_TRIPPED_BIT 0x04
+#define RELAYBOARD_CHANNEL_MOSFET_DEAD_BIT 0x08
+
 struct RelayBoardTelemetry
 {
     struct Representation mBase; //msg id+timestamp
