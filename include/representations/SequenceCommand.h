@@ -44,6 +44,13 @@ struct RepresentationsSequenceCommand
     float spinePitch;
     float spineRoll;
 
+    float headServo1;
+    float headServo2;
+    float headServo3;
+    float headServo4;
+    float headServo5;
+    float headServo6;
+
 } __attribute__((packed));
 
 
