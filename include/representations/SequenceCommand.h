@@ -36,20 +36,20 @@ struct RepresentationsSequenceCommand
     float mTimeToReachPosition; //in seconds
     float jointLeg [7][4]; // the number of legs is hard-coded to avoid a dependency of lib/kinematics. unit: radian
 
-    float spineX;
-    float spineY;
-    float spineZ;
+    float spineTranslationX;
+    float spineTranslationY;
+    float spineTranslationZ;
     /** Rotation in yaw-pitch-roll order (executed after translation from shoulder to hip part) */
-    float spineYaw;
-    float spinePitch;
-    float spineRoll;
+    float spineRotationYaw;
+    float spineRotationPitch;
+    float spineRotationRoll;
 
-    float headServo1;
-    float headServo2;
-    float headServo3;
-    float headServo4;
-    float headServo5;
-    float headServo6;
+    float headTranslationX;
+    float headTranslationY;
+    float headTranslationZ;
+    float headRotationYaw;
+    float headRotationPitch;
+    float headRotationRoll;
 
 } __attribute__((packed));
 
