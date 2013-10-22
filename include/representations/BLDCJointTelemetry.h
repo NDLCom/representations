@@ -28,17 +28,6 @@ struct BLDCJointTelemetry
 } __attribute__((packed));
 
 /**
- * This struct is for memory mapping
- */
-struct BLDCJointTelemetryMemoryMap
-{
-    uint64_t timestamp;
-
-    struct BLDCJointTelemetry telemetry;
-
-} __attribute__((packed));
-
-/**
  * The message which is send by the BLDC Joints
  * including the BLDCJointTelemetry
  */

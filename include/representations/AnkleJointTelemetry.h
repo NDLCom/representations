@@ -30,17 +30,6 @@ struct AnkleJointTelemetry
 } __attribute__((packed));
 
 /**
- * This struct is for memory mapping
- */
-struct AnkleJointTelemetryMemoryMap
-{
-    uint64_t timestamp;
-
-    struct AnkleJointTelemetry telemetry;
-
-} __attribute__((packed));
-
-/**
  * The message which is send by the Ankle Joints
  * including the AnkleJointTelemetry
  */

@@ -43,17 +43,6 @@ struct SpineJointTelemetry
 } __attribute__((packed));
 
 /**
- * This struct is for memory mapping
- */
-struct SpineJointTelemetryMemoryMap
-{
-    uint64_t timestamp;
-
-    struct SpineJointTelemetry telemetry;
-
-} __attribute__((packed));
-
-/**
  * The message which is send by the Spine 
  * including the SpineJointTelemetry
  */
