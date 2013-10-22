@@ -10,18 +10,6 @@
 #include "Representation.h"
 
 /**
- * This names a current "MotionMode" for the robot. Actually the content of a register in monsterpp.
- * can be queried/changed by the gui _and_ inside monsterpp.
- */
-enum MonsterMotionMode
-{
-    STOP = 0,
-    WALKING,
-    JOINT_SPACE_SEQUENCE
-};
-
-
-/**
  *
  */
 struct RepresentationsSequenceCommand
