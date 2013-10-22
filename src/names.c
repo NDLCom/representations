@@ -87,7 +87,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {104, "SpineJointTelemetryMessage"},
     {105, "HeadJointTelemetryMessage"},
 
-    {110, "RepresentationsSherpaSequenceCommand"},
+    //{110, "RepresentationsSherpaSequenceCommand"},
 
     // SeeGrip uses this id to denote frame packages... (means 0x81)
     {129, "CAM_TCM8230MD"},
