@@ -1,5 +1,5 @@
-#ifndef REPRESENTATIONS_ROBOT_STATUS_H
-#define REPRESENTATIONS_ROBOT_STATUS_H
+#ifndef _REPRESENTATIONS_ROBOTSTATUS_H_
+#define _REPRESENTATIONS_ROBOTSTATUS_H_
 
 #include "Representation.h"
 
@@ -27,4 +27,4 @@ namespace representations
 }; //of namespace
 #endif
 
-#endif
+#endif //_REPRESENTATIONS_ROBOTSTATUS_H_
