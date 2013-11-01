@@ -4,7 +4,7 @@
 #include "Representation.h"
 
 /**
- * 32 byte telemety values
+ * 16 byte telemety values
  */
 struct HeadJointTelemetry
 {
@@ -13,9 +13,7 @@ struct HeadJointTelemetry
 
     uint16_t servoPosition[6];
 
-    // debug
-    uint16_t desiredPosition[6];
-    uint16_t unused[3];
+    uint16_t unused;
 };
 
 /**
