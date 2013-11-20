@@ -8,6 +8,9 @@ struct Temperature
 {
     struct Representation mBase;
 
+    /* might be used, might be left empty. some devices have more than one sensor, so an additional
+     * id is sometimes needed */
+    uint8_t thermometerId;
     int16_t centiCelsius;
 
 } __attribute__((packed));
@@ -29,4 +32,4 @@ namespace representations
 };
 #endif
 
-#endif //of guard
+#endif //REPRESENTATIONS_TEMPERATURE_H
