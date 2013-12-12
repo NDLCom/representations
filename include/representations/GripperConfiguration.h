@@ -33,6 +33,12 @@ struct RepresentationsGripperConfiguration
      */
     uint8_t enableMoveTillContact;
 
+    /** enables behavior that tracks the force center of each tactile sensor element */
+    uint8_t detectForceCenter;
+
+    /** threshold when sensel values should be taken into account for force center calculation */
+    float forceCenterThreshold;
+
     /** several grasp configurations of the gripper */
     uint8_t graspConfig;
 
