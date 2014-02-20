@@ -14,10 +14,7 @@ struct IMUData
                              monsterpp uses internally */
     float turn_rate[3];
     float magnetometer[3];
-    float orientation[3]; /**< Euler angles in radian. by convention we use YawPitchRoll. but the
-                            xsens IMU are sending in RollPitchYaw, which is changed by monsterpp in
-                            the FpgaReadModule. so always where you'll encounter this packet, please
-                            assume YawPitchRoll!!! */
+    float quaternion[4]; /** orientation in quaternion */
 } __attribute__((packed));
 
 /**
