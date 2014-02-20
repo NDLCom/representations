@@ -14,7 +14,7 @@ struct IMUData
                              monsterpp uses internally */
     float turn_rate[3];
     float magnetometer[3];
-    float quaternion[4]; /** orientation in quaternion */
+    float quaternion[4]; /** orientation in quaternion as (w,x,y,z) */
 } __attribute__((packed));
 
 /**
