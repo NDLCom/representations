@@ -11,6 +11,14 @@ struct RepresentationsCoordinate
     float z;
 } __attribute__((packed));
 
+struct RepresentationsQuaternion
+{
+    float w;
+    float x;
+    float y;
+    float z;
+} __attribute__((packed));
+
 struct RepresentationsFoot
 {
     struct RepresentationsCoordinate position;
@@ -39,6 +47,9 @@ struct RepresentationsGlobalSupportPolygon
 
     /* the estimated floor from MotionFloorEstimator Module*/
     struct RepresentationsCoordinate estimatedFloorNormal;
+
+    /* oh, this is so hacky... just adding another member into this "megapacket" */
+    struct RepresentationsQuaternion measuredBodyOrientation;
 
 } __attribute__((packed));
 
