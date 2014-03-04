@@ -106,9 +106,9 @@ install(TARGETS ${PROJECT_NAME}
     LIBRARY DESTINATION lib
 )
 
-install(FILES ${HEADERS} DESTINATION include/representations)
+install(FILES ${HEADERS} DESTINATION include/${PROJECT_NAME})
 # the id.h get create below the BINARY dir of cmake, and is merged with the other files into one dir during install
-install(FILES ${DEFINES_H} DESTINATION include/representations)
+install(FILES ${DEFINES_H} DESTINATION include/${PROJECT_NAME})
 
 # pkg-config, to be installed:
 configure_file(${PROJECT_NAME}.pc.in ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.pc @ONLY)
