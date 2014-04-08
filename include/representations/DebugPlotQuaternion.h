@@ -20,9 +20,6 @@ struct RepresentationsDebugPlotQuaternion
     /** Values which should be inserted into the plotter. Little-endian. */
     float wxyz[4];
 
-    /** Origin (start point of mValues-vector) */
-    float yawPitchRoll[3];
-
     /** Name of the data-vault (null-terminated!) */
     char mName[REPRESENTATIONS_DEBUG_PLOT_QUATERNION_STRLEN + 1];
 
