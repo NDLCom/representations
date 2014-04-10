@@ -49,7 +49,7 @@ struct RepresentationsGlobalSupportPolygon
     struct RepresentationsCoordinate estimatedFloorNormal;
 
     /* oh, this is so hacky... just adding another member into this "megapacket" */
-    struct RepresentationsQuaternion measuredBodyOrientation;
+    struct RepresentationsQuaternion body;
 
 } __attribute__((packed));
 
