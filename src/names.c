@@ -78,6 +78,10 @@ static const struct RepresentationsNamesEntry representations[] =
     {70, "IspCommand"},
     {71, "IspData"},
 
+    {72, "JointRawReadRequest"},
+    {73, "JointRawWrite"},
+    {74, "JointRawReadResponse"},
+    
     // actuator messages
     {81, "SpinePose"},
     {82, "SpineState"},
