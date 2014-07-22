@@ -1,12 +1,12 @@
-#ifndef _FORWARDDYNAMICS_H_
-#define _FORWARDDYNAMICS_H_
+#ifndef _FORWARDDYNAMICSMESSAGE_H_
+#define _FORWARDDYNAMICSMESSAGE_H_
 
 #include "Representation.h"
 
 /**
  * 
  */
-struct ForwardDynamics
+struct ForwardDynamicsData
 {
     int32_t p[3];
     int32_t w[3];
@@ -23,7 +23,7 @@ struct ForwardDynamicsMessage
 {
     struct Representation mBase;
 
-    struct ForwardDynamics fwddyn;
+    struct ForwardDynamicsData fwddyn;
 
 } __attribute__((packed));
 
@@ -34,4 +34,4 @@ namespace representations
 }; //of namespace
 #endif
 
-#endif //_FORWARDDYNAMICS_H_
+#endif

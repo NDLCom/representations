@@ -1,12 +1,12 @@
-#ifndef _BACKWARDDYNAMICS_H_
-#define _BACKWARDDYNAMICS_H_
+#ifndef _BACKWARDDYNAMICSMESSAGE_H_
+#define _BACKWARDDYNAMICSMESSAGE_H_
 
 #include "Representation.h"
 
 /**
  * 
  */
-struct BackwardDynamics
+struct BackwardDynamicsData
 {
     int32_t wrench[6];
     //int32_t tau;
@@ -22,7 +22,7 @@ struct BackwardDynamicsMessage
 {
     struct Representation mBase;
 
-    struct BackwardDynamics bwddyn;
+    struct BackwardDynamicsData bwddyn;
 
 } __attribute__((packed));
 
@@ -33,4 +33,4 @@ namespace representations
 }; //of namespace
 #endif
 
-#endif //_FORWARDDYNAMICS_H_
+#endif
