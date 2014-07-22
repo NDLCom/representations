@@ -110,6 +110,10 @@ static const struct RepresentationsNamesEntry representations[] =
     {140, "RepresentationsPiezoSensor"},
     {141, "RepresentationsGripperConfiguration"},
     {150, "RepresentationsCapioMotor"},
+    
+    {202, "ForwardDynamicsMessage"},
+    {203, "BackwardDynamicsMessage"},
+    
     // end-of-list
     {0,0}
 };
