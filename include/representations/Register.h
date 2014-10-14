@@ -95,7 +95,7 @@ namespace representations
     struct RegisterValueResponse : public ::RegisterValueResponse {} __attribute__((packed));
     struct RegisterDescriptionQuery : public ::RegisterDescriptionQuery {} __attribute__((packed));
     struct RegisterDescriptionResponse : public ::RegisterDescriptionResponse {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif //of guard

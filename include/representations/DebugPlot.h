@@ -32,7 +32,7 @@ namespace representations
 {
     /* shorter name inside the namespace */
     struct DebugPlot : public ::RepresentationsDebugPlot {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

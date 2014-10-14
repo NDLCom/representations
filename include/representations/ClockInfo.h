@@ -24,7 +24,7 @@ struct ClockInfo
 namespace representations
 {
   struct ClockInfo: public ::ClockInfo {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

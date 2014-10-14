@@ -17,7 +17,7 @@ namespace representations
 {
     struct DistanceSI1120 : public ::DistanceSI1120 {} __attribute__((packed));
 
-}; //of namespace
+} //of namespace
 #endif
 
 #endif//_REPRESENTATIONS_DISTANCE_SI1120_H

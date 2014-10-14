@@ -38,7 +38,7 @@ namespace representations
             CRITICAL = REPRESENTATIONS_DEBUG_MESSAGE_CRITICAL
         };
     } __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

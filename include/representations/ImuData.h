@@ -32,7 +32,7 @@ struct IMUDataMessage
 namespace representations
 {
     struct IMUDataMessage : public ::IMUDataMessage {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif //REPRESENTATIONS_IMUDATA_H_

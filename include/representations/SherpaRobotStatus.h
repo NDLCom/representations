@@ -24,7 +24,7 @@ namespace representations
 {
     //typedef SherpaRobotStatus RepresentationsSherpaRobotStatus;
     struct SherpaRobotStatus : public ::RepresentationsSherpaRobotStatus {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif //_REPRESENTATIONS_SHERPAROBOTSTATUS_H_

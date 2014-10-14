@@ -25,7 +25,7 @@ namespace representations
 {
     //typedef RobotStatus RepresentationsRobotStatus;
     struct RobotStatus : public ::RepresentationsRobotStatus {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif //_REPRESENTATIONS_ROBOTSTATUS_H_

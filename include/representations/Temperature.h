@@ -29,7 +29,7 @@ namespace representations
 {
     struct Temperature : public ::Temperature {} __attribute__((packed));
     struct MaxTemperature : public ::MaxTemperature {} __attribute__((packed));
-};
+} //of namespace
 #endif
 
 #endif //REPRESENTATIONS_TEMPERATURE_H

@@ -18,7 +18,7 @@ namespace representations
     struct RESET : public ::RESET {} __attribute__((packed));
     struct STOP : public ::STOP {} __attribute__((packed));
     struct RESUME : public ::RESUME {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

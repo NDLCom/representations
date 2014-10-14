@@ -43,7 +43,7 @@ struct SheetMetalMessage
 namespace representations
 {
     struct SheetMetalMessage : public ::SheetMetalMessage {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif //_SHEETMETALMESSAGE_H_

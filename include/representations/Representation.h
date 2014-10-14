@@ -206,7 +206,7 @@ namespace representations
      * @brief Wrapper function around plain C function representationsGetSize(uint8_t) inside of C++ namespace.
      */
     static inline int getSize(uint8_t id) { return representationsGetSize(id); }
-};
+}
 #endif/*__cplusplus*/
 
 /**

@@ -26,7 +26,7 @@ struct RepresentationsLegSpeed
 namespace representations
 {
     struct LegSpeed: public RepresentationsLegSpeed{} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

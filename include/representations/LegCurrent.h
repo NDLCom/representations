@@ -26,7 +26,7 @@ struct RepresentationsLegCurrent
 namespace representations
 {
     struct LegCurrent: public RepresentationsLegCurrent {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

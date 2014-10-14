@@ -30,7 +30,7 @@ struct RepresentationsSensorCoordinates
 namespace representations
 {
     struct SensorCoordinates: public RepresentationsSensorCoordinates {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

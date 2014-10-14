@@ -37,7 +37,7 @@ namespace representations
      * To make forward-declarations possible, don't use typedef here. */
     struct RobotPoseMeasured: public ::RobotPoseMeasured {} __attribute__((packed));
     struct RobotPoseRequest: public ::RobotPoseRequest {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif /*ROBOTPOSE_H*/

@@ -24,7 +24,7 @@ struct RepresentationsRequestSensorCoordinates
 namespace representations
 {
     struct RepresentationsRequestSensorCoordinates: public ::RepresentationsRequestSensorCoordinates {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

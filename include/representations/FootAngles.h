@@ -25,7 +25,7 @@ struct FootAngles
 namespace representations
 {
     struct FootAngles : public ::FootAngles {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

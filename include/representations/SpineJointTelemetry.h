@@ -60,7 +60,7 @@ namespace representations
     struct SpineMotorTelemetry : public ::SpineMotorTelemetry {} __attribute__((packed));
     struct SpineJointTelemetry : public ::SpineJointTelemetry {} __attribute__((packed));
     struct SpineJointTelemetryMessage : public ::SpineJointTelemetryMessage {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif //_SPINEJOINTTELEMETRY_H_

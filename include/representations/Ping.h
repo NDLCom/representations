@@ -64,7 +64,7 @@ struct RepresentationsPing
 namespace representations
 {
     class Ping : public ::RepresentationsPing {} __attribute__((packed));
-};
+}
 #endif/*__cplusplus*/
 
 #endif/*REPRESENTATIONS_PING_H*/

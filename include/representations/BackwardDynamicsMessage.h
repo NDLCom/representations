@@ -30,7 +30,7 @@ struct BackwardDynamicsMessage
 namespace representations
 {
     struct BackwardDynamicsMessage : public ::BackwardDynamicsMessage {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

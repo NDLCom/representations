@@ -15,7 +15,7 @@ struct JointRawWrite
 namespace representations
 {
     struct JointRawWrite: public ::JointRawWrite {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif //_REPRESENTATIONS_JOINTCOMMAND_H_

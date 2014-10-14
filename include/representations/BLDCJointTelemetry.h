@@ -43,7 +43,7 @@ struct BLDCJointTelemetryMessage
 namespace representations
 {
     struct BLDCJointTelemetryMessage : public ::BLDCJointTelemetryMessage {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif //_BLDCJOINTTELEMETRY_H_

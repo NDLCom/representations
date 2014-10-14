@@ -69,7 +69,7 @@ namespace representations
             return representationsAccessExtractId(data, len);
         }
     };
-}; //of namespace
+} //of namespace
 
 #endif //of __cplusplus
 

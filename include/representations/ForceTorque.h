@@ -54,7 +54,7 @@ namespace representations
     struct ForceTorque : public ::ForceTorque {} __attribute__((packed));
     struct ForceTorqueOverall : public ::ForceTorqueOverall {} __attribute__((packed));
 
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

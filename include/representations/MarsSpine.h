@@ -34,7 +34,7 @@ struct RepresentationsMarsSpine
 namespace representations
 {
     struct MarsSpine : public RepresentationsMarsSpine {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

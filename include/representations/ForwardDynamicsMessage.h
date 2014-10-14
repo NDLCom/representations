@@ -31,7 +31,7 @@ struct ForwardDynamicsMessage
 namespace representations
 {
     struct ForwardDynamicsMessage : public ::ForwardDynamicsMessage {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

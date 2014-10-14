@@ -32,7 +32,7 @@ struct HeadJointTelemetryMessage
 namespace representations
 {
     struct HeadJointTelemetryMessage : public ::HeadJointTelemetryMessage {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif //_HEADJOINTTELEMETRY_H_

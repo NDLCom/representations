@@ -29,7 +29,7 @@ struct RepresentationsGripperAngles
 namespace representations
 {
     struct RepresentationsGripperAngles: public ::RepresentationsGripperAngles {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif/*REPRESENTATIONS_GRIPPERANGLES_H*/

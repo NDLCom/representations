@@ -57,7 +57,7 @@ struct RepresentationsGlobalSupportPolygon
 namespace representations
 {
     struct GlobalSupportPolygon : public ::RepresentationsGlobalSupportPolygon {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

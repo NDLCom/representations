@@ -47,7 +47,7 @@ struct RepresentationsSensorConfigData
 namespace representations
 {
     struct RepresentationsSensorConfigData: public :: RepresentationsSensorConfigData {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

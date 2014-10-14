@@ -38,7 +38,7 @@ namespace representations
 {
     struct IspData : public ::IspData {} __attribute__((packed));
     struct IspCommand : public ::IspCommand {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif //_LIB_REPRESENTATIONS_ISP_H

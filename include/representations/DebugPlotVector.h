@@ -40,7 +40,7 @@ namespace representations
 {
     /* shorter name inside the namespace */
     struct DebugPlotVector : public ::RepresentationsDebugPlotVector {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

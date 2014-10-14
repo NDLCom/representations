@@ -26,7 +26,7 @@ struct RepresentationsLegPWM
 namespace representations
 {
     struct LegPWM: public RepresentationsLegPWM{} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

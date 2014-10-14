@@ -34,7 +34,7 @@ namespace representations
 {
     struct SupportPolygonPoint : public ::SupportPolygonPoint {} __attribute__((packed));
     struct SupportPolygon : public ::SupportPolygon {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif

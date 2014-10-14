@@ -15,7 +15,7 @@ struct JointRawReadResponse
 namespace representations
 {
     struct JointRawReadResponse: public ::JointRawReadResponse {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif 

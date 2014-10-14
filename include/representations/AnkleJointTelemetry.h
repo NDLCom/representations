@@ -45,7 +45,7 @@ struct AnkleJointTelemetryMessage
 namespace representations
 {
     struct AnkleJointTelemetryMessage : public ::AnkleJointTelemetryMessage {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif //_ANKLEJOINTTELEMETRY_H_

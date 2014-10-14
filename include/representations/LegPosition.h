@@ -28,7 +28,7 @@ struct RepresentationsLegPosition
 namespace representations
 {
     struct LegPosition : public ::RepresentationsLegPosition {} __attribute__((packed));
-}; //of namespace
+} //of namespace
 #endif
 
 #endif
