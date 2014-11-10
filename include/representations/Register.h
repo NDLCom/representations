@@ -4,6 +4,9 @@
 #include "Representation.h"
 #include "inttypes.h"
 
+// enum for the register types
+// ATTENTION: Don't change these values, because they are also used
+// in the FPGA-code (-> FPGA-SVN/lib/register/trunk/register_types.vhd)
 enum RepresentationsRegisterType {
     REPRESENTATIONS_REGISTER_UINT8 = 0,
     REPRESENTATIONS_REGISTER_INT8,
