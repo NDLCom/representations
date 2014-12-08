@@ -9,8 +9,6 @@
 struct BLDCJointTelemetry
 {
     uint16_t state;
-    uint16_t error;
-    uint16_t warning;
 
     int16_t absolutePosition;
     int16_t position;
@@ -24,7 +22,7 @@ struct BLDCJointTelemetry
     // debug
     int16_t desiredPosition;
     int16_t ctrlPWM;
-    int16_t unused[3];
+    int16_t unused[5];
 } __attribute__((packed));
 
 /**
