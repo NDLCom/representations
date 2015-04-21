@@ -110,7 +110,7 @@ Example code is taken from actual STM32-code of iStruct.
  // representations data structure
  struct BasicExample data;
  // protocol header
- struct ProtocolHeader header;
+ struct NDLComHeader header;
 
  header.mCounter = 0;
  header.mDataLen = sizeof(struct BasicExample);
@@ -137,7 +137,7 @@ matchting length (keep in mind that the length of an NDLCom-message is only by c
 as the sizeof() the struct):
 
 @code
- const struct ProtocolHeader* hdr;
+ const struct NDLComHeader* hdr;
  const void* data;
  const struct Representation* r = (const struct Representation*)data;
  if ( (r->mId == REPRESENTATIONS_REPRESENTATION_ID_Example) && (hdr->mDataLen == sizeof(struct Example)) ) 
