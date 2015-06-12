@@ -15,7 +15,7 @@ struct MotorPositionsDesired
         int32_t ankleMotor1;
         int32_t ankleMotor2;
         int16_t toeMotor;
-    } legs[4];
+    } legs[4] __attribute__((packed));
 
     float spineMotor[6];
 
@@ -33,7 +33,7 @@ struct MotorPositionsMeasured
         int32_t ankleMotor1;
         int32_t ankleMotor2;
         int16_t toeMotor;
-    } legs[4];
+    } legs[4] __attribute__((packed));
 
     int16_t spineMotor[6];
 
