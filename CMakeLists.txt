@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 2.8)
 
 project(representations)
 
+add_definitions(-fPIC)
+
 include_directories(include)
 
 # how the generated files are is called and placed
@@ -30,11 +32,7 @@ endif()
 # define lib
 add_library(${PROJECT_NAME}
     ${SOURCES}
-    ${HEADERS}
     )
-set_target_properties(${PROJECT_NAME} PROPERTIES
-    COMPILE_FLAGS "-fPIC"       #for use in MARS plugin (which is a shared library)
-)
 
 #compile a generator-program on
 #the build-host (using the native compiler 'cc').
@@ -74,7 +72,8 @@ if(${CMAKE_VERSION} VERSION_LESS 2.8.5)
     add_dependencies(${PROJECT_NAME} ${PROJECT_NAME}-generate_c_defines)
 endif()
 
-# Compile (on build-system) and run a test-program which checks the sizes of the representation structs.
+# Compile (on build-system) and run a test-program which checks the sizes of
+# the representation structs.
 add_custom_target(${PROJECT_NAME}-test-size
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/test-size -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/test-size.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_BINARY_DIR}/getsize.c
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test-size
@@ -107,12 +106,15 @@ install(TARGETS ${PROJECT_NAME}
 )
 
 install(FILES ${HEADERS} DESTINATION include/${PROJECT_NAME})
-# the id.h get create below the BINARY dir of cmake, and is merged with the other files into one dir during install
+# the id.h get create below the BINARY dir of cmake, and is merged with the
+# other files into one dir during install
 install(FILES ${DEFINES_H} DESTINATION include/${PROJECT_NAME})
 
 # pkg-config, to be installed:
-configure_file(${PROJECT_NAME}.pc.in ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.pc @ONLY)
-install(FILES ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.pc DESTINATION lib/pkgconfig)
+configure_file(${PROJECT_NAME}.pc.in
+    ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.pc @ONLY)
+install(FILES ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.pc
+    DESTINATION lib/pkgconfig)
 # pkg-config for use inside our buildtree
-configure_file(${PROJECT_NAME}-uninstalled.pc.in ${CMAKE_BINARY_DIR}/${PROJECT_NAME}-uninstalled.pc @ONLY)
-
+configure_file(${PROJECT_NAME}-uninstalled.pc.in
+    ${CMAKE_BINARY_DIR}/${PROJECT_NAME}-uninstalled.pc @ONLY)
