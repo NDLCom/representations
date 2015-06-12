@@ -5,6 +5,7 @@
 
 struct RepresentationsCapioMotor
 {
+    struct Representation mBase;
     /**
      * Message for the CAPIO A-DEX
      * over all three values.
