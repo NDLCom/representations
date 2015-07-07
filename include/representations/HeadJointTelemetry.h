@@ -14,7 +14,7 @@ struct HeadJointTelemetry
     uint16_t servoPosition[6];
 
     uint16_t unused;
-};
+} __attribute__((packed));
 
 /**
  * The message which is send by the
