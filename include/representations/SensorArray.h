@@ -2,7 +2,6 @@
 #define REPRESENTATIONS_SENSOR_ARRAY_H
 
 #include "Representation.h"
-#include "stdint.h"
 
 #define REPRESENTATIONS_SENSOR_ARRAY_VECTOR_LEN 14
 #define REPRESENTATIONS_SENSOR_ARRAY_MATRIX_X 7

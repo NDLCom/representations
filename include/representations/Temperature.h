@@ -2,7 +2,6 @@
 #define REPRESENTATIONS_TEMPERATURE_H
 
 #include "Representation.h"
-#include "stdint.h"
 
 struct Temperature
 {

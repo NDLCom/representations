@@ -8,7 +8,7 @@
 #ifndef _REPRESENTATIONS_REPRESENTATION_H_
 #define _REPRESENTATIONS_REPRESENTATION_H_
 
-#include "stdint.h" /* for size_t */
+#include <stdint.h> /* for size_t */
 
 /**
 @addtogroup Communication

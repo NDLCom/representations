@@ -2,7 +2,6 @@
 #define SINGLE_EFUSE_BOARD_DATA_H_
 
 #include "Representation.h"
-#include "stdint.h"
 
 struct SingleEFuseBoardData
 {

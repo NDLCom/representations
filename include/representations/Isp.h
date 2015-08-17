@@ -2,7 +2,6 @@
 #define _LIB_REPRESENTATIONS_ISP_H
 
 #include "Representation.h"
-#include "inttypes.h"
 
 /* ATTENTION: CHANGING THIS WILL BREAK FPGA-CODE */
 #define ISP_CMD_UPLOAD      0

@@ -2,7 +2,6 @@
 #define REPRESENTATIONS_SCOPE_H
 
 #include "Representation.h"
-#include "stdint.h"
 
 /**
  * \brief This telegram contains all informations of a measurement at the mdaq2 board.

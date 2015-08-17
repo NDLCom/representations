@@ -2,8 +2,6 @@
 #define RELAY_BOARD_MSG_DESIGN_H
 
 #include "Representation.h"
-#include "stdint.h"
-
 
 // designing message: commandos
 /*

@@ -2,7 +2,6 @@
 #define _REPRESENTATIONS_TCM_CAM8230MD_H_
 
 #include "Representation.h"
-#include "stdint.h"
 
 struct CAM_TCM8230MD
 {
