@@ -21,8 +21,26 @@ enum RepresentationsRegisterType {
     REPRESENTATIONS_REGISTER_ERROR = 255
 };
 
+/**
+ * the registerId has two bytes
+ *
+ * NOTE: the maxium values, aka "-1" and "-2", are kindof reserved...
+ */
 typedef uint16_t RepresentationsRegisterId;
 
+/**
+ * special reserved values
+ */
+#define REPRESENTATIONS_REGISTER_DYNAMIC_ID (RepresentationsRegisterId)(-1)
+#define REPRESENTATIONS_REGISTER_INVALID_ID (RepresentationsRegisterId)(-2)
+
+/**
+ * this "union" is used to transparently transmit different sized types inisde
+ * the same binary message
+ *
+ * NOTE: this is slightly inefficient, as the message has the same size for
+ * "uint8_t" and "double" types.
+ */
 typedef union
 {
     uint8_t uint8;
@@ -46,14 +64,18 @@ namespace representations
 }
 #endif
 
-/* sent from the gui to the device under test */
+/**
+ * message sent from the gui to the device under test
+ */
 struct RegisterValueQuery
 {
     struct Representation mBase;
     RepresentationsRegisterId mRegisterId;
 } __attribute__((packed));
 
-/* sent from the gui to the device under test */
+/**
+ * sent from the gui to the device under test
+ */
 struct RegisterValueWrite
 {
     struct Representation mBase;
@@ -62,7 +84,9 @@ struct RegisterValueWrite
     RepresentationsRegisterValue mValue;
 } __attribute__((packed));
 
-/* response of device under test after receiving a RegisterValueQuery */
+/**
+ * response of device under test after receiving a RegisterValueQuery
+ */
 struct RegisterValueResponse
 {
     struct Representation mBase;
@@ -71,14 +95,18 @@ struct RegisterValueResponse
     RepresentationsRegisterValue mValue;
 } __attribute__((packed));
 
-/* response of device under test after receiving a RegisterDescriptionQuery */
+/**
+ * response of device under test after receiving a RegisterDescriptionQuery
+ */
 struct RegisterDescriptionQuery
 {
     struct Representation mBase;
     RepresentationsRegisterId mRegisterId;
 } __attribute__((packed));
 
-/* response of device under test after receiving a RegisterDescriptionQuery */
+/**
+ * response of device under test after receiving a RegisterDescriptionQuery
+ */
 struct RegisterDescriptionResponse
 {
     struct Representation mBase;
