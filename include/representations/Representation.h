@@ -151,16 +151,20 @@ versa during runtime.
 
  */
 
+/** use typedefs to make later adoptions more easy */
+typedef uint8_t RepresentationId;
+typedef uint64_t RepresentationTimestamp;
+
 /**
  * Common data structure at the beginning of each data frame.
  */
 struct Representation
 {
     /** the Representation-Id, possible range of 0-255 */
-    uint8_t mId;
+    RepresentationId mId;
     /** a timestamp, chosable by sender, a property of _every_ representation.
      * gives the time as a interger in µs */
-    uint64_t timestamp;
+    RepresentationTimestamp timestamp;
 }  __attribute__((packed));
 
 #ifdef __cplusplus
@@ -175,7 +179,7 @@ extern "C"
  *
  * @return return the size in bytes needed by the given representation.
  */
-int representationsGetSize(uint8_t id);
+int representationsGetSize(RepresentationId id);
 
 #ifdef __cplusplus
 }
@@ -205,7 +209,7 @@ namespace representations
     /**
      * @brief Wrapper function around plain C function representationsGetSize(uint8_t) inside of C++ namespace.
      */
-    static inline int getSize(uint8_t id) { return representationsGetSize(id); }
+    static inline int getSize(RepresentationId id) { return representationsGetSize(id); }
 }
 #endif/*__cplusplus*/
 

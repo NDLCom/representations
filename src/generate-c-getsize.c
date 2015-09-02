@@ -11,12 +11,12 @@ void outputIncludes(const char** filenames, int num)
     };
 }
 
-void outputFunctionRepresentationsGetSize(const char*(queryFkt)(uint8_t))
+void outputFunctionRepresentationsGetSize(const char*(queryFkt)(RepresentationId))
 {
     /* generate function */
-    uint8_t id;
+    RepresentationId id;
     printf("\n"
-           "int representationsGetSize(uint8_t id)\n"
+           "int representationsGetSize(RepresentationId id)\n"
 	   "{\n"
 	   "    switch(id)\n"
 	   "    {\n");

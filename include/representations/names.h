@@ -6,7 +6,7 @@
 #ifndef REPRESENTATIONS_NAMES_H
 #define REPRESENTATIONS_NAMES_H
 
-#include <stdint.h>
+#include "representations/Representation.h"
 #include <stddef.h>
 
 #ifdef __cplusplus
@@ -18,13 +18,13 @@ extern "C"
  * \relates representations::Names
  * search for the id of the represenation by the (class-)name.
  */
-uint8_t representationsNamesGetRepresentationId(const char* name);
+RepresentationId representationsNamesGetRepresentationId(const char* name);
 
 /**
  * \relates representations::Names
  * get c-string of the (class-)name of a representation by it's id.
  */
-const char* representationsNamesGetRepresentationName(uint8_t id);
+const char* representationsNamesGetRepresentationName(RepresentationId id);
 
 
 /**
@@ -47,12 +47,12 @@ namespace representations
     class Names
     {
     public:
-        static uint8_t getRepresentationId(const char* name)
+        static RepresentationId getRepresentationId(const char* name)
         {
             return representationsNamesGetRepresentationId(name);
         }
 
-        static const char* getRepresentationName(uint8_t id)
+        static const char* getRepresentationName(RepresentationId id)
         {
             return representationsNamesGetRepresentationName(id);
         }
@@ -64,7 +64,7 @@ namespace representations
      */
     class Access
     {
-        static const uint8_t* extractId(const void* data, size_t len)
+        static const RepresentationId* extractId(const void* data, size_t len)
         {
             return representationsAccessExtractId(data, len);
         }

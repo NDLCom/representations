@@ -3,7 +3,7 @@
 #include <string.h>
 
 struct RepresentationsNamesEntry {
-    uint8_t id;
+    RepresentationId id;
     const char* name;
 };
 
@@ -121,7 +121,7 @@ static const struct RepresentationsNamesEntry representations[] =
 };
 
 
-static inline const char* representationsNamesGetName(uint8_t id,
+static inline const char* representationsNamesGetName(RepresentationId id,
                                                       const struct RepresentationsNamesEntry* i)
 {
     while(i->name)
@@ -136,7 +136,7 @@ static inline const char* representationsNamesGetName(uint8_t id,
 }
 
 
-static uint8_t representationsNamesGetId(const char* name, const struct RepresentationsNamesEntry* i)
+static RepresentationId representationsNamesGetId(const char* name, const struct RepresentationsNamesEntry* i)
 {
     while(i->name)
     {
@@ -150,18 +150,18 @@ static uint8_t representationsNamesGetId(const char* name, const struct Represen
 }
 
 
-const char* representationsNamesGetRepresentationName(uint8_t id)
+const char* representationsNamesGetRepresentationName(RepresentationId id)
 {
     return representationsNamesGetName(id, representations);
 }
 
-uint8_t representationsNamesGetRepresentationId(const char* name)
+RepresentationId representationsNamesGetRepresentationId(const char* name)
 {
     return representationsNamesGetId(name, representations);
 }
 
 /* returns the actual pointer to the mId from the memory region where we think a representations packet is */
-const uint8_t* representationsAccessExtractId(const void* data, size_t len)
+const RepresentationId* representationsAccessExtractId(const void* data, size_t len)
 {
     if (sizeof(struct Representation) < len)
         return 0;
