@@ -40,8 +40,11 @@ struct ModulelektronikTelemetry {
 
     /* the poti-value of the motor slide, ranging from [0 to 1] */
     float position_topMotor_percent;
+	
+    float temp_switches;
 
-    uint16_t connection_orientation;
+    uint16_t connection_orientation_top;
+    uint16_t connection_orientation_bot;
 } __attribute__((packed));
 
 #ifdef __cplusplus
