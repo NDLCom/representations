@@ -3,6 +3,14 @@
 
 #include "Representation.h"
 
+//ctrl-Byte bit shift (in struct SingleEFuseBoardData)
+#define NDL_CTRL_BIT_STATE		0	//fuse on/off
+#define NDL_CTRL_BIT_DEFAULT		1	//default on/off
+#define NDL_CTRL_BIT_BLOWN		3	//fuse blown yes/no
+#define NDL_CTRL_BIT_VGOOD		4	//voltage good yes/no
+#define NDL_CTRL_BIT_RESPOND		6	//efuse responds with packet
+#define NDL_CTRL_BIT_SET_PARAMS		7	//set new parameter
+
 struct SingleEFuseBoardData
 {
     struct Representation mBase;
