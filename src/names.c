@@ -45,6 +45,8 @@ static const struct RepresentationsNamesEntry representations[] =
     {29, "RegisterValueResponse"},
     {30, "RegisterDescriptionQuery"},
     {31, "RegisterDescriptionResponse"},
+    {32, "RegisterMaskWrite"},
+
 
     {33, "ClockInfo"},
 
