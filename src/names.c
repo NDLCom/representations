@@ -95,7 +95,9 @@ static const struct RepresentationsNamesEntry representations[] =
 
     {110, "RepresentationsSherpaSequenceCommand"},
     {111, "RepresentationsSherpaRobotStatus"},
-    {112, "SingleEFuseBoardData"},
+
+    //EFuseBoardData used for both, Single- and MultiEfuse
+    {112, "EFuseBoardData"},
 
     // SeeGrip uses this id to denote frame packages... (means 0x81)
     {129, "CAM_TCM8230MD"},

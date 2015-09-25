@@ -117,6 +117,20 @@ struct RegisterDescriptionResponse
      *  "name=Bla,desc=Other value."  */
 } __attribute__((packed));
 
+/**
+ * sent from the gui to the device to set, clear or toggle bits, specified in their
+ * corresponding mask
+ */
+struct RegisterMaskWrite
+{
+    struct Representation mBase;
+    RepresentationsRegisterId mRegisterId;
+    uint8_t mType;
+    RepresentationsRegisterValue mBitClear; //specified bits will be cleared
+    RepresentationsRegisterValue mBitSet; //specified bits will be set
+    RepresentationsRegisterValue mBitToggle; //specified bits will be toggled
+} __attribute__((packed));
+
 
 #ifdef __cplusplus
 namespace representations
@@ -126,6 +140,7 @@ namespace representations
     struct RegisterValueResponse : public ::RegisterValueResponse {} __attribute__((packed));
     struct RegisterDescriptionQuery : public ::RegisterDescriptionQuery {} __attribute__((packed));
     struct RegisterDescriptionResponse : public ::RegisterDescriptionResponse {} __attribute__((packed));
+    struct RegisterMaskWrite : public ::RegisterMaskWrite {} __attribute__((packed));
 } //of namespace
 #endif
 
