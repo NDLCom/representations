@@ -121,7 +121,7 @@ struct RegisterDescriptionResponse
  * sent from the gui to the device to set, clear or toggle bits, specified in their
  * corresponding mask
  */
-struct RegisterMaskWrite
+struct RegisterValueMaskedWrite
 {
     struct Representation mBase;
     RepresentationsRegisterId mRegisterId;
@@ -140,7 +140,7 @@ namespace representations
     struct RegisterValueResponse : public ::RegisterValueResponse {} __attribute__((packed));
     struct RegisterDescriptionQuery : public ::RegisterDescriptionQuery {} __attribute__((packed));
     struct RegisterDescriptionResponse : public ::RegisterDescriptionResponse {} __attribute__((packed));
-    struct RegisterMaskWrite : public ::RegisterMaskWrite {} __attribute__((packed));
+    struct RegisterValueMaskedWrite : public ::RegisterValueMaskedWrite {} __attribute__((packed));
 } //of namespace
 #endif
 
