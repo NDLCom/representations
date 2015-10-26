@@ -9,22 +9,20 @@
 
 #include "Representation.h"
 
-struct ModulelektronikLipoTelemetry {
+struct RepresentationsLipoTelemetry {
     struct Representation mBase;
 
     /*cell voltages in mV */
-    uint16_t cells[12];
+    uint16_t cells_volatage_mv[12];
     
-	float SOC;
-	float akku_current;
-
-
+    uint32_t state_of_charge_mAh; // SOC
+    uint32_t accu_current_mA;
 } __attribute__((packed));
 
 #ifdef __cplusplus
 namespace representations {
 class LipoTelemetry
-    : public ::LipoTelemetry {
+    : public ::RepresentationsLipoTelemetry {
 } __attribute__((packed));
 }
 #endif /*__cplusplus*/
