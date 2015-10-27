@@ -9,7 +9,7 @@
 #define EFUSE_STATUS_ERROR	2
 #define EFUSE_STATUS_VGOOD	3
 
-struct EFuseBoardData
+struct RepresentationsEFuseBoardData
 {
     struct Representation mBase;
     uint8_t channel;	  ///< Channelnumber
@@ -22,7 +22,7 @@ struct EFuseBoardData
 #ifdef __cplusplus
 namespace representations
 {
-    struct EFuseBoardData : public ::EFuseBoardData {} __attribute__((packed));
+    struct EFuseBoardData : public ::RepresentationsEFuseBoardData {} __attribute__((packed));
 } //of namespace
 #endif
 
