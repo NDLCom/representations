@@ -24,38 +24,37 @@ struct RepresentationsPing
     /**
      * @brief this decides which type of ping-packet is here
      *
-     * - on receiving a REPRESENTATIONS_PING_REQUEST, the node should response by a 
-     *   REPRESENTATIONS_PING_REPLY, with his local clockvalue copied into mCurrentTimeCounter. the
-     *   response should be as immediately as possible... also, he should copy the value of mPaketId
-     *   into the generated response
-     *
-     * - on receiving a REPRESENTATIONS_PING_REPLY, the node may do what he wants. usually this
-     *   means interpreting the reply.
-     *
-     * - on receiving a REPRESENTATIONS_PING_SETTIME, the client should change his local clock
-     *   value, according to mCurrentTimeCounter. it should also reponse as usual, with his local
-     *   clock-value (in fact the one he just set). and copy the value of mPaketId into the
-     *   response
+     * - on receiving a REPRESENTATIONS_PING_REQUEST, the node should response
+     *   by a REPRESENTATIONS_PING_REPLY, with his local clockvalue copied into
+     *   mCurrentTimeCounter. the response should be as immediately as
+     *   possible... also, he should copy the value of mPaketId into the
+     *   generated response
+     * - on receiving a REPRESENTATIONS_PING_REPLY, the node may do what he
+     *   wants. usually this means interpreting the reply.
+     * - on receiving a REPRESENTATIONS_PING_SETTIME, the client should change
+     *   his local clock value, according to mCurrentTimeCounter. it should
+     *   also reponse as usual, with his local clock-value (in fact the one he
+     *   just set). and copy the value of mPaketId into the response
      */
     uint8_t mType;
-    /**
-     * @brief the real valuable "payload" of the Ping packet
+    /** @brief the real valuable "payload" of the Ping packet
      *
      * - in a REPLY, this value contains the then valid local timeCounter
      * - in a REQUEST, this value may be ignored
      * - in a SETTIME, this value should be copied into the local timecounter
      */
     uint64_t mCurrentTimeCounter;
-    /**
-     * @brief this should be "unique" for one request/reply combination
+    /** @brief this should be "unique" for one request/reply combination
      *
-     * so when generating a PingReply, the client should copy the mPaketId from the received request
+     * so when generating a PingReply, the client should copy the mPaketId from
+     * the received request
      *
-     * when sending a ping request to a client, the host may create some unique number by
-     * itself. since it's not used by the client, this value could also be ignored in theory.
+     * when sending a ping request to a client, the host may create some unique
+     * number by itself. since it's not used by the client, this value could
+     * also be ignored in theory.
      *
-     * this is only used to distinguish between different pings in case of multiple responses. just
-     * to be sure.
+     * this is only used to distinguish between different pings in case of
+     * multiple responses. just to be sure.
      */
     uint16_t mPaketId;
 } __attribute__((packed));
