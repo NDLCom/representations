@@ -16,11 +16,11 @@ struct CPMBTelemetry {
     uint8_t switch_input_a_batt_state;
     uint8_t switch_input_b_ps_state;
     uint8_t switch_input_c_cmmb_state;
+    uint8_t switch_output_a_load_state;
     uint8_t switch_output_b_load_state;
-    uint8_t switch_output_c_load_state;
 
     uint8_t switch_opt_relais_a_state;
-    uint8_t switch_opt_relais_c_state;
+    uint8_t switch_opt_relais_b_state;
     uint8_t switch_schuetz_a_state;
     uint8_t switch_schuetz_b_state;
     uint8_t switch_schuetz_c_state;
