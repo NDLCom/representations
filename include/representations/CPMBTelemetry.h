@@ -25,6 +25,9 @@ struct CPMBTelemetry {
     uint8_t switch_schuetz_b_state;
     uint8_t switch_schuetz_c_state;
 
+    uint8_t input_enable_sw_a_state;
+    uint8_t input_enable_sw_b_state;
+
     float current_input_a_batt_ampere;
     float current_input_b_ps_ampere;
     float current_input_c_cmmb_ampere;
