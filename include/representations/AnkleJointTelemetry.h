@@ -9,24 +9,24 @@
 struct AnkleJointTelemetry
 {
     uint16_t state;
-    uint8_t error;
-    uint8_t warning;
 
-    int16_t pitch; // y
-    int16_t roll;  // x
-    int16_t yaw;   // z
+    // absolute positions (ic-haus)
+    int16_t pitch;
+    int16_t roll;
+    int16_t yaw;
 
     int32_t position[2];
     int32_t speed[2];
     int16_t pwm[2];
-    uint16_t motorCurrent[2];
+    int16_t motorCurrent[2]; // mA
 
     uint16_t voltage;    // mV
     uint16_t current;    // mA
-    int16_t temperature; // °C (8.8 fixed float)
+    int16_t temperature; // °C (9.7 fixed float)
 
     // debug
     int32_t desiredPosition[2];
+    int16_t unused;
 } __attribute__((packed));
 
 /**
