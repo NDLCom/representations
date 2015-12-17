@@ -15,8 +15,9 @@ struct RepresentationsLipoTelemetry {
     /*cell voltages in mV */
     uint16_t cells_volatage_mv[12];
     
-    uint32_t state_of_charge_mAh; // SOC
-    uint32_t accu_current_mA;
+    int32_t state_of_charge_mAh; // SOC
+    int32_t accu_current_mA;
+    int32_t accu_deci_temp;
 } __attribute__((packed));
 
 #ifdef __cplusplus
