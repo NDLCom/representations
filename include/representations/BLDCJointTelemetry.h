@@ -16,7 +16,7 @@ struct BLDCJointTelemetry
     int16_t pwm;
 
     uint16_t voltage;    // mV
-    int16_t current;    // mA
+    int16_t current;     // mA
     int16_t temperature; // °C (9.7 fixed float)
 
     // debug
