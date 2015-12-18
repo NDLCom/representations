@@ -3,18 +3,30 @@
 
 #include "Representation.h"
 
-struct JointRawReadResponse
+struct JointRawReadResponseHeader
 {
     struct Representation mBase;
     uint16_t address;
     uint8_t length;
-    char data[256-1-8-2-1 -1];
 } __attribute__((packed));
 
+struct JointRawReadResponse
+{
+    struct JointRawReadResponseHeader header;
+    char data[255-sizeof(struct JointRawReadResponseHeader)];
+} __attribute__((packed));
+
+
+enum JointRawReadAddressingTypes {
+    BYTE,
+    VARIABLE
+};
+    
 #ifdef __cplusplus
 namespace representations
 {
     struct JointRawReadResponse: public ::JointRawReadResponse {} __attribute__((packed));
+    struct JointRawReadResponseHeader: public ::JointRawReadResponseHeader {} __attribute__((packed));
 } //of namespace
 #endif
 
