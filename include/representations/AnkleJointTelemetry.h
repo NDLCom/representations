@@ -15,7 +15,7 @@ struct AnkleJointTelemetry
     int16_t roll;
     int16_t yaw;
 
-    int32_t position[2];
+    int16_t position[2];
     int32_t speed[2];
     int16_t pwm[2];
     int16_t motorCurrent[2]; // mA
@@ -25,8 +25,8 @@ struct AnkleJointTelemetry
     int16_t temperature; // °C (9.7 fixed float)
 
     // debug
-    int32_t desiredPosition[2];
-    int16_t unused;
+    int16_t desiredPosition[2];
+    int16_t unused[5];
 } __attribute__((packed));
 
 /**
