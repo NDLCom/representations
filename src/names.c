@@ -48,6 +48,7 @@ static const struct RepresentationsNamesEntry representations[] =
 
     {33, "ClockInfo"},
 
+    {36, "CPMBTelemetry"},
     {37, "ModulelektronikTelemetry"},
     {38, "RepresentationsDebugPlotQuaternion"},
     {39, "RepresentationsDebugPlotVector"},
@@ -81,7 +82,7 @@ static const struct RepresentationsNamesEntry representations[] =
 
     {72, "JointRawReadRequest"},
     {73, "JointRawWrite"},
-    {74, "JointRawReadResponse"},
+    {74, "JointRawReadResponseHeader"},
     
     // actuator messages
     {81, "SpinePose"},
