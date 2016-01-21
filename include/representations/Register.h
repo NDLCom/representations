@@ -29,12 +29,6 @@ enum RepresentationsRegisterType {
 typedef uint16_t RepresentationsRegisterId;
 
 /**
- * special reserved values
- */
-#define REPRESENTATIONS_REGISTER_DYNAMIC_ID (RepresentationsRegisterId)(-1)
-#define REPRESENTATIONS_REGISTER_INVALID_ID (RepresentationsRegisterId)(-2)
-
-/**
  * this "union" is used to transparently transmit different sized types inisde
  * the same binary message
  *

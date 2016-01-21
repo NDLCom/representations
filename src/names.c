@@ -50,6 +50,7 @@ static const struct RepresentationsNamesEntry representations[] =
 
     {33, "ClockInfo"},
 
+    {36, "CPMBTelemetry"},
     {37, "ModulelektronikTelemetry"},
     {38, "RepresentationsDebugPlotQuaternion"},
     {39, "RepresentationsDebugPlotVector"},
@@ -83,7 +84,7 @@ static const struct RepresentationsNamesEntry representations[] =
 
     {72, "JointRawReadRequest"},
     {73, "JointRawWrite"},
-    {74, "JointRawReadResponse"},
+    {74, "JointRawReadResponseHeader"},
     
     // actuator messages
     {81, "SpinePose"},
@@ -97,9 +98,8 @@ static const struct RepresentationsNamesEntry representations[] =
 
     {110, "RepresentationsSherpaSequenceCommand"},
     {111, "RepresentationsSherpaRobotStatus"},
-
-    //EFuseBoardData used for both, Single- and MultiEfuse
     {112, "RepresentationsEFuseBoardData"},
+    {113, "RepresentationsLipoTelemetry"},
 
     // SeeGrip uses this id to denote frame packages... (means 0x81)
     {129, "CAM_TCM8230MD"},
