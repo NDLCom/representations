@@ -29,7 +29,7 @@ struct RepresentationsPiezoSensor
 #ifdef __cplusplus
 namespace representations
 {
-    class RepresentationsPiezoSensor : public ::RepresentationsPiezoSensor {} __attribute__((packed));
+    struct RepresentationsPiezoSensor : public ::RepresentationsPiezoSensor {} __attribute__((packed));
 };
 #endif/*__cplusplus*/
 

@@ -63,7 +63,7 @@ struct RepresentationsPing
 #ifdef __cplusplus
 namespace representations
 {
-    class Ping : public ::RepresentationsPing {} __attribute__((packed));
+    struct Ping : public ::RepresentationsPing {} __attribute__((packed));
 }
 #endif/*__cplusplus*/
 

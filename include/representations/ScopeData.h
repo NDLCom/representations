@@ -19,7 +19,7 @@ struct ScopeData
 #ifdef __cplusplus
 namespace representations
 {
-    class ScopeData: public ::ScopeData {} __attribute__((packed));
+    struct ScopeData: public ::ScopeData {} __attribute__((packed));
 };
 #endif
 
