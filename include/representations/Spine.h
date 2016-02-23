@@ -60,8 +60,8 @@ struct SpineState
 #ifdef __cplusplus
 namespace representations
 {
-    class SpineState: public ::SpineState {} __attribute__((packed));
-    class SpinePose: public ::SpinePose {} __attribute__((packed));
+    struct SpineState: public ::SpineState {} __attribute__((packed));
+    struct SpinePose: public ::SpinePose {} __attribute__((packed));
 };
 #endif
 

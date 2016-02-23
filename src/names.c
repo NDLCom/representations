@@ -45,6 +45,8 @@ static const struct RepresentationsNamesEntry representations[] =
     {29, "RegisterValueResponse"},
     {30, "RegisterDescriptionQuery"},
     {31, "RegisterDescriptionResponse"},
+    {32, "RegisterValueMaskedWrite"},
+
 
     {33, "ClockInfo"},
 
@@ -96,7 +98,7 @@ static const struct RepresentationsNamesEntry representations[] =
 
     {110, "RepresentationsSherpaSequenceCommand"},
     {111, "RepresentationsSherpaRobotStatus"},
-    {112, "SingleEFuseBoardData"},
+    {112, "RepresentationsEFuseBoardData"},
     {113, "RepresentationsLipoTelemetry"},
 
     // SeeGrip uses this id to denote frame packages... (means 0x81)

@@ -50,8 +50,8 @@ struct SensorArrayCalibration
 #ifdef __cplusplus
 namespace representations
 {
-    class SensorArrayCalibration: public ::SensorArrayCalibration {} __attribute__((packed));
-    class SensorArrayMatrix: public ::SensorArrayMatrix {} __attribute__((packed));
+    struct SensorArrayCalibration: public ::SensorArrayCalibration {} __attribute__((packed));
+    struct SensorArrayMatrix: public ::SensorArrayMatrix {} __attribute__((packed));
 };
 #endif
 

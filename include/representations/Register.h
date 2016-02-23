@@ -29,12 +29,6 @@ enum RepresentationsRegisterType {
 typedef uint16_t RepresentationsRegisterId;
 
 /**
- * special reserved values
- */
-#define REPRESENTATIONS_REGISTER_DYNAMIC_ID (RepresentationsRegisterId)(-1)
-#define REPRESENTATIONS_REGISTER_INVALID_ID (RepresentationsRegisterId)(-2)
-
-/**
  * this "union" is used to transparently transmit different sized types inisde
  * the same binary message
  *
@@ -117,6 +111,20 @@ struct RegisterDescriptionResponse
      *  "name=Bla,desc=Other value."  */
 } __attribute__((packed));
 
+/**
+ * sent from the gui to the device to set, clear or toggle bits, specified in their
+ * corresponding mask
+ */
+struct RegisterValueMaskedWrite
+{
+    struct Representation mBase;
+    RepresentationsRegisterId mRegisterId;
+    uint8_t mType;
+    RepresentationsRegisterValue mBitClear; //specified bits will be cleared
+    RepresentationsRegisterValue mBitSet; //specified bits will be set
+    RepresentationsRegisterValue mBitToggle; //specified bits will be toggled
+} __attribute__((packed));
+
 
 #ifdef __cplusplus
 namespace representations
@@ -126,6 +134,7 @@ namespace representations
     struct RegisterValueResponse : public ::RegisterValueResponse {} __attribute__((packed));
     struct RegisterDescriptionQuery : public ::RegisterDescriptionQuery {} __attribute__((packed));
     struct RegisterDescriptionResponse : public ::RegisterDescriptionResponse {} __attribute__((packed));
+    struct RegisterValueMaskedWrite : public ::RegisterValueMaskedWrite {} __attribute__((packed));
 } //of namespace
 #endif
 
