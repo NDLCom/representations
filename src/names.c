@@ -36,7 +36,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {20, "DistanceSI1120"},
     {21, "ForceTorque"},
     {22, "SupportPolygon"},
-
+    {23, "ForceTorqueInt"},
     {24, "Temperature"},
     {25, "MaxTemperature"},
 
