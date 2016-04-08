@@ -35,7 +35,7 @@ const char* representationsNamesGetRepresentationName(RepresentationId id);
 const uint8_t* representationsAccessExtractId(const void* data, size_t len);
 
 #ifdef __cplusplus
-}; //of extern "C"
+} //of extern "C"
 #endif
 
 #ifdef __cplusplus

@@ -19,6 +19,23 @@ struct ForceTorque
     float torqueZ;
 } __attribute__((packed));
 
+/**
+ * forces and torques as 16 signed integer, in milli-Newton and
+ * milli-Newton-meter.
+ *
+ * TODO: write about the range of values possible...
+ */
+struct ForceTorqueInt
+{
+    struct Representation mBase;
+    int32_t forceX_mN;
+    int32_t forceY_mN;
+    int32_t forceZ_mN;
+    int32_t torqueX_mNm;
+    int32_t torqueY_mNm;
+    int32_t torqueZ_mNm;
+} __attribute__((packed));
+
 struct ForceTorqueOverall
 {
     /**
@@ -52,6 +69,7 @@ struct ForceTorqueOverall
 namespace representations
 {
     struct ForceTorque : public ::ForceTorque {} __attribute__((packed));
+    struct ForceTorqueInt : public ::ForceTorqueInt {} __attribute__((packed));
     struct ForceTorqueOverall : public ::ForceTorqueOverall {} __attribute__((packed));
 
 } //of namespace
