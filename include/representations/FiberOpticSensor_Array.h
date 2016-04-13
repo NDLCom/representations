@@ -33,7 +33,7 @@ struct RepresentationsFiberOpticSensor
 #ifdef __cplusplus
 namespace representations
 {
-    class RepresentationsFiberOpticSensor : public ::RepresentationsFiberOpticSensor {} __attribute__((packed));
+    struct RepresentationsFiberOpticSensor : public ::RepresentationsFiberOpticSensor {} __attribute__((packed));
 };
 #endif/*__cplusplus*/
 

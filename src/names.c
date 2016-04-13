@@ -36,7 +36,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {20, "DistanceSI1120"},
     {21, "ForceTorque"},
     {22, "SupportPolygon"},
-
+    {23, "ForceTorqueInt"},
     {24, "Temperature"},
     {25, "MaxTemperature"},
 
@@ -45,6 +45,8 @@ static const struct RepresentationsNamesEntry representations[] =
     {29, "RegisterValueResponse"},
     {30, "RegisterDescriptionQuery"},
     {31, "RegisterDescriptionResponse"},
+    {32, "RegisterValueMaskedWrite"},
+
 
     {33, "ClockInfo"},
 
@@ -82,7 +84,7 @@ static const struct RepresentationsNamesEntry representations[] =
 
     {72, "JointRawReadRequest"},
     {73, "JointRawWrite"},
-    {74, "JointRawReadResponse"},
+    {74, "JointRawReadResponseHeader"},
     
     // actuator messages
     {81, "SpinePose"},
@@ -96,7 +98,7 @@ static const struct RepresentationsNamesEntry representations[] =
 
     {110, "RepresentationsSherpaSequenceCommand"},
     {111, "RepresentationsSherpaRobotStatus"},
-    {112, "SingleEFuseBoardData"},
+    {112, "RepresentationsEFuseBoardData"},
     {113, "RepresentationsLipoTelemetry"},
 
     // SeeGrip uses this id to denote frame packages... (means 0x81)

@@ -22,7 +22,7 @@ struct RepresentationsLipoTelemetry {
 
 #ifdef __cplusplus
 namespace representations {
-class LipoTelemetry
+struct LipoTelemetry
     : public ::RepresentationsLipoTelemetry {
 } __attribute__((packed));
 }

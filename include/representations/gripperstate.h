@@ -28,7 +28,7 @@ struct RepresentationsGripperState
 #ifdef __cplusplus
 namespace representations
 {
-    class RepresentationsGripperState : public ::RepresentationsGripperState {} __attribute__((packed));
+    struct RepresentationsGripperState : public ::RepresentationsGripperState {} __attribute__((packed));
 };
 #endif/*__cplusplus*/
 

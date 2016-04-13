@@ -48,7 +48,7 @@ struct CPMBTelemetry {
 
 #ifdef __cplusplus
 namespace representations {
-class CPMBTelemetry
+struct CPMBTelemetry
     : public ::CPMBTelemetry {
 } __attribute__((packed));
 }

@@ -52,7 +52,7 @@ struct ModulelektronikTelemetry {
 
 #ifdef __cplusplus
 namespace representations {
-class ModulelektronikTelemetry
+struct ModulelektronikTelemetry
     : public ::ModulelektronikTelemetry {
 } __attribute__((packed));
 }
