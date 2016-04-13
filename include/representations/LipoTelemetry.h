@@ -13,7 +13,7 @@ struct RepresentationsLipoTelemetry {
     struct Representation mBase;
 
     /*cell voltages in mV */
-    uint16_t cells_volatage_mv[12];
+    int16_t cells_volatage_mv[12];
     
     int32_t state_of_charge_mAh; // SOC
     int32_t accu_current_mA;

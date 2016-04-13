@@ -45,6 +45,9 @@ struct ModulelektronikTelemetry {
 
     uint16_t connection_orientation_top;
     uint16_t connection_orientation_bot;
+
+    uint8_t neighbor_top;
+    uint8_t neighbor_bottom;
 } __attribute__((packed));
 
 #ifdef __cplusplus
