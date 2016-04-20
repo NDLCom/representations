@@ -95,6 +95,7 @@ static const struct RepresentationsNamesEntry representations[] =
     {103, "AnkleJointTelemetryMessage"},
     {104, "SpineJointTelemetryMessage"},
     {105, "HeadJointTelemetryMessage"},
+    {106, "MantisGripperTelemetryMessage"},
 
     {110, "RepresentationsSherpaSequenceCommand"},
     {111, "RepresentationsSherpaRobotStatus"},
