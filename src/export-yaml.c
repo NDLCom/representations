@@ -21,6 +21,7 @@ int main(int argc, char *argv[]) {
             printf("      mId: %i\n", (int)id);
             printf("      sizeof: %i\n", representationsGetSize(id));
             printf("      dynamicSize: %s\n", representationsNamesIsDynamicSized(id)?"true":"false");
+            printf("      header: %s\n", representationsNamesGetHeader(id));
         }
     }
     return 0;

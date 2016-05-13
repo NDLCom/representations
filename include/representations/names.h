@@ -28,6 +28,8 @@ const char* representationsNamesGetRepresentationName(RepresentationId id);
 
 int representationsNamesIsDynamicSized(RepresentationId id);
 
+const char* representationsNamesGetHeader(RepresentationId id);
+
 /**
  * \relates representations::Names
  * interpret a given raw-memory to extract the representation id from it. allows "automatic" c-style
@@ -61,6 +63,11 @@ namespace representations
         static int isDynamicSized(RepresentationId id)
         {
             return representationsNamesIsDynamicSized(id);
+        }
+
+        static const char* representationsNamesGetRepresenationsHeader(RepresentationId id)
+        {
+            return representationsNamesGetHeader(id);
         }
     };
 

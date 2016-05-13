@@ -19,6 +19,10 @@ struct RepresentationsNamesEntry {
      * the "sizeof(ItsStruct)". messages can never contain less data.
      */
     int dynamicSize;
+    /**
+     *
+     */
+    const char* headerfile;
 };
 
 #define DYNAMIC_SIZE 1
@@ -29,115 +33,113 @@ struct RepresentationsNamesEntry {
  */
 static const struct RepresentationsNamesEntry representations[] =
 {
-    {0, "###ERROR###", STATIC_SIZE},
+    {0, "###ERROR###", STATIC_SIZE, NULL},
 
     // add your class name here (and increment id):
     // --------------------------------------------
 
     // first IDs are reserved for special commands
-    {1, "RESET", STATIC_SIZE},  // reset the device
-    {2, "STOP", STATIC_SIZE},   // stop the device (e.g. motion and sending of data) and
+    {1, "RESET", STATIC_SIZE, "Commands.h"},  // reset the device
+    {2, "STOP", STATIC_SIZE, "Commands.h"},   // stop the device (e.g. motion and sending of data) and
                    // ignore all commands until the RESUME command is received
-    {3, "RESUME", STATIC_SIZE}, // resume processing - new(!) commands will now be
+    {3, "RESUME", STATIC_SIZE, "Commands.h"}, // resume processing - new(!) commands will now be
                    // processed again (no old buffered commands !)
 
-    {11, "Acceleration", STATIC_SIZE},
+    {11, "Acceleration", STATIC_SIZE, "Acceleration.h"},
 
-    {13, "RepresentationsCurrentPhase", STATIC_SIZE},
-    {14, "SensorArrayMatrix", STATIC_SIZE},
-    {15, "SensorArrayCalibration", STATIC_SIZE},
-    {16, "ScopeData", STATIC_SIZE},
-    {17, "FootAngles", STATIC_SIZE},
+    {13, "RepresentationsCurrentPhase", STATIC_SIZE, "WalkingState.h"},
+    {14, "SensorArrayMatrix", STATIC_SIZE, "SensorArray.h"},
+    {15, "SensorArrayCalibration", STATIC_SIZE, "SensorArray.h"},
+    {16, "ScopeData", STATIC_SIZE, "ScopeData.h"},
+    {17, "FootAngles", STATIC_SIZE, "FootAngles.h"},
 
-    {19, "DebugMessage", DYNAMIC_SIZE},
-    {20, "DistanceSI1120", STATIC_SIZE},
-    {21, "ForceTorque", STATIC_SIZE},
-    {22, "SupportPolygon", STATIC_SIZE},
-    {23, "ForceTorqueInt", STATIC_SIZE},
-    {24, "Temperature", STATIC_SIZE},
-    {25, "MaxTemperature", STATIC_SIZE},
+    {19, "DebugMessage", DYNAMIC_SIZE, "DebugMessage.h"},
+    {20, "DistanceSI1120", STATIC_SIZE, "DistanceSI1120.h"},
+    {21, "ForceTorque", STATIC_SIZE, "ForceTorque.h"},
+    {22, "SupportPolygon", STATIC_SIZE, "SupportPolygon.h"},
+    {23, "ForceTorqueInt", STATIC_SIZE, "ForceTorque.h"},
+    {24, "Temperature", STATIC_SIZE, "Temperature.h"},
+    {25, "MaxTemperature", STATIC_SIZE, "Temperature.h"},
 
-    {27, "RegisterValueQuery", STATIC_SIZE},
-    {28, "RegisterValueWrite", STATIC_SIZE},
-    {29, "RegisterValueResponse", STATIC_SIZE},
-    {30, "RegisterDescriptionQuery", STATIC_SIZE},
-    {31, "RegisterDescriptionResponse", DYNAMIC_SIZE},
-    {32, "RegisterValueMaskedWrite", STATIC_SIZE},
+    {27, "RegisterValueQuery", STATIC_SIZE, "Register.h"},
+    {28, "RegisterValueWrite", STATIC_SIZE, "Register.h"},
+    {29, "RegisterValueResponse", STATIC_SIZE, "Register.h"},
+    {30, "RegisterDescriptionQuery", STATIC_SIZE, "Register.h"},
+    {31, "RegisterDescriptionResponse", DYNAMIC_SIZE, "Register.h"},
+    {32, "RegisterValueMaskedWrite", STATIC_SIZE, "Register.h"},
 
 
-    {33, "ClockInfo", STATIC_SIZE},
+    {33, "ClockInfo", STATIC_SIZE, "ClockInfo.h"},
 
-    {36, "CPMBTelemetry", STATIC_SIZE},
-    {37, "ModulelektronikTelemetry", STATIC_SIZE},
-    {38, "RepresentationsDebugPlotQuaternion", STATIC_SIZE},
-    {39, "RepresentationsDebugPlotVector", STATIC_SIZE},
-    {40, "RepresentationsLegPosition", STATIC_SIZE},
-    {41, "RepresentationsPing", STATIC_SIZE},
-    {42, "RepresentationsWalkingSpeed", STATIC_SIZE},
-    {43, "RepresentationsJoystickInput", STATIC_SIZE},
-    {44, "RelayBoardCommands", STATIC_SIZE},
-    {45, "RelayBoardTelemetry", STATIC_SIZE},
-    {46, "IMUDataMessage", STATIC_SIZE},
-    {47, "RepresentationsWalkingState", STATIC_SIZE},
-    {48, "RepresentationsMarsSpine", STATIC_SIZE},
-    {49, "RepresentationsSequenceCommand", STATIC_SIZE},
-    {50, "RepresentationsGlobalSupportPolygon", STATIC_SIZE},
-    {51, "RepresentationsRobotStatus", STATIC_SIZE},
-    {52, "RepresentationsJointTemperature", STATIC_SIZE},
-    {53, "RepresentationsMotorCurrent", STATIC_SIZE},
-    {54, "RepresentationsMotorSpeed", STATIC_SIZE},
-    {55, "RepresentationsMotorPWM", STATIC_SIZE},
-    {56, "ForceTorqueOverall", STATIC_SIZE},
-    {57, "RepresentationsDebugPlot", STATIC_SIZE},
-    {58, "JointPoseRequested", STATIC_SIZE},
-    {59, "JointPoseMeasured", STATIC_SIZE},
-    {60, "RobotPoseRequest", STATIC_SIZE},
-    {61, "RobotPoseMeasured", STATIC_SIZE},
-    {62, "MotorPositionsDesired", STATIC_SIZE},
-    {63, "MotorPositionsMeasured", STATIC_SIZE},
+    {36, "CPMBTelemetry", STATIC_SIZE, "CPMBTelemetry.h"},
+    {37, "ModulelektronikTelemetry", STATIC_SIZE, "ModulelektronikTelemetry.h"},
+    {38, "RepresentationsDebugPlotQuaternion", STATIC_SIZE, "DebugPlotQuaternion.h"},
+    {39, "RepresentationsDebugPlotVector", STATIC_SIZE, "DebugPlotVector.h"},
+    {40, "RepresentationsLegPosition", STATIC_SIZE, "LegPosition.h"},
+    {41, "RepresentationsPing", STATIC_SIZE, "Ping.h"},
+    {42, "RepresentationsWalkingSpeed", STATIC_SIZE, "WalkingSpeed.h"},
+    {43, "RepresentationsJoystickInput", STATIC_SIZE, "JoystickInput.h"},
+    {44, "RelayBoardCommands", STATIC_SIZE, "RelayBoard.h"},
+    {45, "RelayBoardTelemetry", STATIC_SIZE, "RelayBoard.h"},
+    {46, "IMUDataMessage", STATIC_SIZE, "ImuData.h"},
+    {47, "RepresentationsWalkingState", STATIC_SIZE, "WalkingState.h"},
+    {48, "RepresentationsMarsSpine", STATIC_SIZE, "MarsSpine.h"},
+    {49, "RepresentationsSequenceCommand", STATIC_SIZE, "SequenceCommand.h" },
+    {50, "RepresentationsGlobalSupportPolygon", STATIC_SIZE, "GlobalSupportPolygon.h"},
+    {51, "RepresentationsRobotStatus", STATIC_SIZE, "RobotStatus.h"},
+    {52, "RepresentationsJointTemperature", STATIC_SIZE, "JointTemperature.h"},
+    {53, "RepresentationsMotorCurrent", STATIC_SIZE, "MotorCurrent.h"},
+    {54, "RepresentationsMotorSpeed", STATIC_SIZE, "MotorSpeed.h"},
+    {55, "RepresentationsMotorPWM", STATIC_SIZE, "MotorPWM.h"},
+    {56, "ForceTorqueOverall", STATIC_SIZE, "ForceTorque.h"},
+    {57, "RepresentationsDebugPlot", STATIC_SIZE, "DebugPlot.h"},
+    {58, "JointPoseRequested", STATIC_SIZE, "JointPose.h"},
+    {59, "JointPoseMeasured", STATIC_SIZE, "JointPose.h"},
+    {60, "RobotPoseRequest", STATIC_SIZE, "RobotPose.h"},
+    {61, "RobotPoseMeasured", STATIC_SIZE, "RobotPose.h"},
+    {62, "MotorPositionsDesired", STATIC_SIZE, "MotorPositions.h"},
+    {63, "MotorPositionsMeasured", STATIC_SIZE, "MotorPositions.h"},
 
-    {70, "IspCommand", STATIC_SIZE},
-    {71, "IspData", STATIC_SIZE},
+    {70, "IspCommand", STATIC_SIZE, "Isp.h"},
+    {71, "IspData", STATIC_SIZE, "Isp.h"},
 
-    {72, "JointRawReadRequest", DYNAMIC_SIZE},
-    {73, "JointRawWrite", STATIC_SIZE},
-    {74, "JointRawReadResponseHeader", STATIC_SIZE},
+    {72, "JointRawReadRequest", DYNAMIC_SIZE, "JointRawReadRequest.h"},
+    {73, "JointRawWrite", STATIC_SIZE, "JointRawWrite.h"},
+    {74, "JointRawReadResponseHeader", STATIC_SIZE, "JointRawReadResponse.h"},
     
     // actuator messages
-    {81, "SpinePose", STATIC_SIZE},
-    {82, "SpineState", STATIC_SIZE},
+    {81, "SpinePose", STATIC_SIZE, "Spine.h"},
+    {82, "SpineState", STATIC_SIZE, "Spine.h"},
 
     // continue actuator messages
-    {102, "BLDCJointTelemetryMessage", STATIC_SIZE},
-    {103, "AnkleJointTelemetryMessage", STATIC_SIZE},
-    {104, "SpineJointTelemetryMessage", STATIC_SIZE},
-    {105, "HeadJointTelemetryMessage", STATIC_SIZE},
+    {102, "BLDCJointTelemetryMessage", STATIC_SIZE, "BLDCJointTelemetry.h"},
+    {103, "AnkleJointTelemetryMessage", STATIC_SIZE, "AnkleJointTelemetry.h"},
+    {104, "SpineJointTelemetryMessage", STATIC_SIZE, "SpineJointTelemetry.h"},
+    {105, "HeadJointTelemetryMessage", STATIC_SIZE, "HeadJointTelemetry.h"},
 
-    {110, "RepresentationsSherpaSequenceCommand", STATIC_SIZE},
-    {111, "RepresentationsSherpaRobotStatus", STATIC_SIZE},
-    {112, "RepresentationsEFuseBoardData", STATIC_SIZE},
-    {113, "RepresentationsLipoTelemetry", STATIC_SIZE},
+    {112, "RepresentationsEFuseBoardData", STATIC_SIZE, "EFuseBoardData.h"},
+    {113, "RepresentationsLipoTelemetry", STATIC_SIZE, "LipoTelemetry.h"},
 
     // SeeGrip uses this id to denote frame packages... (means 0x81)
-    {129, "CAM_TCM8230MD", STATIC_SIZE},
-    {130, "SheetMetalMessage", STATIC_SIZE},
-    {131, "RepresentationsPUState", STATIC_SIZE},
-    {132, "RepresentationsGripperState", STATIC_SIZE},
-    {133, "RepresentationsValveControl", STATIC_SIZE},
-    {134, "RepresentationsSensorCoordinates", STATIC_SIZE},
-    {135, "RepresentationsSensorConfigData", STATIC_SIZE},
-    {136, "RepresentationsRequestSensorCoordinates", STATIC_SIZE},
-    {137, "RepresentationsRequestSensorConfigData", STATIC_SIZE},
-    {138, "RepresentationsFiberOpticSensor", STATIC_SIZE},
-    {139, "RepresentationsGripperAngles", STATIC_SIZE},
-    {140, "RepresentationsPiezoSensor", STATIC_SIZE},
-    {141, "RepresentationsGripperConfiguration", STATIC_SIZE},
+    {129, "CAM_TCM8230MD", STATIC_SIZE, "cam_tcm8230md.h"},
+    {130, "SheetMetalMessage", STATIC_SIZE, "sheet_metal_message.h"},
+    {131, "RepresentationsPUState", STATIC_SIZE, "pustate.h"},
+    {132, "RepresentationsGripperState", STATIC_SIZE, "gripperstate.h"},
+    /* {133, "RepresentationsValveControl", STATIC_SIZE, "N/A"}, */
+    {134, "RepresentationsSensorCoordinates", STATIC_SIZE, "SensorCoordinates.h"},
+    {135, "RepresentationsSensorConfigData", STATIC_SIZE, "SensorConfigData.h"},
+    {136, "RepresentationsRequestSensorCoordinates", STATIC_SIZE, "RequestSensorCoordinates.h"},
+    {137, "RepresentationsRequestSensorConfigData", STATIC_SIZE, "RequestSensorConfigData.h"},
+    {138, "RepresentationsFiberOpticSensor", STATIC_SIZE, "FiberOpticSensor_Array.h"},
+    {139, "RepresentationsGripperAngles", STATIC_SIZE, "GripperAngles.h"},
+    {140, "RepresentationsPiezoSensor", STATIC_SIZE, "PiezoSensor_Array.h"},
+    {141, "RepresentationsGripperConfiguration", STATIC_SIZE, "GripperConfiguration.h"},
     
-    {202, "ForwardDynamicsMessage", STATIC_SIZE},
-    {203, "BackwardDynamicsMessage", STATIC_SIZE},
+    {202, "ForwardDynamicsMessage", STATIC_SIZE, "ForwardDynamicsMessage.h"},
+    {203, "BackwardDynamicsMessage", STATIC_SIZE, "BackwardDynamicsMessage.h"},
     
     // end-of-list
-    {0,0,0}
+    {0,0,0,0}
 };
 
 
@@ -183,6 +185,19 @@ static int representationsNamesRepresentationIsDynamicSized(RepresentationId id,
     return -1;
 }
 
+static const char* representationsNamesRepresentationGetHeader(RepresentationId id, const struct RepresentationsNamesEntry* i)
+{
+    while(i->name)
+    {
+        if (id == i->id)
+        {
+            return i->headerfile;
+        }
+        ++i;
+    }
+    return NULL;
+}
+
 
 const char* representationsNamesGetRepresentationName(RepresentationId id)
 {
@@ -197,6 +212,11 @@ RepresentationId representationsNamesGetRepresentationId(const char* name)
 int representationsNamesIsDynamicSized(RepresentationId id)
 {
     return representationsNamesRepresentationIsDynamicSized(id, representations);
+}
+
+const char * representationsNamesGetHeader(RepresentationId id)
+{
+    return representationsNamesRepresentationGetHeader(id, representations);
 }
 
 /* returns the actual pointer to the mId from the memory region where we think a representations packet is */
