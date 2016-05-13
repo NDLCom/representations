@@ -12,7 +12,7 @@ struct RepresentationsNamesEntry {
  */
 static const struct RepresentationsNamesEntry representations[] =
 {
-    {0, "ERROR"},
+    {0, "###ERROR###"},
 
     // add your class name here (and increment id):
     // --------------------------------------------
