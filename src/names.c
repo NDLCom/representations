@@ -112,7 +112,6 @@ static const struct RepresentationsNamesEntry representations[] =
     {139, "RepresentationsGripperAngles"},
     {140, "RepresentationsPiezoSensor"},
     {141, "RepresentationsGripperConfiguration"},
-    {150, "RepresentationsCapioMotor"},
     
     {202, "ForwardDynamicsMessage"},
     {203, "BackwardDynamicsMessage"},
