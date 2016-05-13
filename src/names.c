@@ -89,7 +89,7 @@ static const struct RepresentationsNamesEntry representations[] =
     // actuator messages
     {81, "SpinePose"},
     {82, "SpineState"},
-    //{91, "HeadMotionCommand"},
+
     // continue actuator messages
     {102, "BLDCJointTelemetryMessage"},
     {103, "AnkleJointTelemetryMessage"},
@@ -104,7 +104,6 @@ static const struct RepresentationsNamesEntry representations[] =
     {130, "SheetMetalMessage"},
     {131, "RepresentationsPUState"},
     {132, "RepresentationsGripperState"},
-    {133, "RepresentationsValveControl"},
     {134, "RepresentationsSensorCoordinates"},
     {135, "RepresentationsSensorConfigData"},
     {136, "RepresentationsRequestSensorCoordinates"},
