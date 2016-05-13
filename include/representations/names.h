@@ -26,6 +26,7 @@ RepresentationId representationsNamesGetRepresentationId(const char* name);
  */
 const char* representationsNamesGetRepresentationName(RepresentationId id);
 
+int representationsNamesIsDynamicSized(RepresentationId id);
 
 /**
  * \relates representations::Names
@@ -55,6 +56,11 @@ namespace representations
         static const char* getRepresentationName(RepresentationId id)
         {
             return representationsNamesGetRepresentationName(id);
+        }
+
+        static int isDynamicSized(RepresentationId id)
+        {
+            return representationsNamesIsDynamicSized(id);
         }
     };
 

@@ -170,6 +170,20 @@ static RepresentationId representationsNamesGetId(const char* name, const struct
 }
 
 
+static int representationsNamesRepresentationIsDynamicSized(RepresentationId id, const struct RepresentationsNamesEntry* i)
+{
+    while(i->name)
+    {
+        if (id == i->id)
+        {
+            return i->dynamicSize;
+        }
+        ++i;
+    }
+    return -1;
+}
+
+
 const char* representationsNamesGetRepresentationName(RepresentationId id)
 {
     return representationsNamesGetName(id, representations);
@@ -178,6 +192,11 @@ const char* representationsNamesGetRepresentationName(RepresentationId id)
 RepresentationId representationsNamesGetRepresentationId(const char* name)
 {
     return representationsNamesGetId(name, representations);
+}
+
+int representationsNamesIsDynamicSized(RepresentationId id)
+{
+    return representationsNamesRepresentationIsDynamicSized(id, representations);
 }
 
 /* returns the actual pointer to the mId from the memory region where we think a representations packet is */
