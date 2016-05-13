@@ -79,7 +79,7 @@ struct RepresentationsValveControl
 #ifdef __cplusplus
 namespace representations
 {
-    struct RepresentationsValveControl : public ::RepresentationsValveControl {} __attribute__((packed));
+    struct ValveControl : public ::RepresentationsValveControl {} __attribute__((packed));
 };
 #endif/*__cplusplus*/
 

@@ -28,7 +28,7 @@ struct RepresentationsGripperAngles
 #ifdef __cplusplus
 namespace representations
 {
-    struct RepresentationsGripperAngles: public ::RepresentationsGripperAngles {} __attribute__((packed));
+    struct GripperAngles: public ::RepresentationsGripperAngles {} __attribute__((packed));
 } //of namespace
 #endif
 
