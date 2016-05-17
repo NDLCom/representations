@@ -18,10 +18,10 @@ int main(int argc, char *argv[]) {
         const char *name = representationsNamesGetRepresentationName(id);
         if (name) {
             printf("    - name: %s\n", name);
-            printf("      mId: %i\n", (int)id);
-            printf("      sizeof: %i\n", representationsGetSize(id));
-            printf("      dynamicSize: %s\n", representationsNamesIsDynamicSized(id)?"true":"false");
-            printf("      header: %s\n", representationsNamesGetHeader(id));
+            printf("      id: %i\n", (int)id);
+            printf("      packetSize: %i\n", representationsGetSize(id));
+            printf("      extendedPacketSize: %s\n", representationsNamesIsDynamicSized(id) ? "true" : "false");
+            printf("      headerFile: %s\n", representationsNamesGetHeader(id));
         }
     }
     return 0;
