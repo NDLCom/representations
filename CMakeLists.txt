@@ -99,6 +99,37 @@ set_directory_properties(PROPERTIES
     ADDITIONAL_MAKE_CLEAN_FILES ${GENERATED_GETSIZE}
     )
 
+# nice yaml-export for ndlcom_qt: only in native case...
+if(NOT CMAKE_CROSSCOMPILING)
+    # ...a database is created
+    set(REPRESENTATIONS_YAML
+        ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.yaml)
+    # by this custom generator program, which can also be used to output the
+    # yaml on the fly, instead of using the installed version
+    add_executable(${PROJECT_NAME}-export-yaml
+        src/export-yaml.c
+        )
+    # linking representations
+    target_link_libraries(${PROJECT_NAME}-export-yaml
+        ${PROJECT_NAME}
+        )
+    # to create the yaml
+    add_custom_command(OUTPUT ${REPRESENTATIONS_YAML}
+        COMMAND ${PROJECT_NAME}-export-yaml > ${REPRESENTATIONS_YAML}
+        DEPENDS ${PROJECT_NAME}-export-yaml
+        )
+    # always generate the yaml
+    add_custom_target(${PROJECT_NAME}-generate-yaml ALL
+        DEPENDS ${REPRESENTATIONS_YAML}
+        )
+    # and install the database as well
+    install(FILES ${REPRESENTATIONS_YAML}
+        DESTINATION share/${PROJECT_NAME}/yaml)
+    install(TARGETS ${PROJECT_NAME}-export-yaml
+        RUNTIME DESTINATION bin
+        )
+endif(NOT CMAKE_CROSSCOMPILING)
+
 # declaring the install directives: which file is installed where
 install(TARGETS ${PROJECT_NAME}
     ARCHIVE DESTINATION lib
