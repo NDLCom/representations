@@ -46,7 +46,7 @@ struct RepresentationsSensorConfigData
 #ifdef __cplusplus
 namespace representations
 {
-    struct RepresentationsSensorConfigData: public :: RepresentationsSensorConfigData {} __attribute__((packed));
+    struct SensorConfigData: public :: RepresentationsSensorConfigData {} __attribute__((packed));
 } //of namespace
 #endif
 

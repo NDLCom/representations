@@ -23,7 +23,7 @@ struct RepresentationsRequestSensorCoordinates
 #ifdef __cplusplus
 namespace representations
 {
-    struct RepresentationsRequestSensorCoordinates: public ::RepresentationsRequestSensorCoordinates {} __attribute__((packed));
+    struct RequestSensorCoordinates: public ::RepresentationsRequestSensorCoordinates {} __attribute__((packed));
 } //of namespace
 #endif
 
