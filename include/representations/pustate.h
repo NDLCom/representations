@@ -52,7 +52,7 @@ struct RepresentationsPUState
 #ifdef __cplusplus
 namespace representations
 {
-    struct RepresentationsPUState : public ::RepresentationsPUState {} __attribute__((packed));
+    struct PUState : public ::RepresentationsPUState {} __attribute__((packed));
 };
 #endif/*__cplusplus*/
 
