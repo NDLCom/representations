@@ -33,13 +33,13 @@ struct CPMBTelemetry {
     float current_input_c_cmmb_ampere;
     float current_ext_battary_ampere;
 
-    float voltage_input_a_batt_volt;
+    float voltage_input_a_batt1_volt;
     float voltage_input_b_ps_volt;
-    float voltage_input_c_cmmb_volt;
+    float voltage_input_c_batt2_volt;
     float voltage_output_a_load_volt;
     float voltage_output_b_load_volt;
     float voltage_power_bus_volt;
-    float voltage_cmmb_supply_volt;
+    float voltage_cpmb_supply_volt;
 	
     float temp_switches;
 
