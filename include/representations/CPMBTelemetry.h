@@ -42,7 +42,9 @@ struct CPMBTelemetry {
     float voltage_cpmb_supply_volt;
 	
     float temp_switches;
-
+    uint8_t ENABLE_BATT1_CHARGING;
+    uint8_t ENABLE_BATT2_CHARGING;
+    uint8_t CPMB_ERROR;
 
 } __attribute__((packed));
 
