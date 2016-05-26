@@ -21,6 +21,8 @@ struct RepresentationsLipoTelemetry {
     uint8_t accu_cell_count;
     uint8_t lipo_error;
     uint32_t operating_seconds_meter;
+    uint8_t charging_state;
+
 } __attribute__((packed));
 
 #ifdef __cplusplus
