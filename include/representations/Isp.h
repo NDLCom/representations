@@ -4,8 +4,8 @@
 #include "Representation.h"
 
 /* ATTENTION: CHANGING THIS WILL BREAK FPGA-CODE */
-#define ISP_CMD_UPLOAD      0
-#define ISP_CMD_DOWNLOAD    1
+#define ISP_CMD_UPLOAD      0 // host to device
+#define ISP_CMD_DOWNLOAD    1 // device to host
 #define ISP_CMD_EXECUTE     2
 #define ISP_CMD_ACK         3
 #define ISP_CMD_ABORT       4
