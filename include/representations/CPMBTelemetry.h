@@ -44,6 +44,7 @@ struct CPMBTelemetry {
     float temp_switches;
     uint8_t ENABLE_BATT1_CHARGING;
     uint8_t ENABLE_BATT2_CHARGING;
+    uint8_t ENABLE_AUTO_CHARGING;
     uint8_t CPMB_ERROR;
 
 } __attribute__((packed));
