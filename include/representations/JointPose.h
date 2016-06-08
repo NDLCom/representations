@@ -46,7 +46,19 @@ struct JointPoseMeasured
         float toeRight;    // ic-haus
     } legs[4];
 
-    // we have no measured spine pose yet
+    struct {
+        float translation[3];
+        float pitch;
+        float roll;
+        float yaw;
+    } spine;
+
+    struct {
+        float translation[3];
+        float pitch;
+        float roll;
+        float yaw;
+    } head;
 
 } __attribute__((packed));
 
