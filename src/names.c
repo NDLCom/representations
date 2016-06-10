@@ -70,7 +70,7 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
 
 
     {33, "ClockInfo", FIXED_PACKET_SIZE, "ClockInfo.h"},
-
+    
     {36, "CPMBTelemetry", FIXED_PACKET_SIZE, "CPMBTelemetry.h"},
     {37, "ModulelektronikTelemetry", FIXED_PACKET_SIZE, "ModulelektronikTelemetry.h"},
     {38, "RepresentationsDebugPlotQuaternion", FIXED_PACKET_SIZE, "DebugPlotQuaternion.h"},
@@ -117,6 +117,7 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
     {104, "SpineJointTelemetryMessage", FIXED_PACKET_SIZE, "SpineJointTelemetry.h"},
     {105, "HeadJointTelemetryMessage", FIXED_PACKET_SIZE, "HeadJointTelemetry.h"},
     {106, "CmmbTelemetry", FIXED_PACKET_SIZE, "CmmbTelemetry.h"},
+    {107, "EMI_X_Telemetry", FIXED_PACKET_SIZE, "EMI_X_Telemetry.h"},
 
     {112, "RepresentationsEFuseBoardData", FIXED_PACKET_SIZE, "EFuseBoardData.h"},
     {113, "RepresentationsLipoTelemetry", FIXED_PACKET_SIZE, "LipoTelemetry.h"},
