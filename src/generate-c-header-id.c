@@ -26,13 +26,22 @@ void outputCppClassWithEnums()
            "    {\n"
            "    public:\n"
            "        enum {\n");
-    int id;
+    const char* name;
+    int id, maxId;
+    // to prevent a trailing comma at the end of the list: find out maximum id
+    // first
     for (id = 1; id < 256; ++id)
     {
-        const char* name;
         if (name = representationsNamesGetRepresentationName(id))
         {
-            printf("            %s = %d,\n", name, id);
+            maxId = id;
+        }
+    }
+    for (id = 1; id < 256; ++id)
+    {
+        if (name = representationsNamesGetRepresentationName(id))
+        {
+            printf("            %s = %d%s\n", name, id, (id == maxId ? "" : ","));
         }
     }
     printf("        };\n"

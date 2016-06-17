@@ -21,7 +21,7 @@ struct RepresentationsRequestSensorConfigData
 #ifdef __cplusplus
 namespace representations
 {
-    struct RepresentationsRequestSensorConfigData: public :: RepresentationsRequestSensorConfigData {} __attribute__((packed));
+    struct RequestSensorConfigData: public :: RepresentationsRequestSensorConfigData {} __attribute__((packed));
 } //of namespace
 #endif
 
