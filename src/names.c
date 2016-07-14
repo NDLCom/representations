@@ -116,8 +116,10 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
     {103, "AnkleJointTelemetryMessage", FIXED_PACKET_SIZE, "AnkleJointTelemetry.h"},
     {104, "SpineJointTelemetryMessage", FIXED_PACKET_SIZE, "SpineJointTelemetry.h"},
     {105, "HeadJointTelemetryMessage", FIXED_PACKET_SIZE, "HeadJointTelemetry.h"},
-    {106, "CmmbTelemetry", FIXED_PACKET_SIZE, "CmmbTelemetry.h"},
-    {107, "EMI_X_Telemetry", FIXED_PACKET_SIZE, "EMI_X_Telemetry.h"},
+    {106, "MantisGripperTelemetryMessage", FIXED_PACKET_SIZE, "MantisGripperTelemetry.h"},
+
+    {110, "CmmbTelemetry", FIXED_PACKET_SIZE, "CmmbTelemetry.h"},     // changed id from 106 to 110 (TS)
+    {111, "EMI_X_Telemetry", FIXED_PACKET_SIZE, "EMI_X_Telemetry.h"}, // changed id from 107 to 111 (TS)
 
     {112, "RepresentationsEFuseBoardData", FIXED_PACKET_SIZE, "EFuseBoardData.h"},
     {113, "RepresentationsLipoTelemetry", FIXED_PACKET_SIZE, "LipoTelemetry.h"},
