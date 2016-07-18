@@ -21,7 +21,6 @@ struct EMI_Common_Telemetry
     uint8_t MODUL_ERROR;
     int8_t SHOVEL_STATE;
     int8_t FEET_STATE;
-
     uint8_t AUTOMATIC_MODE;
     uint8_t POWERDOWN;
     int16_t TEMPERATURE;
