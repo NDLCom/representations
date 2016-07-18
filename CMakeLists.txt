@@ -122,6 +122,10 @@ if(NOT CMAKE_CROSSCOMPILING)
     add_custom_target(${PROJECT_NAME}-generate-yaml ALL
         DEPENDS ${REPRESENTATIONS_YAML}
         )
+    # but make it cleanable
+    set_directory_properties(PROPERTIES
+        ADDITIONAL_MAKE_CLEAN_FILES ${REPRESENTATIONS_YAML}
+        )
     # and install the database as well
     install(FILES ${REPRESENTATIONS_YAML}
         DESTINATION share/${PROJECT_NAME}/yaml)

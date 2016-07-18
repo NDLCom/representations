@@ -5,9 +5,10 @@
 
 struct RepresentationsRobotStatusJoint
 {
+    uint8_t telemetryAvailable;
     uint16_t state;
-    uint8_t error;
-    uint8_t warning;
+    /* uint8_t error; */
+    /* uint8_t warning; */
 } __attribute__((packed));
 
 struct RepresentationsRobotStatus

@@ -3,6 +3,14 @@
 
 #include "Representation.h"
 
+/**
+ * wishlist:
+ * - force+torque abs vector (peter, fpga in mantis gripper würden sich freuen)
+ * - sensor if field (tom koller, will drei sensoren der microdms simultan auslesen
+ *
+ * additional 2*4+1=9 bytes per packet...
+ */
+
 struct ForceTorque
 {
     /**
