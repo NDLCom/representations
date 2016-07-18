@@ -10,12 +10,18 @@ struct EMI_Common_Telemetry
     struct Representation mBase;
     uint8_t MODUL_MODE;
     uint8_t NUMBER_OF_EMI;
-    uint8_t SWITCH_CONTROL;
+    uint16_t SWITCH_CONTROL;
+    uint16_t SWITCH_STATUS;
     float MAX_CURRENT_ACCU;
-    int8_t MPU6050_STATE;
+    int8_t CAMERA_ANGLE_REF;
+    int8_t LED_BRIGHTNESS_REF;
+    int8_t CAMERA_ANGLE;
+    int8_t LED_BRIGHTNESS;
     int8_t LTC680313_STATE;
     uint8_t MODUL_ERROR;
-    int8_t EXT_STEPER_STATE;
+    int8_t SHOVEL_STATE;
+    int8_t FEET_STATE;
+
     uint8_t AUTOMATIC_MODE;
     uint8_t POWERDOWN;
     int16_t TEMPERATURE;
