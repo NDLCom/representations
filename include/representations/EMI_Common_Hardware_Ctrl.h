@@ -17,7 +17,6 @@ struct EMI_Common_Telemetry
     int8_t LED_BRIGHTNESS_REF;
     int8_t CAMERA_ANGLE;
     int8_t LED_BRIGHTNESS;
-    int8_t LTC680313_STATE;
     uint8_t MODUL_ERROR;
     int8_t SHOVEL_STATE;
     int8_t FEET_STATE;
