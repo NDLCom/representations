@@ -26,7 +26,7 @@ struct EMI_Common_Telemetry
     uint16_t INTERNAL_SUPPLY_VOLTAGE;
     uint16_t INTERNAL_SUPPLY_CURRENT;
     float TEST_SLIDER;
-    uint8_t TEST_BUTTON
+    uint8_t TEST_BUTTON;
     
 } __attribute__((packed));
 
