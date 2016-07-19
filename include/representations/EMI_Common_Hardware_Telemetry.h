@@ -12,7 +12,7 @@ struct EMICommonHardwareTelemetry
     uint8_t number_of_emi;
     uint16_t switch_control;
     uint16_t switch_status;
-    float max_current_battery;
+    int16_t max_current_battery;
     int8_t camera_angle_ref;
     int8_t led_brightness_ref;
     int8_t camera_angle;
@@ -25,8 +25,8 @@ struct EMICommonHardwareTelemetry
     int16_t temperature;
     uint16_t internal_supply_voltage;
     uint16_t internal_supply_current;
-    float test_slider;
-    uint8_t test_button;
+    uint16_t internal_powerbus_voltage;
+
     
 } __attribute__((packed));
 
