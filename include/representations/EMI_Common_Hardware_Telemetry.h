@@ -33,7 +33,7 @@ struct EMICommonHardwareTelemetry
 #ifdef __cplusplus
 namespace representations
 {
-    struct EMI_Common_Telemetry : public ::EMICommonHardwareTelemetry {} __attribute__((packed));
+    struct EMICommonHardwareTelemetry : public ::EMICommonHardwareTelemetry {} __attribute__((packed));
 } //of namespace
 #endif
 
