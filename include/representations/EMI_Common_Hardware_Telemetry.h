@@ -26,6 +26,8 @@ struct EMICommonHardwareTelemetry
     uint16_t internal_supply_voltage;
     uint16_t internal_supply_current;
     uint16_t internal_powerbus_voltage;
+    uint16_t internal_int_motor_current;
+
 
     
 } __attribute__((packed));
