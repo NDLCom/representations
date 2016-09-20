@@ -19,7 +19,7 @@ struct EMI_X_Telemetry {
     uint8_t interface_status;
     uint8_t interface_error;
     int8_t interface_type;
-    int16_t connected_neigbor_id;
+    int16_t connected_neighbor_id;
     int16_t interface_orientation;
     int8_t percent_motor_position;
     int8_t percent_high_power_led;
