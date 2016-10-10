@@ -62,7 +62,7 @@ namespace representations
 {
     struct SpineState: public ::SpineState {} __attribute__((packed));
     struct SpinePose: public ::SpinePose {} __attribute__((packed));
-};
+}
 #endif
 
 #endif
