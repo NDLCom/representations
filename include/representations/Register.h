@@ -35,19 +35,21 @@ typedef uint16_t RepresentationsRegisterId;
  * NOTE: this is slightly inefficient, as the message has the same size for
  * "uint8_t" and "double" types.
  */
-typedef union
-{
-    uint8_t uint8;
-    int8_t int8;
-    uint16_t uint16;
-    int16_t int16;
-    uint32_t uint32;
-    int32_t int32;
-    float singleFloat;
-    double doubleFloat;
-    uint64_t uint64;
-    int64_t int64;
-} RepresentationsRegisterValue;
+typedef struct {
+    uint8_t type;
+    union {
+        uint8_t uint8;
+        int8_t int8;
+        uint16_t uint16;
+        int16_t int16;
+        uint32_t uint32;
+        int32_t int32;
+        float singleFloat;
+        double doubleFloat;
+        uint64_t uint64;
+        int64_t int64;
+    } as;
+} __attribute__((packed)) RepresentationsRegisterValue;
 
 #ifdef __cplusplus
 namespace representations
@@ -74,7 +76,6 @@ struct RegisterValueWrite
 {
     struct Representation mBase;
     RepresentationsRegisterId mRegisterId;
-    uint8_t mType;
     RepresentationsRegisterValue mValue;
 } __attribute__((packed));
 
@@ -85,7 +86,6 @@ struct RegisterValueResponse
 {
     struct Representation mBase;
     RepresentationsRegisterId mRegisterId;
-    uint8_t mType;
     RepresentationsRegisterValue mValue;
 } __attribute__((packed));
 
