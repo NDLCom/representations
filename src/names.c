@@ -140,6 +140,7 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
     {139, "RepresentationsGripperAngles", FIXED_PACKET_SIZE, "GripperAngles.h"},
     {140, "RepresentationsPiezoSensor", FIXED_PACKET_SIZE, "PiezoSensor_Array.h"},
     {141, "RepresentationsGripperConfiguration", FIXED_PACKET_SIZE, "GripperConfiguration.h"},
+    {150, "RepresentationsCapioMotor", FIXED_PACKET_SIZE, "CapioMotor.h"},
     
     {202, "ForwardDynamicsMessage", FIXED_PACKET_SIZE, "ForwardDynamicsMessage.h"},
     {203, "BackwardDynamicsMessage", FIXED_PACKET_SIZE, "BackwardDynamicsMessage.h"},
