@@ -2,7 +2,6 @@
 #define _LIB_REPRESENTATIONS_REGISTER_H
 
 #include "Representation.h"
-#include "inttypes.h"
 
 // enum for the register types
 // ATTENTION: Don't change these values, because they are also used
