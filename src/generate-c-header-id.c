@@ -9,7 +9,7 @@ void outputDefineRepresentationId()
     for (id = 1; id < 256; ++id)
     {
         const char* name;
-        if (name = representationsNamesGetRepresentationName(id))
+        if ((name = representationsNamesGetRepresentationName(id)))
         {
             printf("#define %s%s 0x%02x\n",
                    "REPRESENTATIONS_REPRESENTATION_ID_", name, id);
@@ -32,14 +32,14 @@ void outputCppClassWithEnums()
     // first
     for (id = 1; id < 256; ++id)
     {
-        if (name = representationsNamesGetRepresentationName(id))
+        if ((name = representationsNamesGetRepresentationName(id)))
         {
             maxId = id;
         }
     }
     for (id = 1; id < 256; ++id)
     {
-        if (name = representationsNamesGetRepresentationName(id))
+        if ((name = representationsNamesGetRepresentationName(id)))
         {
             printf("            %s = %d%s\n", name, id, (id == maxId ? "" : ","));
         }

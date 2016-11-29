@@ -30,7 +30,7 @@ void outputFunctionRepresentationsGetSize(const char*(queryFkt)(RepresentationId
     for (id = 4; id < 255; ++id)
     {
         const char* name;
-        if (name = queryFkt(id))
+        if ((name = queryFkt(id)))
         {
             printf("    case 0x%02x:\n"
 		   "        return sizeof(struct %s);\n",

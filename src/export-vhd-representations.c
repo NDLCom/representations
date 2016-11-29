@@ -18,7 +18,7 @@ void outputConstantsList(const char* title, const char* prefix, const char*(quer
     for (id = 1; id < 255; ++id)
     {
         const char* name;
-        if (name = queryFkt(id))
+        if ((name = queryFkt(id)))
         {
             printf("    constant %s%-30s : std_logic_vector(7 downto 0)"
                    " := x\"%02x\";\n", prefix, name, id);
