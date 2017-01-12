@@ -33,8 +33,7 @@ typedef uint8_t RepresentationsRoutingInterfaceId;
  * For the "self entry", eg which interface to use to reach _its_own_ deviceId
  * the "unknown" values is also to be used.
  */
-#define REPRESENTATIONS_ROUTINGTABLE_UNKNOWN_DESTINATION                       \
-    (RepresentationsRoutingInterfaceId - 1)
+#define REPRESENTATIONS_ROUTINGTABLE_UNKNOWN_DESTINATION (RepresentationsRoutingInterfaceId - 1)
 
 /**
  * @brief A packet to transmit the local routing table of a device
