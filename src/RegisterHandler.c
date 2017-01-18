@@ -1,0 +1,111 @@
+#include "representations/RepresentationSupport.h"
+#include "representations/RegisterHandler.h"
+#include "representations/RegisterTypes.h"
+
+#include "representations/id.h"
+
+#include <string.h> // strlen+memcpy
+
+void registerDescriptionQueryHandler(void *context,
+                                     const struct NDLComHeader *header,
+                                     const void *payload, const void *origin) {
+
+    const struct RepresentationConfig *config =
+        (const struct RepresentationConfig *)context;
+    const struct RegisterDescriptionQuery *query =
+        (const struct RegisterDescriptionQuery *)payload;
+    struct RegisterDescriptionResponse response;
+
+    const char *desc = NULL;
+
+    response.mRegisterId = query->mRegisterId;
+
+    struct RegisterInformation *info =
+        registerInfoForId(&config->storage, query->mRegisterId);
+
+    /* ignore queries for invalid register-ids */
+    if (info == NULL) {
+        return;
+    }
+
+    desc = info->props->description;
+
+    size_t txtLen = strlen(desc);
+    size_t dataLen = (sizeof(response) + sizeof(char) * txtLen);
+    uint8_t dataToSend[NDLCOM_MAX_PAYLOAD_SIZE];
+    memcpy(dataToSend, &response, sizeof(response));
+    memcpy(dataToSend + sizeof(response), desc, sizeof(char) * txtLen);
+
+    representationSend(
+        config, REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionResponse,
+        header->mSenderId, dataToSend, dataLen);
+}
+
+void registerValueQueryHandler(void *context, const struct NDLComHeader *header,
+                               const void *payload, const void *origin) {
+
+    struct RepresentationConfig *config =
+        (struct RepresentationConfig *)context;
+    const struct RegisterValueQuery *query =
+        (const struct RegisterValueQuery *)payload;
+    struct RegisterValueResponse response;
+
+    const struct RegisterInformation *info =
+        registerInfoForId(&config->storage, query->mRegisterId);
+
+    response.mRegisterId = query->mRegisterId;
+
+    if (info == NULL) {
+        /* there is no register for this id, set the type to "error". note that
+         * we will send a package nevertheless! */
+        response.mValue.type = REPRESENTATIONS_REGISTER_ERROR;
+    } else {
+
+        response.mValue.type = info->props->type;
+
+        /* execute callback if one was given */
+        if (info->callbackBeforeRead) {
+            info->callbackBeforeRead(config, info);
+        }
+
+        registerWriteToUnionFromVoid(&response.mValue,
+                                     info->address);
+    }
+
+    /* we have to respond an error-message, even for lookup failures */
+    representationSend(config,
+                       REPRESENTATIONS_REPRESENTATION_ID_RegisterValueResponse,
+                       header->mSenderId, &response, sizeof(response));
+}
+
+void registerValueWriteHandler(void *context, const struct NDLComHeader *header,
+                               const void *payload, const void *origin) {
+
+    struct RepresentationConfig *config =
+        (struct RepresentationConfig *)context;
+    const struct RegisterValueWrite *write =
+        (const struct RegisterValueWrite *)payload;
+    /* lookup info from database */
+    struct RegisterInformation *info =
+        registerInfoForId(&config->storage, write->mRegisterId);
+    /*
+     * hrmpf... ignore writes to invalid ids or types. some kind of error
+     * message would be helpfull...
+     */
+    if (info == NULL) {
+        return;
+    }
+    if (write->mValue.type != info->props->type) {
+        return;
+    }
+    if (info->props->mem_type == REPRESENTATIONS_REGISTER_RO) {
+        return;
+    }
+    /* copy the value */
+    registerWriteToVoidFromUnion(info->address, &write->mValue);
+    /* call the callback */
+    if (info->callbackAfterWrite) {
+        info->callbackAfterWrite(config, info);
+    }
+    /* no message has to be sent at all */
+}

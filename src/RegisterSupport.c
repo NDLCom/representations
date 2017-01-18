@@ -1,0 +1,106 @@
+#include "representations/RegisterSupport.h"
+#include "representations/RepresentationSupport.h"
+#include "representations/RegisterTypes.h"
+
+/* package-type ids for generating the responses */
+#include "representations/id.h"
+
+#include <string.h>
+
+/* look up the info-struct for a given Id */
+struct RegisterInformation *
+registerInfoForId(const struct RegisterStorage *storage,
+                  const RepresentationsRegisterId id) {
+    struct RegisterInformation *it;
+    list_for_each_entry(it, &storage->registerList, list) {
+        if (it->actualRegisterId == id) {
+            return it;
+        }
+    }
+    return NULL;
+}
+
+RepresentationsRegisterId
+registerIdForInfo(const struct RegisterStorage *storage,
+                  const struct RegisterInformation *info) {
+    struct RegisterInformation *it;
+    list_for_each_entry(it, &storage->registerList, list) {
+        if (it == info) {
+            return it->actualRegisterId;
+        }
+    }
+    return REPRESENTATIONS_REGISTER_INVALID_ID;
+}
+
+void registerConvertPointerToInfo(const void *from,
+                                  struct RegisterInformation *to) {
+    memcpy(to->address, from, registerTypeToSize(to->props->type));
+}
+
+void registerConvertInfoToPointer(const struct RegisterInformation *from,
+                                  void *to) {
+    memcpy(to, from->address, registerTypeToSize(from->props->type));
+}
+
+void registerStorageInit(struct RegisterStorage *storage,
+                         const RepresentationsRegisterId firstDynamicReg) {
+
+    /*
+     * when adding dynamic registers we have to increase the actual id for each
+     */
+    storage->mostRecentDynamicRegisterId = firstDynamicReg;
+    INIT_LIST_HEAD(&storage->registerList);
+}
+
+RepresentationsRegisterId
+registerStorageAdd(struct RegisterStorage *storage,
+                   struct RegisterInformation *entry) {
+
+    RepresentationsRegisterId registerIdToBeUsed;
+
+    /*
+     * check if someone specified a reserved id for this register when calling
+     * the function meaning "choose registerId yourselfes"
+     *
+     * NOTE: we use a define to '-1' on a variable of type uint16_t, so abuse
+     * one id which would be actually valid...
+     */
+    if (entry->props->intendedRegisterId == REPRESENTATIONS_REGISTER_DYNAMIC_ID) {
+        /* this is for "dynamic registers" which dont need to have the same id
+         * between firmware revisions */
+        registerIdToBeUsed = storage->mostRecentDynamicRegisterId;
+        /* we added a new dynamic register, so increment for the to-be-used
+         * index for the next call
+         *
+         * The last dynamic RegisterId could also be accessed at the tail of
+         * the registerList...
+         */
+        storage->mostRecentDynamicRegisterId++;
+    } else {
+        registerIdToBeUsed = entry->actualRegisterId;
+    }
+
+    /*
+     * check that this id not yet registered
+     *
+     * TODO: what about double-adding dynamic registers?
+     */
+    if (registerInfoForId(storage, registerIdToBeUsed)) {
+        return REPRESENTATIONS_REGISTER_INVALID_ID;
+    }
+
+    /**
+     * as the RegisterInformation only provides a concrete RegisterId in case
+     * of static registers, in the dynamical case we still need to store the
+     * choosen id inside the struct. */
+    entry->actualRegisterId = registerIdToBeUsed;
+
+    /*
+     * put the pointer and the chosen id into the list.
+     * putting it at the end is like building a queue (rather than a stack).
+     * does not matter in our case, we just need to store the unordered
+     * pointer. */
+    list_add_tail(&entry->list, &storage->registerList);
+
+    return registerIdToBeUsed;
+}
