@@ -6,6 +6,22 @@ add_definitions(-fPIC)
 
 include_directories(include)
 
+if(USE_CMAKE_ADD_SUBDIRECTORY)
+    if(NOT TARGET ndlcom)
+        add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../ndlcom ndlcom)
+    endif(NOT TARGET ndlcom)
+
+    SET(ENV{PKG_CONFIG_PATH} ${CMAKE_BINARY_DIR}:$ENV{PKG_CONFIG_PATH})
+endif(USE_CMAKE_ADD_SUBDIRECTORY)
+
+find_package(PkgConfig)
+pkg_check_modules(${PROJECT_NAME}_PKGCONFIG REQUIRED ndlcom)
+
+# add the returned information to compiler and linker, for any target in this CMakeLists
+include_directories(${${PROJECT_NAME}_PKGCONFIG_INCLUDE_DIRS})
+link_directories(${${PROJECT_NAME}_PKGCONFIG_LIBRARY_DIRS})
+add_definitions(${${PROJECT_NAME}_PKGCONFIG_CFLAGS_OTHER})
+
 # how the generated files are is called and placed
 SET(DEFINES_H ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h)
 # how the generated vhdl is called and placed, note the different default location

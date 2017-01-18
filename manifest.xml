@@ -1,6 +1,6 @@
 <package>
     <description brief="representations">
-       iStruct collection of common data structures
+       DFKI collection of common data structures
     </description>
-
+    <depend package="ndlcom/ndlcom"/>
 </package>
