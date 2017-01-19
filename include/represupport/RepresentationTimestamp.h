@@ -1,7 +1,7 @@
 #ifndef REPRESENTATIONTIMESTAMP_H
 #define REPRESENTATIONTIMESTAMP_H
 
-#include "repreSupport/RepresentationSupport.h"
+#include "represupport/RepresentationSupport.h"
 
 #ifdef __cplusplus
 extern "C" {

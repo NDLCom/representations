@@ -1,6 +1,6 @@
-#include "repreSupport/RepresentationConfig.hpp"
+#include "represupport/RepresentationConfig.hpp"
 
-using namespace representations;
+using namespace represupport;
 
 void Config::register_c_Callback(const RepresentationId id,
                                  RepresentationMapperFunction callback,

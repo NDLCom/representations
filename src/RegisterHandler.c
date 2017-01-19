@@ -1,6 +1,6 @@
-#include "representations/RepresentationSupport.h"
-#include "representations/RegisterHandler.h"
-#include "representations/RegisterTypes.h"
+#include "represupport/RegisterHandler.h"
+#include "represupport/RegisterTypes.h"
+#include "represupport/RepresentationSupport.h"
 
 #include "representations/id.h"
 
@@ -63,13 +63,11 @@ void registerValueQueryHandler(void *context, const struct NDLComHeader *header,
 
         response.mValue.type = info->props->type;
 
-        /* execute callback if one was given */
-        if (info->callbackBeforeRead) {
-            info->callbackBeforeRead(config, info);
+        /** not having a read-callback... well, its a pointer, check it */
+        if (info->readCallback) {
+            info->readCallback(&response.mValue, info->address,
+                               info->callbackContext);
         }
-
-        registerWriteToUnionFromVoid(&response.mValue,
-                                     info->address);
     }
 
     /* we have to respond an error-message, even for lookup failures */
@@ -95,17 +93,23 @@ void registerValueWriteHandler(void *context, const struct NDLComHeader *header,
     if (info == NULL) {
         return;
     }
+    /*
+     * be sure that the commanded type matches the known type
+     */
     if (write->mValue.type != info->props->type) {
         return;
     }
+    /*
+     * this flag is kinda superfluous... setting the "writeCallback" to zero
+     * achieves the same
+     */
     if (info->props->mem_type == REPRESENTATIONS_REGISTER_RO) {
         return;
     }
-    /* copy the value */
-    registerWriteToVoidFromUnion(info->address, &write->mValue);
-    /* call the callback */
-    if (info->callbackAfterWrite) {
-        info->callbackAfterWrite(config, info);
+    /* not having a write-callback would mean "read-only" register */
+    if (info->writeCallback) {
+        info->writeCallback(&write->mValue, info->address,
+                            info->callbackContext);
     }
     /* no message has to be sent at all */
 }

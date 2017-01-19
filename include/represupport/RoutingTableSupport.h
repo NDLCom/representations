@@ -3,6 +3,6 @@
 
 #include "representations/RoutingTable.h"
 
-#include "repreSupport/RepresentationSupport.h"
+#include "represupport/RepresentationSupport.h"
 
 #endif /*REPRESENTATIONS_ROUTINGTABLE_SUPPORT_H*/

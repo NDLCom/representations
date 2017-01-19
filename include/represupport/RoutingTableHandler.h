@@ -3,7 +3,7 @@
 
 #include "representations/RoutingTable.h"
 
-#include "repreSupport/RepresentationSupport.h"
+#include "represupport/RepresentationSupport.h"
 
 /**
  * Does only handle routing table requests

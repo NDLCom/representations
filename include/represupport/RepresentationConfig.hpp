@@ -2,9 +2,9 @@
 #define REPRESENTATION_REPRESENTATIONCONFIG_H
 
 #include "ndlcom/InternalHandler.hpp"
-#include "repreSupport/RepresentationSupport.h"
+#include "represupport/RepresentationSupport.h"
 
-namespace representations {
+namespace represupport {
 
 /**
  *
@@ -20,10 +20,12 @@ class Config : public ndlcom::NodeHandlerBase {
 #ifdef __linux
     Config(struct NDLComNode &node)
         : ndlcom::NodeHandlerBase(node, config.handler, "representations") {
-        representationConfigInitDefault(&config);
+        representationConfigInitDefault(&config, 0);
     }
 #endif
-    ~Config() {}
+    ~Config() {
+   // TODO:destroy owned handers
+    }
 
     // this is the default "send" method. dont want this!
     void send(const NDLComId receiverId, const void *payload,
@@ -59,7 +61,7 @@ class Config : public ndlcom::NodeHandlerBase {
                              RepresentationMapperFunction callback,
                              void *context);
 
-  private:
+  public:
     struct RepresentationConfig config;
 };
 

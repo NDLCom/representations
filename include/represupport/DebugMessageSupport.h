@@ -2,7 +2,7 @@
 #define REPRESENTATIONS_MESSAGESUPPORT_H
 
 #include "representations/DebugMessage.h"
-#include "repreSupport/RepresentationSupport.h"
+#include "represupport/RepresentationSupport.h"
 
 /**
  * The following values for the message-level are defined in "DebugMessage.h":

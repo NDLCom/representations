@@ -7,7 +7,11 @@
 
 #include <stddef.h>
 
-/** things we'll need later */
+/**
+ * Things we'll need later
+ *
+ * Implement read-only registers by not setting the writeCallback?
+ */
 enum RepresentationsRegisterMemType {
     REPRESENTATIONS_REGISTER_PROM = 0,
     REPRESENTATIONS_REGISTER_RAM,
@@ -22,86 +26,82 @@ enum RepresentationsRegisterMemType {
 #define REPRESENTATIONS_REGISTER_DYNAMIC_ID (RepresentationsRegisterId)(-1)
 #define REPRESENTATIONS_REGISTER_INVALID_ID (RepresentationsRegisterId)(-2)
 
-
-// forward decl
+/** forward decl */
 struct RepresentationConfig;
-struct RegisterInformation;
 
+/**
+ * @brief Unchangeable properties of a Register
+ *
+ * For static registers this shall be read-only on the language level
+ */
 struct RegisterInformationProps {
     /**
-     * to be set to REPRESENTATIONS_REGISTER_DYNAMIC_ID for dynamic registers, or
-     * the actual static register id
+     * @brief Set to REPRESENTATIONS_REGISTER_DYNAMIC_ID for dynamic registers,
+     *        or the actual static register id
      *
-     * The intended static registerId to use. Set to the special value of
+     * The _intended_ registerId to use. Set to the special value of
      * "REGISTER_DYNAMIC_REGISTER_ID" if a non static ID is intented, so that a
      * suitable one will be chosen and used during the call to
-     * "registerStorageAdd()". Otherwise use an allocated static registerId,
-     * via RobotConfig for example.
+     * "registerStorageAdd()". Otherwise an allocated static registerId is
+     * uses, assigned from the RobotConfig database for example.
      */
     RepresentationsRegisterId intendedRegisterId;
     /**
-     * the value-type. note: this does not hold the full "RegisterValue" union...
+     * Valuetype identifier, @see representations/Register.h
      *
-     * this is also not the correct enum...?
-     */ 
+     * Not storing as full enum to safe some space.
+     */
     uint8_t type;
     /**
-     * Type identifier. @see representations/register.h
+     * Memorytype identifier, @see representations/Register.h
+     *
+     * Might be removed, as readOnly registers can be implemented by not
+     * setting writeCallback.
      */
     uint8_t mem_type;
-    const char* name;
     /**
      * A string describing the register. Keep it not to too long, but
      * informative. Can also be NULL, for no description present.
      */
-    const char* description;
-    /* values? scales? bits? these are not part of the register per se, but... */
-    /* essentially go by the xsd: min? max? default? unit? editor? defaultScale? */
+    const char *description;
 
-    const char* unit;
-    struct list_head scaleList;
-    struct list_head bitList;
-    struct list_head valueList;
-    /* RepresentationsRegisterUnion minValue; */
-    /* RepresentationsRegisterUnion maxValue; */
-    /* RepresentationsRegisterUnion defaultValue; */
-
-};
-
-struct RegisterScale {
-    /* RepresentationsRegisterUnion scaleFactor; */
-    const char* name;
-    const char* unitToScaleInto;
-    struct list_head list;
-};
-
-struct RegisterBit {
-    int bitValue;
-    const char* name;
-    struct list_head list;
-};
-
-struct RegisterValue {
-    /* RepresentationsRegisterUnion valueValue; */
-    const char* name;
-    struct list_head list;
+    /**
+     * values? scales? bits? these are not part of the register per se, but...
+     * essentially go by the xsd: min? max? default? unit? editor?
+     * defaultScale?
+     */
+    // RepresentationsRegisterValue minValue;
+    // RepresentationsRegisterValue maxValue;
+    // RepresentationsRegisterValue defaultValue;
 };
 
 /**
- * Each register can have two callbacks ("beforeRead" and "afterWrite")
+ * @brief Each Register has two callbacks ("read" and "write"), called by the
+ * handler
  *
- * TODO:
- * - additional custom context?
- * - multiple callbacks per register?
- * - provide intended and previous value?
- *
- * @param config The RepresentationConfig from where the triggering register
- *               packet was received
- * @param regInfo pointer to the regInfo which belongs to the respective register
+ * @param value The value contained in the RegisterValueQuery/Write packet
+ * @param variable The memory pointed to by the "address" field
+ * @param context The value stored in "callbackContext"
  */
-typedef void (*RepresentationsRegisterCallback)(
-    struct RepresentationConfig *config,
-    const struct RegisterInformation *regInfo);
+typedef void (*RepresentationsRegisterReadCallback)(
+    RepresentationsRegisterValue *value, const void *variable, void *context);
+typedef void (*RepresentationsRegisterWriteCallback)(
+    const RepresentationsRegisterValue *value, void *variable, void *context);
+
+/**
+ * Reads from the specified "address" into the passed "value"
+ *
+ * Forward decl needed by the macros
+ */
+void defaultReadCallback(RepresentationsRegisterValue *value,
+                         const void *variable, void *context);
+/**
+ * Writes into the specified "address" from the passed "value"
+ *
+ * Forward decl needed by the macros
+ */
+void defaultWriteCallback(const RepresentationsRegisterValue *value,
+                          void *variable, void *context);
 
 /**
  * @brief Structure with information about a _single_ register
@@ -116,14 +116,12 @@ typedef void (*RepresentationsRegisterCallback)(
  * calling "registerStorageAdd()".
  *
  * TODO:
- * - readonly registers?
  * - persistent storage? write-to-flash, read-from-flash?
- * - have more than one callback? would be handy for the after-write callback.
  */
 struct RegisterInformation {
     /**
-     * Address of the backed variable. Having only the address allows to keep
-     * the data possibly anywhere, and not as part of this struct.
+     * Address of a backed variable. Having only the address allows to keep the
+     * data possibly anywhere, and not as part of this struct.
      */
     void *address;
     /**
@@ -132,13 +130,18 @@ struct RegisterInformation {
      * Can be used to actively read a "fresh" value in case the register
      * represents a volatile state.
      */
-    RepresentationsRegisterCallback callbackBeforeRead;
+    RepresentationsRegisterReadCallback readCallback;
     /**
      * Will be called after a RegisterValueWrite has been actually performed.
      *
      * Can be used to reset the value after the write.
      */
-    RepresentationsRegisterCallback callbackAfterWrite;
+    RepresentationsRegisterWriteCallback writeCallback;
+    /**
+     * This context-pointer will be passed into the two callbacks upon
+     * invocation
+     */
+    void *callbackContext;
     /**
      * non-changable properties, possibly generated from da static database
      */
@@ -147,13 +150,13 @@ struct RegisterInformation {
      * The registerId under which this register is known to the outside world.
      *
      * This is value is the same as in "props->intendedRegisterId" for static
-     * registers or will be choosen during "registerStorageAdd" for dynamic
+     * registers or will be choosen in registerStorageAdd() for dynamic
      * registers.
      */
     RepresentationsRegisterId actualRegisterId;
     /**
-     * When a register is added to the RegisterSupport code it is inserted
-     * into a linked-list. problem: no passing of const-pointers anymore.
+     * When a register is added using registerStorageAdd() it will be inserted
+     * into a linked list, which needs an anchor-point
      */
     struct list_head list;
 };
@@ -172,10 +175,11 @@ struct RegisterStorage {
      */
     RepresentationsRegisterId mostRecentDynamicRegisterId;
     /**
-     * Using a linux-kernel-linked list to get rid of compile-time allocated
-     * storage. Unoptimized lookup of a RegisterInformation for a given
-     * RegisterId has similar complexity: Both would need to traverse the
-     * storage to search for a given entry.
+     * Using linked list to get rid of compile-time allocated storage.
+     *
+     * Unoptimized lookup of a RegisterInformation for a given RegisterId has
+     * similar complexity: Both would need to traverse the storage to search
+     * for a given entry.
      */
     struct list_head registerList;
 };
@@ -192,38 +196,34 @@ void registerStorageInit(struct RegisterStorage *storage,
 /**
  * @brief Add new entry into database
  *
- * Ouch. No "const" pointer anymore, as the RegisterInformation will be
- * inserted into the linked-list-of-registers, which is starting in the
- * RegisterStorage.
- *
- * @param storage database to use
- * @param entry entry to add
+ * @param storage Database to use
+ * @param entry Entry to add to linked list of the database
  *
  * @return the actual registerId which was used for the given register, needed
  *         for dynamic registers
  */
-RepresentationsRegisterId
-registerStorageAdd(struct RegisterStorage *storage,
-                   struct RegisterInformation *entry);
+RepresentationsRegisterId registerStorageAdd(struct RegisterStorage *storage,
+                                             struct RegisterInformation *entry);
 
 /**
- * @brief Lookup of the given registerId to return the correspondig register
+ * @brief Lookup of the given registerId in linked list
  *
- * @param storage the database to use
- * @param id the id to search
+ * @param storage The database to use
+ * @param actualRegisterId The registerId to search
  *
- * @return pointer to RegisterInformation or zero
+ * @return pointer to corresponding RegisterInformation (or zero)
  */
 struct RegisterInformation *
 registerInfoForId(const struct RegisterStorage *storage,
-                  const RepresentationsRegisterId id);
+                  const RepresentationsRegisterId actualRegisterId);
 
 /**
  * @brief Writing to "RegisterInformation", read from void-pointer
  *
  * Chooses the cast based on "mType" of the RegisterInformation at runtime.
  *
- * @param from Memory location to access when reading bytes. Be sure thats its large enough!
+ * @param from Memory location to access when reading bytes. Be sure thats its
+ *             large enough!
  * @param to Holds type-information and storage location for written bytes
  */
 void registerConvertPointerToInfo(const void *from,
@@ -290,7 +290,7 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  *
  * NOTE: initializes to given value!
  */
-#define CREATE_REGISTER_VAR(cType, varName, initialValue)              \
+#define CREATE_REGISTER_VAR(cType, varName, initialValue)                      \
     static cType varName = initialValue;
 
 /**
@@ -303,14 +303,14 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
 #define REGISTERNAME_TO_VARNAME(registerName) regVar_##registerName
 #define REGISTERNAME_TO_INFONAME(registerName) regInfo_##registerName
 #define REGISTERNAME_TO_PROPSNAME(registerName) regProps_##registerName
-#define REGISTERNAME_TO_READ_CB(registerName)                                  \
-    regBeforeReadCallback_##registerName
-#define REGISTERNAME_TO_WRITE_CB(registerName)                                 \
-    regAfterWriteCallback_##registerName
-#define REGISTERNAME_TO_DESCRIPTION(registerName, registerDesc)                \
-    #registerName ": " registerDesc
+//#define REGISTERNAME_TO_READ_CB(registerName)                                  \
+//    regBeforeReadCallback_##registerName
+//#define REGISTERNAME_TO_WRITE_CB(registerName)                                 \
+//    regAfterWriteCallback_##registerName
+//#define REGISTERNAME_TO_DESCRIPTION(registerName, registerDesc)                \
+//    #registerName ": " registerDesc
 
-#define REGISTER_ASSIGN(registerName, value) \
+#define REGISTER_ASSIGN(registerName, value)                                   \
     REGISTERNAME_TO_VARNAME(registerName) = value
 
 /**
@@ -323,15 +323,15 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  *
  * the one for "read":
  */
-#define REGISTER_READ_CB(registerName)                                         \
-    void REGISTERNAME_TO_READ_CB(registerName)(                                \
-        struct RepresentationConfig * config,                                  \
-        const struct RegisterInformation *regInfo)
+//#define REGISTER_READ_CB(registerName)                                         \
+//    void REGISTERNAME_TO_READ_CB(registerName)(                                \
+//        struct RepresentationConfig * config,                                  \
+//        const struct RegisterInformation *regInfo)
 /** same for "write": */
-#define REGISTER_WRITE_CB(registerName)                                        \
-    void REGISTERNAME_TO_WRITE_CB(registerName)(                               \
-        struct RepresentationConfig * config,                                  \
-        const struct RegisterInformation *regInfo)
+//#define REGISTER_WRITE_CB(registerName)                                        \
+//    void REGISTERNAME_TO_WRITE_CB(registerName)(                               \
+//        struct RepresentationConfig * config,                                  \
+//        const struct RegisterInformation *regInfo)
 
 /**
  * @brief
@@ -355,30 +355,27 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  * more intelligent manner?  could provide "currentVar" and "oldVar" in the two
  * variants.
  */
-#define CREATE_REGISTER_WEAK_CBS(registerName)                                 \
-    REGISTER_READ_CB(registerName) __attribute__((weak));                      \
-    REGISTER_WRITE_CB(registerName) __attribute__((weak));
+//#define CREATE_REGISTER_WEAK_CBS(registerName)                                 \
+//    REGISTER_READ_CB(registerName) __attribute__((weak));                      \
+//    REGISTER_WRITE_CB(registerName) __attribute__((weak));
 
 /**
  * creates the struct and fills with the given members
  */
-#define CREATE_REGISTER_PROPS(propsName, registerName, registerId,             \
-                              cType, registerMemType, registerDesc)     \
+#define CREATE_REGISTER_PROPS(propsName, registerId, cType, registerMemType,   \
+                              registerDesc)                                    \
     const static struct RegisterInformationProps propsName = {                 \
-        registerId, CTYPE_TO_REGISTERTYPE(cType), registerMemType, #registerName,              \
+        registerId, CTYPE_TO_REGISTERTYPE(cType), registerMemType,             \
         registerDesc};
 
 /**
  * the runtime-info:
  */
-#define CREATE_REGISTER_INFO(infoName, address, cbBeforeRead, cbAfterWrite,    \
-                             propsPointer, actualRegisterId)                   \
-    static struct RegisterInformation infoName = {address,                     \
-                                                  cbBeforeRead,                \
-                                                  cbAfterWrite,                \
-                                                  propsPointer,                \
-                                                  actualRegisterId,            \
-                                                  {0, 0}};
+#define CREATE_REGISTER_INFO(infoName, address, readCallback, writeCallback,   \
+                             callbackContext, propsPointer, actualRegisterId)  \
+    static struct RegisterInformation infoName = {                             \
+        address,      readCallback,     writeCallback, callbackContext,        \
+        propsPointer, actualRegisterId, {0, 0}};
 
 /**
  * standard macro for static and dynamic registers:
@@ -396,35 +393,28 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  *
  * NOTE: you still have to add this register to the database manually!
  */
-#define CREATE_REGISTER(cType, registerName, initialValue,              \
-                        registerMemType, registerId, registerDesc)             \
+#define CREATE_REGISTER_FULL(cType, registerName, initialValue,                \
+                             registerMemType, registerId, registerDesc)        \
     /* a memory location to hold the actual data of a register: */             \
-    CREATE_REGISTER_VAR(cType, REGISTERNAME_TO_VARNAME(registerName),   \
+    CREATE_REGISTER_VAR(cType, REGISTERNAME_TO_VARNAME(registerName),          \
                         initialValue)                                          \
-    /* at first we need symbols for the callbacks: */                          \
-    CREATE_REGISTER_WEAK_CBS(registerName)                                     \
     /* next the read-only "props" part of the register: */                     \
-    CREATE_REGISTER_PROPS(                                                     \
-        REGISTERNAME_TO_PROPSNAME(registerName), registerName, registerId,     \
-        cType, registerMemType,                                         \
-        REGISTERNAME_TO_DESCRIPTION(registerName, registerDesc))               \
+    CREATE_REGISTER_PROPS(REGISTERNAME_TO_PROPSNAME(registerName), registerId, \
+                          cType, registerMemType, registerDesc)                \
     /* the "info" struct which shall be added to the storage: */               \
     CREATE_REGISTER_INFO(REGISTERNAME_TO_INFONAME(registerName),               \
                          &REGISTERNAME_TO_VARNAME(registerName),               \
-                         &REGISTERNAME_TO_READ_CB(registerName),               \
-                         &REGISTERNAME_TO_WRITE_CB(registerName),              \
-                         &REGISTERNAME_TO_PROPSNAME(registerName),             \
-                         registerId)
+                         &defaultReadCallback, &defaultWriteCallback, 0,       \
+                         &REGISTERNAME_TO_PROPSNAME(registerName), registerId)
 
-#define CREATE_DYNAMIC_REGISTER_FULL(cType, registerName, initialValue,      \
+#define CREATE_DYNAMIC_REGISTER(cType, registerName, initialValue,             \
                                 registerMemType, registerDesc)                 \
-    CREATE_REGISTER(cType, registerName, 0,                             \
-                    REPRESENTATIONS_REGISTER_RAM,                              \
-                    REPRESENTATIONS_REGISTER_DYNAMIC_ID, registerDesc)
+    CREATE_REGISTER_FULL(cType, registerName, initialValue,                    \
+                         REPRESENTATIONS_REGISTER_RAM,                         \
+                         REPRESENTATIONS_REGISTER_DYNAMIC_ID, registerDesc)
 
-#define CREATE_DYNAMIC_REGISTER(cType, registerName)               \
-    CREATE_REGISTER(cType, registerName, 0,                             \
-                    REPRESENTATIONS_REGISTER_RAM,                              \
-                    REPRESENTATIONS_REGISTER_DYNAMIC_ID, "")
+#define CREATE_DYNAMIC_REGISTER_SHORT(cType, registerName)                     \
+    CREATE_REGISTER_FULL(cType, registerName, 0, REPRESENTATIONS_REGISTER_RAM, \
+                         REPRESENTATIONS_REGISTER_DYNAMIC_ID, NULL)
 
 #endif /*REGISTERSUPPORT_H*/

@@ -1,5 +1,5 @@
-#include "repreSupport/DebugMessageSupport.h"
-#include "repreSupport/RepresentationSupport.h"
+#include "represupport/DebugMessageSupport.h"
+#include "represupport/RepresentationSupport.h"
 
 #include "representations/DebugMessage.h"
 #include "representations/id.h"

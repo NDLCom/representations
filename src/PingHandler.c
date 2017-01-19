@@ -1,4 +1,4 @@
-#include "repreSupport/PingHandler.h"
+#include "represupport/PingHandler.h"
 #include "representations/Ping.h"
 #include "representations/id.h"
 

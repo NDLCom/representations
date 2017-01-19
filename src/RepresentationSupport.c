@@ -1,12 +1,23 @@
 #include "representations/id.h"
 
-#include "repreSupport/RepresentationSupport.h"
-#include "repreSupport/RepresentationTimestamp.h"
-#include "repreSupport/PingHandler.h"
-#include "repreSupport/RoutingTableHandler.h"
-#include "repreSupport/RegisterHandler.h"
+#include "represupport/RepresentationSupport.h"
+#include "represupport/RepresentationTimestamp.h"
+#include "represupport/PingHandler.h"
+#include "represupport/RoutingTableHandler.h"
+#include "represupport/RegisterHandler.h"
 
 #include <string.h>
+
+#if WITH_REGISTER
+/**
+ * @brief the unchangable deviceId register, which everyone shall have
+ *
+ * TODO: use macro
+ */
+const struct RegisterInformationProps reg_ndlcomIdProps = {
+    NDLCOM_DEVICEID_REGISTERID, REPRESENTATIONS_REGISTER_UINT8,
+    REPRESENTATIONS_REGISTER_RAM, "Used NDLCom DeviceId"};
+#endif
 
 // default implementation to stop, reset and resume a device.
 void stopDevice(void *context, const struct NDLComHeader *header,
@@ -30,44 +41,74 @@ void resetDevice(void *context, const struct NDLComHeader *header,
     }
 }
 
+/* forward decl */
+void representationMapperHandleMessage(void *context,
+                                       const struct NDLComHeader *header,
+                                       const void *payload, const void *origin);
+
 #if WITH_REGISTER
-void commSetDeviceIdAfterWriteCallback(const struct RegisterInformation* info) {
-    ndlcomNodeSetOwnSenderId(info->node, *(NDLComId*)info->mAddress);
+/**
+ * @brief Called when "registerValueWrite" received for deviceId register
+ */
+void ndlcomDeviceIdWriteCallback(const RepresentationsRegisterValue *value,
+                                 void *variable, void *context) {
+    /**
+     * "context" is only set when registered at the NDLComNode by calling
+     * representationConfigRegister()
+     */
+    if (!context) {
+        return;
+    }
+    struct NDLComNode *node = (struct NDLComNode *)context;
+    ndlcomNodeSetOwnSenderId(node, value->as.uint8);
 }
-void commSetDeviceIdBeforeReadCallback(const struct RegisterInformation* info) {
-    *(NDLComId*)info->mAddress = info->node->headerConfig.mOwnSenderId;
+/**
+ * @brief Called when "registerValueQuery" received for deviceId register
+ */
+void ndlcomDeviceIdReadCallback(RepresentationsRegisterValue *value,
+                                const void *variable, void *context) {
+    if (!context) {
+        return;
+    }
+    const struct NDLComNode *node = (const struct NDLComNode *)context;
+    value->as.uint8 = ndlcomNodeGetOwnDeviceId(node);
 }
 #endif
 
 void representationConfigInit(struct RepresentationConfig *config,
+                              RepresentationsRegisterId firstDynamicRegisterId,
                               RepresentationTimestampGet getter) {
-
+    /* tabula rasa */
     bzero(config, sizeof(struct RepresentationConfig));
     config->getTimestamp = getter;
 
-    /* not sure what to do here... this will zero the "current mission time" on
-     * "now"...
+    /*
+     * Zero the "current mission time" on "now"...
      *
-     * the timestamp is then monotonically increasing.
+     * The timestamp will be monotonically increasing from now on.
      */
     config->missionStart = config->getTimestamp();
 
 #if WITH_REGISTER
-    // FIXME: proper first dynamic register id?
-    registerStorageInit(&config->storage, 0);
-
-    /** the first default-register */
-    static uint8_t temp;
-    config->reg_ndlcomId.mAddress = &temp;
-    config->reg_ndlcomId.mDescription = NULL;
-    config->reg_ndlcomId.mType = REPRESENTATIONS_REGISTER_UINT8;
-    config->reg_ndlcomId.mpCallbackBeforeRead = &commSetDeviceIdBeforeReadCallback;
-    config->reg_ndlcomId.mpCallbackAfterWrite = &commSetDeviceIdAfterWriteCallback;
-    /** this register is kinda special... we rely on it having the id "0"! */
-    config->reg_ndlcomId.registerId = 0;
-    config->reg_ndlcomId.node = config->handler.node;
+    registerStorageInit(&config->storage, firstDynamicRegisterId);
+    /**
+     * The address is not used in the moment as we call the accessor-function
+     * which uses the context pointer.
+     */
+    config->reg_ndlcomId.address = NULL;
+    /** not having the default read/write callbacks! */
+    config->reg_ndlcomId.readCallback = &ndlcomDeviceIdReadCallback;
+    config->reg_ndlcomId.writeCallback = &ndlcomDeviceIdWriteCallback;
+    /** pointer to the read-only properties */
+    config->reg_ndlcomId.props = &reg_ndlcomIdProps;
+    /* and finally: make this register great again */
     registerStorageAdd(&config->storage, &config->reg_ndlcomId);
 #endif
+
+    /**
+     * where to send strings to
+     */
+    config->debugMessageDestinationId = 1;
 
     /**
      * by using the "config" pointer itself as "context", the default-handlers
@@ -104,34 +145,43 @@ void representationConfigInit(struct RepresentationConfig *config,
         config, REPRESENTATIONS_REPRESENTATION_ID_RepresentationsRoutingTable,
         &routingTableRequestHandler, config);
 
-    /* This is the common handler called for every packet to handle. It will
-     * use the "config" struct as context pointer. We will register it at the
-     * given node.
+    /**
+     * This initializes the common handler called for every packet directed at
+     * "us". It will use the "config" struct as context pointer. This handler
+     * will decide what to do for the different packetIds.
      *
-     * This handler then decides what to do for the different representation
-     * types.
-     *
-     * register after everything else is setup to prevent premature calling of
-     * handlers
+     * Note that the callback is not yet registered at the NDLComNode! See
+     * representationConfigRegister()
      */
     ndlcomNodeHandlerInit(&config->handler, representationMapperHandleMessage,
                           NDLCOM_NODE_HANDLER_FLAGS_DEFAULT, config);
 }
 
 #ifdef __linux
-/* linux-implemenatation to use the default timestamper */
-void representationConfigInitDefault(struct RepresentationConfig *config) {
-    representationConfigInit(config, representationDefaultLinuxTimestampGet);
+/**
+ * linux-implemenatation to use the default timestamper
+ */
+void representationConfigInitDefault(
+    struct RepresentationConfig *config,
+    RepresentationsRegisterId firstDynamicRegisterId) {
+    representationConfigInit(config, firstDynamicRegisterId,
+                             representationDefaultLinuxTimestampGet);
 }
 #endif /* __linux */
 
 void representationConfigRegister(struct RepresentationConfig *config,
                                   struct NDLComNode *node) {
     ndlcomNodeRegisterNodeHandler(node, &config->handler);
+    /*
+     * only after beeing accociated with a special bridge we can know how to
+     * access the "deviceId" for the ndlcom-register
+     */
+    config->reg_ndlcomId.callbackContext = config->handler.node;
 }
 
 void representationConfigDeregister(struct RepresentationConfig *config) {
     ndlcomNodeDeregisterNodeHandler(config->handler.node, &config->handler);
+    config->reg_ndlcomId.callbackContext = 0;
 }
 
 void representationMapperHandleMessage(void *context,

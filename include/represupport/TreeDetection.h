@@ -6,7 +6,7 @@
 
 #include "representations/RoutingTable.h"
 
-#include "repreSupport/RepresentationSupport.h"
+#include "represupport/RepresentationSupport.h"
 
 #ifdef __cplusplus
 extern "C" {

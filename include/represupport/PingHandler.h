@@ -1,7 +1,7 @@
 #ifndef PINGSUPPORT_H
 #define PINGSUPPORT_H
 
-#include "repreSupport/RepresentationSupport.h"
+#include "represupport/RepresentationSupport.h"
 
 #ifdef __cplusplus
 extern "C" {

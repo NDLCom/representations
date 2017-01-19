@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "repreSupport/TreeDetection.h"
+#include "represupport/TreeDetection.h"
 
 #define TABLE_VALID(tbl, deviceId)                                             \
     (tbl->devices[deviceId].gotLowerHalf && tbl->devices[deviceId].gotUpperHalf)

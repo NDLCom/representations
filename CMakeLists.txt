@@ -40,6 +40,8 @@ set(SOURCES
     src/RepresentationSupport.c
     src/RepresentationTimestamp.c
     src/PingHandler.c
+    src/RegisterSupport.c
+    src/RegisterHandler.c
     src/RegisterTypes.c
     src/RepresentationConfig.cpp
     src/names.c
@@ -162,6 +164,8 @@ if(NOT CMAKE_CROSSCOMPILING)
     install(TARGETS ${PROJECT_NAME}-export-yaml
         RUNTIME DESTINATION bin
         )
+    # add tests:
+    add_subdirectory(test)
 endif(NOT CMAKE_CROSSCOMPILING)
 
 # declaring the install directives: which file is installed where

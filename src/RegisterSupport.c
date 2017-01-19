@@ -1,6 +1,6 @@
-#include "representations/RegisterSupport.h"
-#include "representations/RepresentationSupport.h"
-#include "representations/RegisterTypes.h"
+#include "represupport/RegisterSupport.h"
+#include "represupport/RepresentationSupport.h"
+#include "represupport/RegisterTypes.h"
 
 /* package-type ids for generating the responses */
 #include "representations/id.h"
@@ -40,6 +40,16 @@ void registerConvertPointerToInfo(const void *from,
 void registerConvertInfoToPointer(const struct RegisterInformation *from,
                                   void *to) {
     memcpy(to, from->address, registerTypeToSize(from->props->type));
+}
+
+void defaultReadCallback(RepresentationsRegisterValue *value,
+                         const void *variable, void *context) {
+    registerWriteToUnionFromVoid(value, variable);
+}
+
+void defaultWriteCallback(const RepresentationsRegisterValue *value,
+                          void *variable, void *context) {
+    registerWriteToVoidFromUnion(variable, value);
 }
 
 void registerStorageInit(struct RegisterStorage *storage,
