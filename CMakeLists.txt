@@ -166,6 +166,8 @@ if(NOT CMAKE_CROSSCOMPILING)
         )
     # add tests:
     add_subdirectory(test)
+    # and tests:
+    add_subdirectory(tools)
 endif(NOT CMAKE_CROSSCOMPILING)
 
 # declaring the install directives: which file is installed where
