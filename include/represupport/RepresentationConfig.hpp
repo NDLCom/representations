@@ -1,5 +1,5 @@
-#ifndef REPRESENTATION_REPRESENTATIONCONFIG_H
-#define REPRESENTATION_REPRESENTATIONCONFIG_H
+#ifndef REPRESENTATION_REPRESENTATIONCONFIG_HPP
+#define REPRESENTATION_REPRESENTATIONCONFIG_HPP
 
 #include "ndlcom/InternalHandler.hpp"
 #include "represupport/RepresentationSupport.h"
@@ -21,6 +21,12 @@ class Config : public ndlcom::NodeHandlerBase {
     ~Config() {
         // TODO:destroy owned handers?
     }
+
+    /**
+     * careful... multithreading... eieiei...
+     */
+    RepresentationTimestamp getCurrentTimestamp() const;
+
 
     // this is the default "send" method. dont want this!
     void send(const NDLComId receiverId, const void *payload,
@@ -55,4 +61,4 @@ class Config : public ndlcom::NodeHandlerBase {
 
 }
 
-#endif /*REPRESENTATION_REPRESENTATIONCONFIG_H*/
+#endif /*REPRESENTATION_REPRESENTATIONCONFIG_HPP*/

@@ -3,7 +3,8 @@
 using namespace represupport;
 
 Config::Config(struct NDLComNode &node,
-               const RepresentationsRegisterId firstDynamicRegisterId) {
+               const RepresentationsRegisterId firstDynamicRegisterId)
+    : ndlcom::NodeHandlerBase(node, config.handler, "representations::Config") {
     representationConfigInitDefault(&config, firstDynamicRegisterId);
 }
 
@@ -21,4 +22,8 @@ void Config::registerHandler() {
 void Config::deregisterHandler() {
     /* will also deregister the internal NDLComNodeHandler */
     representationConfigDeregister(&config);
+}
+
+RepresentationTimestamp Config::getCurrentTimestamp() const {
+    return config.getTimestamp();
 }
