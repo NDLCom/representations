@@ -17,8 +17,6 @@ RepresentationsRegisterId registerMostRecentDynamicReg = 22;
 CREATE_REGISTER_VAR(uint16_t, REGISTERNAME_TO_VARNAME(theIdent), 0)
 void blaksjlakjsdh() { REGISTER_ASSIGN(theIdent, 0); }
 
-CREATE_REGISTER_INFO(asdsad, 0, 0, 0, 0, 0, 0)
-
 CREATE_REGISTER_FULL(uint8_t, test1, 18, REPRESENTATIONS_REGISTER_RAM,
                      some_static_register_id, "this is a test-register")
 

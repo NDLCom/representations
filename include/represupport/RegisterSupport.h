@@ -74,9 +74,11 @@ struct RegisterInformationProps {
      * essentially go by the xsd: min? max? default? unit? editor?
      * defaultScale?
      */
-    // RepresentationsRegisterValue minValue;
-    // RepresentationsRegisterValue maxValue;
-    // RepresentationsRegisterValue defaultValue;
+#if 0
+    RepresentationsRegisterValue minValue;
+    RepresentationsRegisterValue maxValue;
+    RepresentationsRegisterValue defaultValue;
+#endif
 };
 
 /**
@@ -307,12 +309,14 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
 #define REGISTERNAME_TO_VARNAME(registerName) regVar_##registerName
 #define REGISTERNAME_TO_INFONAME(registerName) regInfo_##registerName
 #define REGISTERNAME_TO_PROPSNAME(registerName) regProps_##registerName
-//#define REGISTERNAME_TO_READ_CB(registerName)                                  \
-//    regBeforeReadCallback_##registerName
-//#define REGISTERNAME_TO_WRITE_CB(registerName)                                 \
-//    regAfterWriteCallback_##registerName
-//#define REGISTERNAME_TO_DESCRIPTION(registerName, registerDesc)                \
-//    #registerName ": " registerDesc
+#if 0
+#define REGISTERNAME_TO_READ_CB(registerName)                                  \
+    regBeforeReadCallback_##registerName
+#define REGISTERNAME_TO_WRITE_CB(registerName)                                 \
+    regAfterWriteCallback_##registerName
+#define REGISTERNAME_TO_DESCRIPTION(registerName, registerDesc)                \
+    #registerName ": " registerDesc
+#endif
 
 #define REGISTER_ASSIGN(registerName, value)                                   \
     REGISTERNAME_TO_VARNAME(registerName) = value
@@ -327,15 +331,17 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  *
  * the one for "read":
  */
-//#define REGISTER_READ_CB(registerName)                                         \
-//    void REGISTERNAME_TO_READ_CB(registerName)(                                \
-//        struct RepresentationConfig * config,                                  \
-//        const struct RegisterInformation *regInfo)
-/** same for "write": */
-//#define REGISTER_WRITE_CB(registerName)                                        \
-//    void REGISTERNAME_TO_WRITE_CB(registerName)(                               \
-//        struct RepresentationConfig * config,                                  \
-//        const struct RegisterInformation *regInfo)
+#if 0
+#define REGISTER_READ_CB(registerName)                                         \
+    void REGISTERNAME_TO_READ_CB(registerName)(                                \
+        struct RepresentationConfig * config,                                  \
+        const struct RegisterInformation *regInfo)
+* same for "write": */
+#define REGISTER_WRITE_CB(registerName)                                        \
+    void REGISTERNAME_TO_WRITE_CB(registerName)(                               \
+        struct RepresentationConfig * config,                                  \
+        const struct RegisterInformation *regInfo)
+#endif
 
 /**
  * @brief
@@ -359,9 +365,11 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  * more intelligent manner?  could provide "currentVar" and "oldVar" in the two
  * variants.
  */
-//#define CREATE_REGISTER_WEAK_CBS(registerName)                                 \
-//    REGISTER_READ_CB(registerName) __attribute__((weak));                      \
-//    REGISTER_WRITE_CB(registerName) __attribute__((weak));
+#if 0
+#define CREATE_REGISTER_WEAK_CBS(registerName)                                 \
+    REGISTER_READ_CB(registerName) __attribute__((weak));                      \
+    REGISTER_WRITE_CB(registerName) __attribute__((weak));
+#endif
 
 /**
  * creates the struct and fills with the given members
