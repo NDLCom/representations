@@ -131,7 +131,8 @@ set_directory_properties(PROPERTIES
     ADDITIONAL_MAKE_CLEAN_FILES ${GENERATED_GETSIZE}
     )
 
-# nice yaml-export for ndlcom_qt: only in native case...
+# nice yaml-export of the information in "src/names.c" for ndlcom_qt (and
+# friends): needs to compile+execute a binary, so only in the native case...
 if(NOT CMAKE_CROSSCOMPILING)
     # ...a database is created
     set(REPRESENTATIONS_YAML
@@ -164,6 +165,11 @@ if(NOT CMAKE_CROSSCOMPILING)
     install(TARGETS ${PROJECT_NAME}-export-yaml
         RUNTIME DESTINATION bin
         )
+endif(NOT CMAKE_CROSSCOMPILING)
+
+# same for "test" and "tools"... here, a switch based on "posix" would make
+# more sense
+if(NOT CMAKE_CROSSCOMPILING)
     # add tests:
     add_subdirectory(test)
     # and tests:

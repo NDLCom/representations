@@ -7,24 +7,19 @@
 namespace represupport {
 
 /**
- *
  * this cpp-wrapper does basically provide nothing on its own except some
  * housekeeping ;-)
  *
- * by inheriting "NodeHandlerBase" we state that we'll register the c-level
- * callback ourselves... dangerous terretory!
+ * NOTE: by directly inheriting "NodeHandlerBase" we state that we'll register
+ * the c-level callback ourselves... dangerous terretory! Another reason is
+ * because we have to implement the "registerHandler" outselfes.
  */
 class Config : public ndlcom::NodeHandlerBase {
   public:
-// narf... is c++ a first class citizen?
-#ifdef __linux
-    Config(struct NDLComNode &node)
-        : ndlcom::NodeHandlerBase(node, config.handler, "representations") {
-        representationConfigInitDefault(&config, 0);
-    }
-#endif
+    Config(struct NDLComNode &node,
+           const RepresentationsRegisterId firstDynamicRegisterId);
     ~Config() {
-   // TODO:destroy owned handers
+        // TODO:destroy owned handers?
     }
 
     // this is the default "send" method. dont want this!
@@ -37,14 +32,8 @@ class Config : public ndlcom::NodeHandlerBase {
         representationSend(&config, id, receiverId, payload, dataLen);
     }
 
-    void registerHandler() override final {
-        /* will also register the internal NDLComNodeHandler */
-        representationConfigRegister(&config, &caller);
-    }
-    void deregisterHandler() override final {
-        /* will also deregister the internal NDLComNodeHandler */
-        representationConfigDeregister(&config);
-    }
+    void registerHandler() override final;
+    void deregisterHandler() override final;
 
     /**
      * register additional callbacks.
@@ -54,8 +43,7 @@ class Config : public ndlcom::NodeHandlerBase {
      * - RegisterValueWrite, RegisterValueQuery, RegisterDescriptionQuery
      * - RepresentationsRoutingTable (only handles requests...)
      *
-     * only one callback can be present for each mBase-id... this is likely to
-     * change...
+     * Only one callback can be present for each mBase-id...
      */
     void register_c_Callback(const RepresentationId id,
                              RepresentationMapperFunction callback,

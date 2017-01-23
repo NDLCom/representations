@@ -4,6 +4,10 @@
 #include "representations/DebugMessage.h"
 #include "represupport/RepresentationSupport.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif /*__cplusplus*/
+
 /**
  * The following values for the message-level are defined in "DebugMessage.h":
 
@@ -60,5 +64,9 @@ void messagePrint(struct RepresentationConfig *config, const char *format, ...)
  */
 void messageSetDefaultDestination(struct RepresentationConfig *config,
                                   const NDLComId destinationId);
+
+#ifdef __cplusplus
+}
+#endif /*__cplusplus*/
 
 #endif /*REPRESENTATIONS_MESSAGESUPPORT_H*/

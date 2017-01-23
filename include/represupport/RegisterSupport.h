@@ -7,6 +7,10 @@
 
 #include <stddef.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif /*__cplusplus*/
+
 /**
  * Things we'll need later
  *
@@ -416,5 +420,9 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
 #define CREATE_DYNAMIC_REGISTER_SHORT(cType, registerName)                     \
     CREATE_REGISTER_FULL(cType, registerName, 0, REPRESENTATIONS_REGISTER_RAM, \
                          REPRESENTATIONS_REGISTER_DYNAMIC_ID, NULL)
+
+#ifdef __cplusplus
+}
+#endif /*__cplusplus*/
 
 #endif /*REGISTERSUPPORT_H*/
