@@ -188,6 +188,10 @@ void representationMapperHandleMessage(void *context,
                                        const struct NDLComHeader *header,
                                        const void *payload,
                                        const void *origin) {
+    /* check for empty packets. NOTE: should this move into the "Node"? */
+    if (header->mDataLen == 0) {
+        return;
+    }
     /* prepare pointers by casting the context stuff */
     const struct RepresentationConfig *config =
         (const struct RepresentationConfig *)context;
