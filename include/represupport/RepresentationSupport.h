@@ -156,7 +156,7 @@ struct RepresentationConfig {
      * By default we provide a common register which shall be present on all
      * devices: The NDLCom-deviceId...
      */
-    struct RegisterInformation reg_ndlcomId;
+    struct RegisterInformation regInfo_ndlcomOwnDeviceId;
 #endif
 };
 

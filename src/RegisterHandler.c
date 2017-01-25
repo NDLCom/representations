@@ -73,10 +73,9 @@ void registerValueQueryHandler(void *context, const struct NDLComHeader *header,
 
         response.mValue.type = info->props->type;
 
-        /** not having a read-callback... well, its a pointer, check it */
+        /** not having a read-callback... well, its a pointer, so check it anyways */
         if (info->readCallback) {
-            info->readCallback(&response.mValue, info->address,
-                               info->callbackContext);
+            info->readCallback(info, &response.mValue);
         }
     }
 
@@ -110,9 +109,7 @@ void registerValueWriteHandler(void *context, const struct NDLComHeader *header,
         return;
     }
     /* not having a write-callback would mean "read-only" register */
-    if (!info->writeCallback) {
-        return;
+    if (info->writeCallback) {
+        info->writeCallback(info, &write->mValue);
     }
-    info->writeCallback(&write->mValue, info->address, info->callbackContext);
-    /* no message has to be sent at all */
 }

@@ -42,19 +42,22 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
     memcpy(to, from->address, registerTypeToSize(from->props->type));
 }
 
-void defaultReadCallback(RepresentationsRegisterValue *value,
-                         const void *variable, void *context) {
-    registerWriteToUnionFromVoid(value, variable);
+void registerDefaultValueReadCallback(
+    const struct RegisterInformation *info,
+    RepresentationsRegisterValue *toBeReadInto) {
+    // simple:
+    registerWriteToUnionFromVoid(toBeReadInto, info->address);
 }
 
-void defaultWriteCallback(const RepresentationsRegisterValue *value,
-                          void *variable, void *context) {
-    registerWriteToVoidFromUnion(variable, value);
+void registerDefaultValueWriteCallback(
+    struct RegisterInformation *info,
+    const RepresentationsRegisterValue *toBeWrittenFrom) {
+    // simple:
+    registerWriteToVoidFromUnion(info->address, toBeWrittenFrom);
 }
 
 void registerStorageInit(struct RegisterStorage *storage,
                          const RepresentationsRegisterId firstDynamicReg) {
-
     /*
      * when adding dynamic registers we have to increase the actual id for each
      */

@@ -10,13 +10,13 @@
 
 #if WITH_REGISTER
 /**
- * @brief the unchangable deviceId register, which everyone shall have
+ * @brief Unchangable deviceId register, which every ndlcom-instance has
  *
- * TODO: use macro
+ * Always uses registerId "0" without description
+ *
  */
-const struct RegisterInformationProps reg_ndlcomIdProps = {
-    NDLCOM_DEVICEID_REGISTERID, REPRESENTATIONS_REGISTER_UINT8,
-    "Used NDLCom DeviceId"};
+CREATE_REGISTER_PROPS(REGISTERNAME_TO_PROPSNAME(ndlcomOwnDeviceId), 0, uint8_t,
+                      "Current node id")
 #endif
 
 // default implementation to stop, reset and resume a device.
@@ -50,28 +50,32 @@ void representationMapperHandleMessage(void *context,
 /**
  * @brief Called when "registerValueWrite" received for deviceId register
  */
-void ndlcomDeviceIdWriteCallback(const RepresentationsRegisterValue *value,
-                                 void *variable, void *context) {
+void ndlcomDeviceIdWriteCallback(struct RegisterInformation *info,
+                                const RepresentationsRegisterValue *toBeWrittenFrom) {
     /**
      * "context" is only set when registered at the NDLComNode by calling
      * representationConfigRegister()
      */
-    if (!context) {
+    if (!info->context) {
         return;
     }
-    struct NDLComNode *node = (struct NDLComNode *)context;
-    ndlcomNodeSetOwnSenderId(node, value->as.uint8);
+    struct NDLComNode *node = (struct NDLComNode *)info->context;
+    ndlcomNodeSetOwnSenderId(node, toBeWrittenFrom->as.uint8);
 }
+
 /**
  * @brief Called when "registerValueQuery" received for deviceId register
+ * 
+ * This register does not use the "adress" pointer, instead it store the
+ * current NDLComNode into the "context" pointer.
  */
-void ndlcomDeviceIdReadCallback(RepresentationsRegisterValue *value,
-                                const void *variable, void *context) {
-    if (!context) {
+void ndlcomDeviceIdReadCallback(const struct RegisterInformation *info,
+                                RepresentationsRegisterValue *toBeReadInto) {
+    if (!info->context) {
         return;
     }
-    const struct NDLComNode *node = (const struct NDLComNode *)context;
-    value->as.uint8 = ndlcomNodeGetOwnDeviceId(node);
+    const struct NDLComNode *node = (const struct NDLComNode *)info->context;
+    toBeReadInto->as.uint8 = ndlcomNodeGetOwnDeviceId(node);
 }
 #endif
 
@@ -93,16 +97,16 @@ void representationConfigInit(struct RepresentationConfig *config,
     registerStorageInit(&config->storage, firstDynamicRegisterId);
     /**
      * The address is not used in the moment as we call the accessor-function
-     * which uses the context pointer.
+     * which uses the context pointer instead.
      */
-    config->reg_ndlcomId.address = NULL;
+    config->regInfo_ndlcomOwnDeviceId.address = NULL;
     /** not having the default read/write callbacks! */
-    config->reg_ndlcomId.readCallback = &ndlcomDeviceIdReadCallback;
-    config->reg_ndlcomId.writeCallback = &ndlcomDeviceIdWriteCallback;
+    config->regInfo_ndlcomOwnDeviceId.readCallback = &ndlcomDeviceIdReadCallback;
+    config->regInfo_ndlcomOwnDeviceId.writeCallback = &ndlcomDeviceIdWriteCallback;
     /** pointer to the read-only properties */
-    config->reg_ndlcomId.props = &reg_ndlcomIdProps;
+    config->regInfo_ndlcomOwnDeviceId.props = &regProps_ndlcomOwnDeviceId;
     /* and finally: make this register great again */
-    registerStorageAdd(&config->storage, &config->reg_ndlcomId);
+    registerStorageAdd(&config->storage, &config->regInfo_ndlcomOwnDeviceId);
 #endif
 
     /**
@@ -176,12 +180,12 @@ void representationConfigRegister(struct RepresentationConfig *config,
      * only after beeing accociated with a special bridge we can know how to
      * access the "deviceId" for the ndlcom-register
      */
-    config->reg_ndlcomId.callbackContext = config->handler.node;
+    config->regInfo_ndlcomOwnDeviceId.context = config->handler.node;
 }
 
 void representationConfigDeregister(struct RepresentationConfig *config) {
     ndlcomNodeDeregisterNodeHandler(config->handler.node, &config->handler);
-    config->reg_ndlcomId.callbackContext = 0;
+    config->regInfo_ndlcomOwnDeviceId.context = 0;
 }
 
 void representationMapperHandleMessage(void *context,

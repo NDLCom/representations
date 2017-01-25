@@ -83,9 +83,9 @@ add_custom_command(OUTPUT ${GENERATED_GETSIZE}
 # possibly parallel, command
 #add_custom_target(${PROJECT_NAME}-generate_c_getsize ALL DEPENDS ${GENERATED_GETSIZE})
 
-#compile a generator-program on
-#the build-host (using the native compiler 'cc').
-# we are putting the created files below the BINARY dir of cmake, _not_ into the normal file-tree!
+# compile a generator-program on the build-host (using the native compiler
+# 'cc').  we are putting the created files below the BINARY dir of cmake, _not_
+# into the normal file-tree!
 add_custom_command(OUTPUT ${DEFINES_H}
     COMMAND mkdir -p `dirname ${DEFINES_H}`
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/generate-c-header-id -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
