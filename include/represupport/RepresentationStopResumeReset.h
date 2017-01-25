@@ -8,12 +8,31 @@ extern "C" {
 struct NDLComHeader;
 struct RepresentationConfig;
 
-// default implementation to stop, reset and resume a device.
+/**
+ * @brief set the "config->stopped" option
+ *
+ * Preventing any packet from being sent
+ *
+ * Expects a "RepresentationConfig" as "context" pointer
+ */
 void representationStopDevice(void *context, const struct NDLComHeader *header,
                               const void *payload, const void *origin);
+
+/**
+ * @brief clear the "config->stopped" option
+ *
+ * Expects a "RepresentationConfig" as "context" pointer
+ */
 void representationResumeDevice(void *context,
                                 const struct NDLComHeader *header,
                                 const void *payload, const void *origin);
+
+/**
+ * @brief Reset device is "config->resetDevice" is set
+ *
+ * Expects a "RepresentationConfig" as "context" pointer. Calls the function
+ * pointer settable via "representationSetResetFunction"
+ */
 void representationResetDevice(void *context, const struct NDLComHeader *header,
                                const void *payload, const void *origin);
 

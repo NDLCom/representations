@@ -231,6 +231,13 @@ void representationSend(const struct RepresentationConfig *config,
     if (!config->handler.node) {
         return;
     }
+    /**
+     * this is really harsh... will prevent ANY pakets from being sent after a
+     * "stop" was received.
+     */
+    if (config->stopped) {
+        return;
+    }
     /* prepare: */
     representationPreparePacket(config, packetId, payload, dataLen);
     /* send: */

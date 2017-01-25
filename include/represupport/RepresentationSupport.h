@@ -217,10 +217,12 @@ void representationPreparePacket(const struct RepresentationConfig *config,
 /**
  * @brief Prepare and send a packet
  *
- * Send the packet using the NDLComNode stored in the "config" struct.
- *
- * Because the "payload" pointer will be modified when calling
+ * Send the packet using the NDLComNode stored in the "config" struct. Because
+ * the "payload" pointer will be modified when calling
  * representationPreparePacket() it cannot be const...
+ *
+ * NOTE: Setting the "config->stopped" option will prevent ANY outgoing
+ * pakets, silently...!
  *
  * @param config The configuration to use
  * @param packetId The value of the actual messageId to be used
