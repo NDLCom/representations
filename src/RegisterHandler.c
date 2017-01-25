@@ -14,7 +14,7 @@ void registerDescriptionQueryHandler(void *context,
         (const struct RepresentationConfig *)context;
     const struct RegisterDescriptionQuery *query =
         (const struct RegisterDescriptionQuery *)payload;
-    struct RegisterDescriptionResponse response;
+    struct RegisterDescriptionResponse response = {{0}};
 
     const char *desc = NULL;
 
@@ -30,15 +30,25 @@ void registerDescriptionQueryHandler(void *context,
 
     desc = info->props->description;
 
-    size_t txtLen = strlen(desc);
-    size_t dataLen = (sizeof(response) + sizeof(char) * txtLen);
-    uint8_t dataToSend[NDLCOM_MAX_PAYLOAD_SIZE];
-    memcpy(dataToSend, &response, sizeof(response));
-    memcpy(dataToSend + sizeof(response), desc, sizeof(char) * txtLen);
-
-    representationSend(
-        config, REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionResponse,
-        header->mSenderId, dataToSend, dataLen);
+    // two cases:
+    // - there is a description, which we return in the relevant packet
+    // - there is none. then we return an empty response packet
+    if (desc) {
+        size_t txtLen = strlen(desc);
+        size_t dataLen = (sizeof(response) + sizeof(char) * txtLen);
+        uint8_t dataToSend[NDLCOM_MAX_PAYLOAD_SIZE];
+        memcpy(dataToSend, &response, sizeof(response));
+        memcpy(dataToSend + sizeof(response), desc, sizeof(char) * txtLen);
+        representationSend(
+            config,
+            REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionResponse,
+            header->mSenderId, dataToSend, dataLen);
+    } else {
+        representationSend(
+            config,
+            REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionResponse,
+            header->mSenderId, &response, sizeof(response));
+    }
 }
 
 void registerValueQueryHandler(void *context, const struct NDLComHeader *header,
@@ -48,7 +58,7 @@ void registerValueQueryHandler(void *context, const struct NDLComHeader *header,
         (struct RepresentationConfig *)context;
     const struct RegisterValueQuery *query =
         (const struct RegisterValueQuery *)payload;
-    struct RegisterValueResponse response;
+    struct RegisterValueResponse response =  {{0}};
 
     const struct RegisterInformation *info =
         registerInfoForId(&config->storage, query->mRegisterId);
