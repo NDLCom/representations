@@ -16,7 +16,7 @@
  */
 const struct RegisterInformationProps reg_ndlcomIdProps = {
     NDLCOM_DEVICEID_REGISTERID, REPRESENTATIONS_REGISTER_UINT8,
-    REPRESENTATIONS_REGISTER_RAM, "Used NDLCom DeviceId"};
+    "Used NDLCom DeviceId"};
 #endif
 
 // default implementation to stop, reset and resume a device.

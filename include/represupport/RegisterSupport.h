@@ -12,17 +12,6 @@ extern "C" {
 #endif /*__cplusplus*/
 
 /**
- * Things we'll need later
- *
- * Implement read-only registers by not setting the writeCallback?
- */
-enum RepresentationsRegisterMemType {
-    REPRESENTATIONS_REGISTER_PROM = 0,
-    REPRESENTATIONS_REGISTER_RAM,
-    REPRESENTATIONS_REGISTER_RO
-};
-
-/**
  * Special reserved register ids.
  *
  * Dangerous to use em wrong!
@@ -56,13 +45,6 @@ struct RegisterInformationProps {
      * Not storing as full enum to safe some space.
      */
     uint8_t type;
-    /**
-     * Memorytype identifier, @see representations/Register.h
-     *
-     * Might be removed, as readOnly registers can be implemented by not
-     * setting writeCallback.
-     */
-    uint8_t mem_type;
     /**
      * A string describing the register. Keep it not to too long, but
      * informative. Can also be NULL, for no description present.

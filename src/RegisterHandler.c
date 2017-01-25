@@ -99,17 +99,10 @@ void registerValueWriteHandler(void *context, const struct NDLComHeader *header,
     if (write->mValue.type != info->props->type) {
         return;
     }
-    /*
-     * this flag is kinda superfluous... setting the "writeCallback" to zero
-     * achieves the same
-     */
-    if (info->props->mem_type == REPRESENTATIONS_REGISTER_RO) {
+    /* not having a write-callback would mean "read-only" register */
+    if (!info->writeCallback) {
         return;
     }
-    /* not having a write-callback would mean "read-only" register */
-    if (info->writeCallback) {
-        info->writeCallback(&write->mValue, info->address,
-                            info->callbackContext);
-    }
+    info->writeCallback(&write->mValue, info->address, info->callbackContext);
     /* no message has to be sent at all */
 }
