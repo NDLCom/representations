@@ -246,15 +246,6 @@ void representationMapperRegister(struct RepresentationConfig *config,
                                   const RepresentationMapperFunction callback,
                                   void *context);
 
-/**
- * @brief Register a new function to reset the device
- *
- * Does make sense in context of a Microcontroller. A linux-system might not be
- * able to reset properly in an easy manner.
- */
-void representationSetResetFunction(struct RepresentationConfig *config,
-                                    void (*resetFunction)(void));
-
 #ifdef __cplusplus
 }
 #endif /*__cplusplus*/

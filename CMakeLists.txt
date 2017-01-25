@@ -39,6 +39,7 @@ set(SOURCES
     src/DebugMessageSupport.c
     src/RepresentationSupport.c
     src/RepresentationTimestamp.c
+    src/RepresentationStopResumeReset.c
     src/PingHandler.c
     src/RegisterSupport.c
     src/RegisterHandler.c

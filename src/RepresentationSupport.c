@@ -3,6 +3,7 @@
 #include "represupport/PingHandler.h"
 #include "represupport/RegisterHandler.h"
 #include "represupport/RepresentationSupport.h"
+#include "represupport/RepresentationStopResumeReset.h"
 #include "represupport/RepresentationTimestamp.h"
 #include "represupport/RoutingTableHandler.h"
 
@@ -18,28 +19,6 @@
 CREATE_REGISTER_PROPS(REGISTERNAME_TO_PROPSNAME(ndlcomOwnDeviceId), 0, uint8_t,
                       "Current node id")
 #endif
-
-// default implementation to stop, reset and resume a device.
-void stopDevice(void *context, const struct NDLComHeader *header,
-                const void *payload, const void *origin) {
-    struct RepresentationConfig *config =
-        (struct RepresentationConfig *)context;
-    config->stopped = 1;
-}
-void resumeDevice(void *context, const struct NDLComHeader *header,
-                  const void *payload, const void *origin) {
-    struct RepresentationConfig *config =
-        (struct RepresentationConfig *)context;
-    config->stopped = 0;
-}
-void resetDevice(void *context, const struct NDLComHeader *header,
-                 const void *payload, const void *origin) {
-    struct RepresentationConfig *config =
-        (struct RepresentationConfig *)context;
-    if (config->resetDevice) {
-        config->resetDevice();
-    }
-}
 
 /* forward decl */
 void representationMapperHandleMessage(void *context,
@@ -122,11 +101,12 @@ void representationConfigInit(struct RepresentationConfig *config,
      */
     representationMapperRegister(config,
                                  REPRESENTATIONS_REPRESENTATION_ID_RESUME,
-                                 &resumeDevice, config);
+                                 &representationResumeDevice, config);
     representationMapperRegister(config, REPRESENTATIONS_REPRESENTATION_ID_STOP,
-                                 &stopDevice, config);
-    representationMapperRegister(
-        config, REPRESENTATIONS_REPRESENTATION_ID_RESET, &resetDevice, config);
+                                 &representationStopDevice, config);
+    representationMapperRegister(config,
+                                 REPRESENTATIONS_REPRESENTATION_ID_RESET,
+                                 &representationResetDevice, config);
     /**
      * ping and register handlers:
      */
@@ -177,7 +157,7 @@ void representationConfigRegister(struct RepresentationConfig *config,
                                   struct NDLComNode *node) {
     ndlcomNodeRegisterNodeHandler(node, &config->handler);
     /*
-     * only after beeing accociated with a special bridge we can know how to
+     * only after being accociated with a special bridge we can know how to
      * access the "deviceId" for the ndlcom-register
      */
     config->regInfo_ndlcomOwnDeviceId.context = config->handler.node;
@@ -216,12 +196,6 @@ void representationMapperHandleMessage(void *context,
         config->table[repre->mId].callback(config->table[repre->mId].context,
                                            header, payload, origin);
     }
-}
-
-/* simple: store the function pointer to reset the device */
-void representationSetResetFunction(struct RepresentationConfig *config,
-                                    void (*resetFunction)(void)) {
-    config->resetDevice = resetFunction;
 }
 
 /* register new per-id handler */
