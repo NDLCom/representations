@@ -11,18 +11,15 @@
 #include "minunit.h"
 int tests_run;
 
-#define some_static_register_id 4
+#define some_dynamic_register_id 4
 RepresentationsRegisterId registerMostRecentDynamicReg = 22;
 
 CREATE_REGISTER_VAR(uint16_t, REGISTERNAME_TO_VARNAME(theIdent), 0)
 void blaksjlakjsdh() { REGISTER_ASSIGN(theIdent, 0); }
 
-CREATE_REGISTER_FULL(uint8_t, test1, 18, REPRESENTATIONS_REGISTER_RAM,
-                     some_static_register_id, "this is a test-register")
+CREATE_STATIC_REGISTER_WITH_VAR(uint8_t, test1, 18, some_dynamic_register_id)
 
-CREATE_DYNAMIC_REGISTER(uint16_t, test2, 18, REPRESENTATIONS_REGISTER_RAM,
-                        "this is a test-register")
-CREATE_DYNAMIC_REGISTER_SHORT(float, test9)
+CREATE_DYNAMIC_REGISTER_WITH_VAR(uint16_t, test2, 18, "this is a test-register")
 
 // this is testing on how to directly write to a register value
 char *assignValueToVarname() {
@@ -35,19 +32,19 @@ char *assignValueToVarname() {
     return 0;
 }
 
-CREATE_DYNAMIC_REGISTER_SHORT(uint8_t, test5)
+CREATE_DYNAMIC_REGISTER_WITH_VAR(uint8_t, test5, 1, "bla")
 
 /** test the callbacks: */
 static uint8_t writeCheck = 0;
 static uint8_t readCheck = 0;
-void testWriteCallback(const RepresentationsRegisterValue *value,
-                       void *variable, void *context) {
-    defaultWriteCallback(value, variable, context);
+void testWriteCallback(struct RegisterInformation *info,
+                       const RepresentationsRegisterValue *toBeWrittenFrom) {
+    registerDefaultValueWriteCallback(info, toBeWrittenFrom);
     writeCheck = 1;
 }
-void testReadCallback(RepresentationsRegisterValue *value, const void *variable,
-                      void *context) {
-    defaultReadCallback(value, variable, context);
+void testReadCallback(const struct RegisterInformation *info,
+                      RepresentationsRegisterValue *toBeReadInfo) {
+    registerDefaultValueReadCallback(info, toBeReadInfo);
     readCheck = 1;
 }
 
@@ -66,8 +63,8 @@ char *callbacksAreCalled() {
     ndlcomNodeRegister(&nodeB, &bridge);
     struct RepresentationConfig configA;
     struct RepresentationConfig configB;
-    representationConfigInitDefault(&configA, some_static_register_id + 10);
-    representationConfigInitDefault(&configB, some_static_register_id + 10);
+    representationConfigInitDefault(&configA, some_dynamic_register_id + 10);
+    representationConfigInitDefault(&configB, some_dynamic_register_id + 10);
     representationConfigRegister(&configA, &nodeA);
     representationConfigRegister(&configB, &nodeB);
     REGISTERNAME_TO_INFONAME(test1).writeCallback = &testWriteCallback;
@@ -146,8 +143,7 @@ char *testStorage() {
     REGISTERNAME_TO_VARNAME(test4) = 5;
     REGISTERNAME_TO_VARNAME(test5) = 2;
 
-    CREATE_DYNAMIC_REGISTER(int32_t, test6, 0, REPRESENTATIONS_REGISTER_RAM,
-                            "bla");
+    CREATE_DYNAMIC_REGISTER_WITH_VAR(int32_t, test6, 0, "bla");
 
     struct RegisterStorage storage;
     registerStorageInit(&storage, registerMostRecentDynamicReg);

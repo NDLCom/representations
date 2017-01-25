@@ -64,22 +64,6 @@ struct RegisterInformationProps {
 };
 
 struct RegisterInformation;
-/**
- * @brief callbacks for every register ("read" and "write"), called by handler
- *
- * NOTE:
- * - having "variable" as const for the readCb is stupid? Callbacks might want
- *   to update this location, so that the defaultReadCb can be called
- *   afterwards?
- *
- * @param value The value contained in the RegisterValueQuery/Write packet
- * @param variable The memory pointed to by the "address" field
- * @param context The value stored in "context"
- */
-/* typedef void (*RepresentationsRegisterReadCallback)( */
-/*     RepresentationsRegisterValue *value, const void *variable, void *context); */
-/* typedef void (*RepresentationsRegisterWriteCallback)( */
-/*     const RepresentationsRegisterValue *value, void *variable, void *context); */
 
 /**
  * Callback has all pointers, can check limits as well?
@@ -94,6 +78,7 @@ struct RegisterInformation;
 typedef void (*RepresentationsRegisterWriteCallback)(
     struct RegisterInformation *info,
     const RepresentationsRegisterValue *toBeWrittenFrom);
+
 /**
  *
  * The "type" field in the received RepresentationsRegisterValue will be
@@ -349,53 +334,6 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
     REGISTERNAME_TO_VARNAME(registerName) = value
 
 /**
- * macro to convert a "registerName" to the callback signature
- *
- * Macro can be invoked independently from the location of the register-define.
- * The linker, not the compiler, will put everything together. C at its best!
- *
- * NOTE: This is the central place to change the callback-signature
- *
- * the one for "read":
- */
-#define REGISTER_READ_CB(registerName)                                         \
-    void REGISTERNAME_TO_READ_CB(registerName)(                                \
-        RepresentationsRegisterValue * value, const void *variable,            \
-        void *context)
-#define REGISTER_WRITE_CB(registerName)                                        \
-    void REGISTERNAME_TO_WRITE_CB(registerName)(                               \
-        const RepresentationsRegisterValue *value, void *variable,             \
-        void *context)
-
-/**
- * @brief
- *
- * Macro to declare two "weak" symbols. No additional function is created, but
- * their names can be used to initialize the "struct RegisterInformation". As
- * long as no real function with the identical signature exists, these symbols
- * here will just be zero.
- *
- * So to actually implement one of the callback-functions (for example
- * enforcing the value to be always zero) declare them later like so:
- *
-
- REGISTER_READ_CB(testtetst) {
-    *info->mAddress = 0;
- }
-
-
- *
- * TODO: maybe make the arguments and returnvalue of the callbacks typed in a
- * more intelligent manner?  could provide "currentVar" and "oldVar" in the two
- * variants.
- */
-#if 0
-#define CREATE_REGISTER_WEAK_CBS(registerName)                                 \
-    REGISTER_READ_CB(registerName) __attribute__((weak));                      \
-    REGISTER_WRITE_CB(registerName) __attribute__((weak));
-#endif
-
-/**
  * @brief declare and define constant properties of register
  *
  * creates a variable and initialize with the given members.
@@ -413,13 +351,13 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  * linked-list anchors.
  */
 #define CREATE_REGISTER_INFO(infoName, address, readCallback, writeCallback,   \
-                             context, propsPointer, actualRegisterId)  \
+                             context, propsPointer, actualRegisterId)          \
     static struct RegisterInformation infoName =                               \
         {/** explicit casting, required by the gcc-4.8 of psoc creator... */   \
          ((void *)address),                                                    \
          readCallback,                                                         \
          writeCallback,                                                        \
-         ((void *)context),                                            \
+         ((void *)context),                                                    \
          propsPointer,                                                         \
          actualRegisterId,                                                     \
          {(struct list_head *)((void *)0), (struct list_head *)((void *)0)}};
@@ -456,13 +394,13 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  * NOTE: You still have to add this register to the database manually!
  */
 #define CREATE_REGISTER_WITH_VAR(cType, registerName, initialValue,            \
-                                 registerId, readCallback, writeCallback,      \
-                                 registerDesc)                                 \
+                                 registerId, registerDesc)                     \
     CREATE_REGISTER_VAR(cType, REGISTERNAME_TO_VARNAME(registerName),          \
                         initialValue)                                          \
     CREATE_REGISTER(cType, registerName,                                       \
                     &REGISTERNAME_TO_VARNAME(registerName), registerId,        \
-                    readCallback, writeCallback, registerDesc)
+                    &registerDefaultValueReadCallback,                         \
+                    &registerDefaultValueWriteCallback, registerDesc)
 
 /**
  * Dynamic registers don't need a registerId
@@ -485,13 +423,13 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  * Additionally create a variable to hold the register
  */
 #define CREATE_DYNAMIC_REGISTER_WITH_VAR(cType, registerName, initialValue,    \
-                                         readCallback, writeCallback,          \
                                          registerDesc)                         \
     CREATE_REGISTER_VAR(cType, REGISTERNAME_TO_VARNAME(registerName),          \
                         initialValue)                                          \
-    CREATE_DYNAMIC_REGISTER_FULL(cType, registerName,                          \
-                                 &REGISTERNAME_TO_VARNAME(registerName),       \
-                                 readCallback, writeCallback, registerDesc)
+    CREATE_DYNAMIC_REGISTER_FULL(                                              \
+        cType, registerName, &REGISTERNAME_TO_VARNAME(registerName),           \
+        &registerDefaultValueReadCallback, &registerDefaultValueWriteCallback, \
+        registerDesc)
 
 /**
  * Static registers don't need descriptions, won't be queried anyways.
@@ -513,29 +451,19 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  * additionaly create variable
  */
 #define CREATE_STATIC_REGISTER_WITH_VAR(cType, registerName, initialValue,     \
-                                        registerId, readCallback,              \
-                                        writeCallback)                         \
+                                        registerId)                            \
     CREATE_REGISTER_VAR(cType, REGISTERNAME_TO_VARNAME(registerName),          \
                         initialValue)                                          \
     CREATE_STATIC_REGISTER_FULL(cType, registerName,                           \
                                 &REGISTERNAME_TO_VARNAME(registerName),        \
-                                registerId, readCallback, writeCallback)
+                                registerId, &registerDefaultValueReadCallback, \
+                                &registerDefaultValueWriteCallback)
 
-#if 0
 /**
- * return true: defaultReadCb will be executed, copies data into "toBeSent"
- * return false: nothing
+ * a very simple one
  */
-int registerValueReadCb(struct RegisterInformation *info,
-                        RepresentationsRegisterValue *toBeSent);
-/**
- * return true: defaultWriteCb will be executed, copies data of "recentlyReceived"
- * return false: nothing
- */
-int registerValueWriteCb(struct RegisterInformation *info,
-                         RepresentationsRegisterValue *recentlyReceived);
-#endif
-
+#define CREATE_DYNAMIC_REGISTER_SHORT(cType, registerName)                     \
+    CREATE_DYNAMIC_REGISTER_WITH_VAR(cType, registerName, 0, NULL)
 
 #ifdef __cplusplus
 }
