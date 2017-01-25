@@ -1,10 +1,10 @@
 #include "representations/id.h"
 
+#include "represupport/PingHandler.h"
+#include "represupport/RegisterHandler.h"
 #include "represupport/RepresentationSupport.h"
 #include "represupport/RepresentationTimestamp.h"
-#include "represupport/PingHandler.h"
 #include "represupport/RoutingTableHandler.h"
-#include "represupport/RegisterHandler.h"
 
 #include <string.h>
 
@@ -222,16 +222,16 @@ void representationSetResetFunction(struct RepresentationConfig *config,
 
 /* register new per-id handler */
 void representationMapperRegister(struct RepresentationConfig *config,
-                                  const RepresentationId id,
+                                  const RepresentationId packetId,
                                   const RepresentationMapperFunction callback,
                                   void *context) {
-    config->table[id].callback = callback;
-    config->table[id].context = context;
+    config->table[packetId].callback = callback;
+    config->table[packetId].context = context;
 }
 
 /* similar to a constructor in c++ */
 void representationPreparePacket(const struct RepresentationConfig *config,
-                                 const RepresentationId id, void *payload,
+                                 const RepresentationId packetId, void *payload,
                                  const size_t dataLen) {
     /* just checking for the absolute minimum of size needed for a payload. and
      * we pray for the rest. */
@@ -240,20 +240,21 @@ void representationPreparePacket(const struct RepresentationConfig *config,
     }
     struct Representation *repre = (struct Representation *)(payload);
     /* and fill out the stuff belonging to the representations-header */
-    repre->mId = id;
+    repre->mId = packetId;
     /* try to obtain a timestamp */
     repre->timestamp = representationGetCurrentMissionTime(config);
 }
 
 void representationSend(const struct RepresentationConfig *config,
-                        const RepresentationId id, const NDLComId receiverId,
-                        void *payload, const size_t dataLen) {
+                        const RepresentationId packetId,
+                        const NDLComId receiverId, void *payload,
+                        const size_t dataLen) {
     /* check if we are actually registered at the NDLComNode: */
     if (!config->handler.node) {
         return;
     }
     /* prepare: */
-    representationPreparePacket(config, id, payload, dataLen);
+    representationPreparePacket(config, packetId, payload, dataLen);
     /* send: */
     ndlcomNodeSend(config->handler.node, receiverId, payload, dataLen);
 }

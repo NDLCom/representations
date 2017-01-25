@@ -3,10 +3,19 @@
 using namespace represupport;
 
 Config::Config(struct NDLComNode &node,
+               const RepresentationsRegisterId firstDynamicRegisterId,
+               RepresentationTimestamp (*timeStamper)())
+    : ndlcom::NodeHandlerBase(node, config.handler, "represupport::Config") {
+    representationConfigInit(&config, firstDynamicRegisterId, timeStamper);
+}
+
+#ifdef __linux
+Config::Config(struct NDLComNode &node,
                const RepresentationsRegisterId firstDynamicRegisterId)
-    : ndlcom::NodeHandlerBase(node, config.handler, "representations::Config") {
+    : ndlcom::NodeHandlerBase(node, config.handler, "represupport::Config") {
     representationConfigInitDefault(&config, firstDynamicRegisterId);
 }
+#endif
 
 void Config::register_c_Callback(const RepresentationId id,
                                  RepresentationMapperFunction callback,

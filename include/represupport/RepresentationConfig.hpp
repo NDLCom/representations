@@ -17,7 +17,14 @@ namespace represupport {
 class Config : public ndlcom::NodeHandlerBase {
   public:
     Config(struct NDLComNode &node,
+           const RepresentationsRegisterId firstDynamicRegisterId,
+           RepresentationTimestamp (*timeStamper)());
+
+#ifdef __linux
+    Config(struct NDLComNode &node,
            const RepresentationsRegisterId firstDynamicRegisterId);
+#endif
+
     ~Config() {
         // TODO:destroy owned handers?
     }

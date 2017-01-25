@@ -51,11 +51,11 @@ struct RegisterInformationProps {
      */
     const char *description;
 
-    /**
-     * values? scales? bits? these are not part of the register per se, but...
-     * essentially go by the xsd: min? max? default? unit? editor?
-     * defaultScale?
-     */
+/**
+ * values? scales? bits? these are not part of the register per se, but...
+ * essentially go by the xsd: min? max? default? unit? editor?
+ * defaultScale?
+ */
 #if 0
     RepresentationsRegisterValue minValue;
     RepresentationsRegisterValue maxValue;
@@ -80,6 +80,11 @@ typedef void (*RepresentationsRegisterWriteCallback)(
  * Reads from the specified "address" into the passed "value"
  *
  * Forward decl needed by the macros
+ *
+ * @param value to be tranmitted value
+ * @param variable pointer to memory location represented by this register.
+ *                 read from here into the "value"
+ * @param context What was set in "callbackContext" of the info-struct
  */
 void defaultReadCallback(RepresentationsRegisterValue *value,
                          const void *variable, void *context);
@@ -87,6 +92,11 @@ void defaultReadCallback(RepresentationsRegisterValue *value,
  * Writes into the specified "address" from the passed "value"
  *
  * Forward decl needed by the macros
+ *
+ * @param value newly received value
+ * @param variable pointer to memory location represented by this register.
+ *                 write the new value here.
+ * @param context What was set in "callbackContext" of the info-struct
  */
 void defaultWriteCallback(const RepresentationsRegisterValue *value,
                           void *variable, void *context);
