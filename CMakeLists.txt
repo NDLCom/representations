@@ -52,7 +52,7 @@ set(SOURCES
 # variable in this file. so we glob it. but that needs a rerun of cmake once in
 # a while, since it can't detect adding of new files
 FILE(GLOB MESSAGE_HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/include/representations/*.h)
-FILE(GLOB SUPPORT_HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/include/repreSupport/*.h*)
+FILE(GLOB SUPPORT_HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/include/represupport/*.h*)
 # we wann be sure that no "legacy" id.h is present in the globbed list from the include-dir
 SET(ID_H ${CMAKE_CURRENT_SOURCE_DIR}/include/representations/id.h)
 LIST(FIND MESSAGE_HEADERS ${ID_H} ID_H_INDEX_IN_LIST)
@@ -182,7 +182,8 @@ install(TARGETS ${PROJECT_NAME}
     LIBRARY DESTINATION lib
 )
 
-install(FILES ${SUPPORT_HEADERS} ${MESSAGE_HEADERS} DESTINATION include/${PROJECT_NAME})
+install(FILES ${MESSAGE_HEADERS} DESTINATION include/${PROJECT_NAME})
+install(FILES ${SUPPORT_HEADERS} DESTINATION include/represupport)
 # the id.h get create below the BINARY dir of cmake, and is merged with the
 # other files into one dir during install
 install(FILES ${DEFINES_H} DESTINATION include/${PROJECT_NAME})
