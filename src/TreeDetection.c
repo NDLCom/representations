@@ -421,10 +421,31 @@ void routingTableResponseHandler(struct TableOfTables *tbl,
 
     // either the lower or the upper half
     if (r->type == REPRESENTATIONS_ROUTINGTABLE_RESPONSE_LOWERHALF) {
+        // In case we already got this part: just compare really quick, and
+        // issue a warning if they are different. If they are different we take
+        // the more recent version!
+        if (tbl->devices[header->mSenderId].gotLowerHalf) {
+            if (memcmp(tbl->devices[header->mSenderId].table,
+                       r->halfOfRoutingTable, sizeof(r->halfOfRoutingTable))) {
+                printf("receiving different versions of the same "
+                       "LowerRoutingTable for device %i\n",
+                       header->mSenderId);
+            }
+        }
+        // copy the content into our own datastructure
         memcpy(tbl->devices[header->mSenderId].table, r->halfOfRoutingTable,
                sizeof(r->halfOfRoutingTable));
         tbl->devices[header->mSenderId].gotLowerHalf = 1;
     } else if (r->type == REPRESENTATIONS_ROUTINGTABLE_RESPONSE_UPPERHALF) {
+        if (tbl->devices[header->mSenderId].gotUpperHalf) {
+            if (memcmp(tbl->devices[header->mSenderId].table +
+                           sizeof(r->halfOfRoutingTable),
+                       r->halfOfRoutingTable, sizeof(r->halfOfRoutingTable))) {
+                printf("receiving different versions of the same "
+                       "UpperRoutingTable for device %i\n",
+                       header->mSenderId);
+            }
+        }
         memcpy(tbl->devices[header->mSenderId].table +
                    sizeof(r->halfOfRoutingTable),
                r->halfOfRoutingTable, sizeof(r->halfOfRoutingTable));
