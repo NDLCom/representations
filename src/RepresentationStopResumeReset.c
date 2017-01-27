@@ -24,6 +24,8 @@ void representationResetDevice(void *context, const struct NDLComHeader *header,
     if (config->resetDevice) {
         config->resetDevice();
     }
+    // in case there is no reset function: at least reset the "stop" flag
+    config->stopped = 0;
 }
 
 /* simple: store the function pointer to reset the device */

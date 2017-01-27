@@ -235,7 +235,9 @@ void representationSend(const struct RepresentationConfig *config,
      * this is really harsh... will prevent ANY pakets from being sent after a
      * "stop" was received.
      */
-    if (config->stopped) {
+    if (config->stopped &&
+        (packetId != REPRESENTATIONS_REPRESENTATION_ID_RESUME) &&
+        (packetId != REPRESENTATIONS_REPRESENTATION_ID_RESET)) {
         return;
     }
     /* prepare: */
