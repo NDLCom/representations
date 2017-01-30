@@ -7,6 +7,7 @@ char *RepresentationSupportTest();
 char *DebugMessageTest();
 char *RoutingTableHandlerTest();
 char *TreeDetectionTest();
+char *MemusageTest();
 
 int main(int argc, char *argv[])
 {
@@ -17,6 +18,7 @@ int main(int argc, char *argv[])
     mu_run_group(DebugMessageTest);
     mu_run_group(RoutingTableHandlerTest);
     mu_run_group(TreeDetectionTest);
+    mu_run_group(MemusageTest);
 
     return 0;
 }

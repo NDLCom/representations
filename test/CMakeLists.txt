@@ -8,6 +8,7 @@ add_executable(${PROJECT_NAME}-test
     RepresentationSupportTest.c
     DebugMessageTest.c
     TreeDetectionTest.c
+    MemusageTest.c
     )
 
 target_link_libraries(${PROJECT_NAME}-test

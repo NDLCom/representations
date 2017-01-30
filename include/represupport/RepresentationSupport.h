@@ -93,6 +93,9 @@ struct RepresentationConfig {
     /**
      * One callback per representation id...? Should one id have multple
      * handlers?  Wouldbe nice, but more complicated...
+     *
+     * Also, this table is very large -- 256*4*2 makes 4k... some people will
+     * not like this... another reason to switch to linked lists...
      */
     struct RepresentationHandler table[MAXOF(RepresentationId) + 1];
     /**
