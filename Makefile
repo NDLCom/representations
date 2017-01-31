@@ -25,8 +25,9 @@ override MAKEFLAGS+=--no-print-directory
 override CMAKE_FLAGS+=-DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_INSTALL_PREFIX=$(INSTALLDIR)
 
 # when using this wrapper-makefile cmake is supposed to include sub-libs from a
-# "normal" repo-bootstrap via relative paths
-override CMAKE_FLAGS+=-DUSE_CMAKE_ADD_SUBDIRECTORY:Boolean=true
+# "normal" repo-bootstrap via relative paths. this is prepended to the
+# CMAKE_FLAGS so that it can be overridded from the commandline... gosh...
+override CMAKE_FLAGS:=-DUSE_CMAKE_ADD_SUBDIRECTORY:Boolean=true $(CMAKE_FLAGS)
 
 ## working area ###
 
