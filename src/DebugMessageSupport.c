@@ -4,19 +4,19 @@
 #include "representations/DebugMessage.h"
 #include "representations/id.h"
 
-#include <string.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <string.h>
 
 #define MAX_BUF_LEN (255 - sizeof(struct DebugMessage))
 
-void messageSetDefaultDestination(struct RepresentationConfig *config,
-                                  const NDLComId destinationId) {
+void representationsDebugMessageSetDefaultDestination(
+    struct RepresentationConfig *config, const NDLComId destinationId) {
     config->debugMessageDestinationId = destinationId;
 }
 
-void message(struct RepresentationConfig *config, const int messageLevel,
-             const char *text) {
+void representationsDebugMessage(struct RepresentationConfig *config,
+                                 const int messageLevel, const char *text) {
 
     // and how long is the text actually?
     const size_t str_len = strlen(text);
@@ -38,7 +38,7 @@ void message(struct RepresentationConfig *config, const int messageLevel,
     pkg.mDebugMessage.mLevel = messageLevel;
 
     // copy the given string into our temporary packet
-    strncpy(pkg.msg, text, str_len);
+    strncpy(pkg.msg, text, MAX_BUF_LEN);
 
     // one byte extra, for null-termination
     representationSend(config, REPRESENTATIONS_REPRESENTATION_ID_DebugMessage,
@@ -46,8 +46,9 @@ void message(struct RepresentationConfig *config, const int messageLevel,
                        str_len + 1 + sizeof(struct DebugMessage));
 }
 
-void messagePrintLevel(struct RepresentationConfig *config, const int messageLevel,
-                  const char *format, ...) {
+void representationsDebugMessagePrintLevel(struct RepresentationConfig *config,
+                                           const int messageLevel,
+                                           const char *format, ...) {
     // this is where we copy the string into:
     struct {
         struct DebugMessage mDebugMessage;
@@ -69,11 +70,11 @@ void messagePrintLevel(struct RepresentationConfig *config, const int messageLev
                        str_len + sizeof(struct DebugMessage));
 }
 
-void messagePrint(struct RepresentationConfig *config, const char *format,
-                  ...) {
+void representationsDebugMessagePrint(struct RepresentationConfig *config,
+                                      const char *format, ...) {
     va_list arglist;
     va_start(arglist, format);
-    messagePrintLevel(config, REPRESENTATIONS_DEBUG_MESSAGE_DEBUG, format,
-                      arglist);
+    representationsDebugMessagePrintLevel(
+        config, REPRESENTATIONS_DEBUG_MESSAGE_DEBUG, format, arglist);
     va_end(arglist);
 }

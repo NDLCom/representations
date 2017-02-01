@@ -1,12 +1,15 @@
 #ifndef REPRESENTATIONS_MESSAGESUPPORT_H
 #define REPRESENTATIONS_MESSAGESUPPORT_H
 
+// this pulls in the defines mentioned later */
 #include "representations/DebugMessage.h"
-#include "represupport/RepresentationSupport.h"
+#include "ndlcom/Types.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif /*__cplusplus*/
+
+struct RepresentationConfig;
 
 /**
  * The following values for the message-level are defined in "DebugMessage.h":
@@ -31,8 +34,8 @@ extern "C" {
  * @param messageLevel Encodes the urgency
  * @param text The actual string to send
  */
-void message(struct RepresentationConfig *config, const int messageLevel,
-             const char *text);
+void representationsDebugMessage(struct RepresentationConfig *config,
+                                 const int messageLevel, const char *text);
 
 /**
  * @brief Send a printf-formatted string to some default destination
@@ -46,15 +49,17 @@ void message(struct RepresentationConfig *config, const int messageLevel,
  * @param messageLevel
  * @param format String passed to to printf
  */
-void messagePrintLevel(struct RepresentationConfig *config, const int messageLevel,
-                  const char *format, ...)
+void representationsDebugMessagePrintLevel(struct RepresentationConfig *config,
+                                           const int messageLevel,
+                                           const char *format, ...)
     __attribute__((format(printf, 3, 4)));
 
 /**
  * Same as "messagePrintLevel" but always uses
  * "REPRESENTATIONS_DEBUG_MESSAGE_DEBUG" as message level.
  */
-void messagePrint(struct RepresentationConfig *config, const char *format, ...)
+void representationsDebugMessagePrint(struct RepresentationConfig *config,
+                                      const char *format, ...)
     __attribute__((format(printf, 2, 3)));
 
 /**
@@ -62,8 +67,8 @@ void messagePrint(struct RepresentationConfig *config, const char *format, ...)
  *
  * Sets the given id as new default-destination for debug-messages.
  */
-void messageSetDefaultDestination(struct RepresentationConfig *config,
-                                  const NDLComId destinationId);
+void representationsDebugMessageSetDefaultDestination(
+    struct RepresentationConfig *config, const NDLComId destinationId);
 
 #ifdef __cplusplus
 }
