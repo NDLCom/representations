@@ -2,20 +2,6 @@ cmake_minimum_required(VERSION 2.8)
 
 project(representations)
 
-include(CheckFunctionExists)
-# the c++ wrapper classes are only intended for POSIX based systems. they are
-# optional and don't make sense in non-posix environments.
-check_function_exists(usleep SEEMS_TO_BE_POSIX)
-
-if(SEEMS_TO_BE_POSIX)
-    message("-- ${PROJECT_NAME} detected 'usleep'. Adding c++ wrapper and setting -fPIC")
-    # i feel that this compiler option should be set as global option, from the outside...
-    add_definitions(-fPIC)
-endif(SEEMS_TO_BE_POSIX)
-
-set (CMAKE_CXX_FLAGS "-std=gnu++11 ${CMAKE_CXX_FLAGS}")
-set (CMAKE_C_FLAGS "-std=gnu11 ${CMAKE_C_FLAGS}")
-
 include_directories(include)
 
 if(USE_CMAKE_ADD_SUBDIRECTORY)
@@ -25,6 +11,22 @@ if(USE_CMAKE_ADD_SUBDIRECTORY)
 
     SET(ENV{PKG_CONFIG_PATH} ${CMAKE_BINARY_DIR}:$ENV{PKG_CONFIG_PATH})
 endif(USE_CMAKE_ADD_SUBDIRECTORY)
+
+include(CheckFunctionExists)
+# the c++ wrapper classes are only intended for POSIX based systems. they are
+# optional and don't make sense in non-posix environments.
+check_function_exists(usleep SEEMS_TO_BE_POSIX)
+
+if(SEEMS_TO_BE_POSIX)
+    message("-- ${PROJECT_NAME} detected 'usleep'. Adding c++ wrapper and setting -fPIC")
+    # i feel that this compiler option should be set as global option, from the
+    # outside... maintaining it here does not scale...
+    add_definitions(-fPIC)
+endif(SEEMS_TO_BE_POSIX)
+
+# setting c/cxx flags _after_ adding subdirectories!
+set (CMAKE_CXX_FLAGS "-std=gnu++11 ${CMAKE_CXX_FLAGS}")
+set (CMAKE_C_FLAGS "-std=gnu11 ${CMAKE_C_FLAGS}")
 
 find_package(PkgConfig)
 pkg_check_modules(${PROJECT_NAME}_PKGCONFIG REQUIRED ndlcom)
