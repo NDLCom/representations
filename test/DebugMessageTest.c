@@ -18,7 +18,6 @@ char *apiTest() {
     // to catch the actual packet which where created... write more code...
     representationsDebugMessage(&config, REPRESENTATIONS_DEBUG_MESSAGE_DEBUG,
                                 "rumms");
-    representationsDebugMessagePrint(&config, "bla %i", 1);
     representationsDebugMessagePrintLevel(
         &config, REPRESENTATIONS_DEBUG_MESSAGE_DEBUG, "blupp %i", 2);
 

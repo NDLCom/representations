@@ -49,6 +49,15 @@ void representationsDebugMessage(struct RepresentationConfig *config,
 void representationsDebugMessagePrintLevel(struct RepresentationConfig *config,
                                            const int messageLevel,
                                            const char *format, ...) {
+    va_list argp;
+    va_start(argp, format);
+    vrepresentationsDebugMessagePrintLevel(config, messageLevel, format, argp);
+    va_end(argp);
+}
+
+void vrepresentationsDebugMessagePrintLevel(struct RepresentationConfig *config,
+                                            const int messageLevel,
+                                            const char *format, va_list argp) {
     // this is where we copy the string into:
     struct {
         struct DebugMessage mDebugMessage;
@@ -56,10 +65,7 @@ void representationsDebugMessagePrintLevel(struct RepresentationConfig *config,
     } __attribute__((packed)) pkg;
 
     // print directly into the buffer reserved inside "pkg"
-    va_list arglist;
-    va_start(arglist, format);
-    int str_len = vsnprintf(pkg.msg, MAX_BUF_LEN, format, arglist);
-    va_end(arglist);
+    int str_len = vsnprintf(pkg.msg, MAX_BUF_LEN, format, argp);
 
     // set the level in the packet
     pkg.mDebugMessage.mLevel = messageLevel;
@@ -68,13 +74,4 @@ void representationsDebugMessagePrintLevel(struct RepresentationConfig *config,
     representationSend(config, REPRESENTATIONS_REPRESENTATION_ID_DebugMessage,
                        config->debugMessageDestinationId, &pkg,
                        str_len + sizeof(struct DebugMessage));
-}
-
-void representationsDebugMessagePrint(struct RepresentationConfig *config,
-                                      const char *format, ...) {
-    va_list arglist;
-    va_start(arglist, format);
-    representationsDebugMessagePrintLevel(
-        config, REPRESENTATIONS_DEBUG_MESSAGE_DEBUG, format, arglist);
-    va_end(arglist);
 }

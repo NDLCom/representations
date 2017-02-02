@@ -5,6 +5,10 @@
 #include "representations/DebugMessage.h"
 #include "ndlcom/Types.h"
 
+// provide 'PRIu32' and co for printf-like formatting:
+#include <inttypes.h>
+#include <stdarg.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif /*__cplusplus*/
@@ -23,6 +27,15 @@ struct RepresentationConfig;
  * Their value will incluence for example the color used to print message in
  * the gui. Use them wisely!
  */
+
+/**
+ * Sets the given id as new default-destination for debug-messages.
+ *
+ * Not sure if this file is the right location...
+ */
+void representationsDebugMessageSetDefaultDestination(
+    struct RepresentationConfig *config, const NDLComId destinationId);
+
 
 /**
  * @brief Send a text-message to some default-destination
@@ -55,20 +68,18 @@ void representationsDebugMessagePrintLevel(struct RepresentationConfig *config,
     __attribute__((format(printf, 3, 4)));
 
 /**
- * Same as "messagePrintLevel" but always uses
- * "REPRESENTATIONS_DEBUG_MESSAGE_DEBUG" as message level.
- */
-void representationsDebugMessagePrint(struct RepresentationConfig *config,
-                                      const char *format, ...)
-    __attribute__((format(printf, 2, 3)));
-
-/**
- * not sure if this is the right location...
+ * forwarding of variadic arguments to representationsDebugMessagePrintLevel
  *
- * Sets the given id as new default-destination for debug-messages.
+ * from http://c-faq.com/varargs/handoff.html:
+
+   It's a good idea to write two versions of it: one (like verror) which
+   accepts a va_list and does the work, and one (like the revised error) which
+   is a simple wrapper.
+
  */
-void representationsDebugMessageSetDefaultDestination(
-    struct RepresentationConfig *config, const NDLComId destinationId);
+void vrepresentationsDebugMessagePrintLevel(struct RepresentationConfig *config,
+                                            const int messageLevel,
+                                            const char *format, va_list argp);
 
 #ifdef __cplusplus
 }
