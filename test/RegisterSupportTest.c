@@ -29,6 +29,9 @@ char *assignValueToVarname() {
     REGISTER_ASSIGN(test2, 12);
     mu_assert("setting to 12", REGISTERNAME_TO_VARNAME(test2) == 12);
 
+    mu_assert("random additional test to prevent -Wunused-variable",
+              regInfo_test2.props->type == REPRESENTATIONS_REGISTER_UINT16);
+
     return 0;
 }
 
