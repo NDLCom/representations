@@ -251,6 +251,19 @@ void representationMapperRegister(struct RepresentationConfig *config,
                                   const RepresentationMapperFunction callback,
                                   void *context);
 
+/**
+ * @brief the registerWrite-callback which is used for the deviceId register
+ *
+ * Activated after calling "representationConfigRegister()"
+ *
+ * Will take care that the internal mechanism of the Node+Bridge know the
+ * updated deviceId after writing to the corresponding register. Provided here
+ * so that others can wrap their own callback around this one, and forward the
+ * pointers to make the magic happen.
+ */
+void ndlcomDeviceIdWriteCallback(struct RegisterInformation *info,
+                                const RepresentationsRegisterValue *toBeWrittenFrom);
+
 #ifdef __cplusplus
 }
 #endif /*__cplusplus*/
