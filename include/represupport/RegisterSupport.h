@@ -315,7 +315,7 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  * NOTE: initializes to given value!
  */
 #define CREATE_REGISTER_VAR(cType, varName, initialValue)                      \
-    static cType varName = initialValue;
+    cType varName = initialValue;
 
 /**
  * some naming conversions. to have common prefixed names for different
@@ -352,7 +352,7 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  */
 #define CREATE_REGISTER_INFO(infoName, address, readCallback, writeCallback,   \
                              context, propsPointer, actualRegisterId)          \
-    static struct RegisterInformation infoName =                               \
+    struct RegisterInformation infoName =                               \
         {/** explicit casting, required by the gcc-4.8 of psoc creator... */   \
          ((void *)address),                                                    \
          readCallback,                                                         \
