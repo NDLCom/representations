@@ -22,5 +22,6 @@ int main()
         }
     }
 
+    fprintf("test successfull\n");
     return result;
 }

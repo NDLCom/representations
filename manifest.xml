@@ -1,6 +1,6 @@
 <package>
     <description brief="representations">
-       DFKI collection of common data structures
+       Collection of common data structures used in NDLCom packets
     </description>
     <depend package="ndlcom/ndlcom"/>
 </package>
