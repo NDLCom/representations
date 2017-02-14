@@ -22,6 +22,6 @@ int main()
         }
     }
 
-    fprintf("test successfull\n");
+    fprintf(stderr, "test successfull\n");
     return result;
 }
