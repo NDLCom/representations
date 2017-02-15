@@ -22,6 +22,8 @@ int main()
         }
     }
 
-    fprintf(stderr, "test successfull\n");
+    // do not print anything, as this test will be executed on every native
+    // compilation run.
+    //fprintf(stderr, "test successfull\n");
     return result;
 }
