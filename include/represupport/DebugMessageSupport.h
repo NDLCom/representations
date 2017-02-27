@@ -79,7 +79,8 @@ void representationsDebugMessagePrintLevel(struct RepresentationConfig *config,
  */
 void vrepresentationsDebugMessagePrintLevel(struct RepresentationConfig *config,
                                             const int messageLevel,
-                                            const char *format, va_list argp);
+                                            const char *format, va_list argp)
+    __attribute((format(printf, 3, 0)));
 
 #ifdef __cplusplus
 }
