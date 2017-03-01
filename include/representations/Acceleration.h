@@ -19,7 +19,7 @@ struct Acceleration
 namespace representations
 {
     struct Acceleration : public ::Acceleration {} __attribute__((packed));
-};
+}
 #endif
 
 #endif/*_REPRESENTATIONS_ACCELERATION_H_*/
