@@ -145,6 +145,8 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
     
     {202, "ForwardDynamicsMessage", FIXED_PACKET_SIZE, "ForwardDynamicsMessage.h"},
     {203, "BackwardDynamicsMessage", FIXED_PACKET_SIZE, "BackwardDynamicsMessage.h"},
+
+    {230, "MyType", FIXED_PACKET_SIZE, "MyType.h"},
     
     // end-of-list
     {0,0,0,0}
