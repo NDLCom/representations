@@ -1,10 +1,10 @@
 # representations
 
-When electronic devices are communicating with each other, they need to use a
-common data representation to serialize and deserialize data.
-
-This libraray defines a set of messages as [c-structs](include/representations)
-in a number of header files.
+When electronic devices are communicating with each other, they need a common
+data representation to serialize and deserialize data. This libraray defines a
+set of messages as [c-structs](include/representations) in a number of header
+files. Each distinct message is identified by the id contained in the first byte of a
+received binary blob, which is choosen before compile-time in [names.c](src/names.c).
 
 ## adding new types
 
@@ -48,3 +48,10 @@ in a number of header files.
        // end-of-list
        {0,0,0,0}
   ```
+
+## History
+
+![DFKI](doc/dfki-logo.png)
+
+Developed at [DKFI RIC Bremen](http://robotik.dfki-bremen.de/en/startpage.html)
+during the iStruct and SeeGrip projects
