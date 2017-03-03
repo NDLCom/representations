@@ -2,10 +2,7 @@
 #define REPRESENTATIONSUPPORT_H
 
 #include "representations/Representation.h"
-#define WITH_REGISTER 1
-#if WITH_REGISTER
 #include "represupport/RegisterSupport.h"
-#endif
 #include "represupport/RepresentationTimestamp.h"
 
 // this is a straight dependency to ndlcom... makes me unhappy... well...
@@ -142,7 +139,6 @@ struct RepresentationConfig {
      * - The name "timeOffset" would be better?
      */
     RepresentationTimestamp missionStart;
-#if WITH_REGISTER
     /**
      * @brief holds information about known registers of an instance
      *
@@ -160,7 +156,6 @@ struct RepresentationConfig {
      * devices: The NDLCom-deviceId...
      */
     struct RegisterInformation regInfo_ndlcomOwnDeviceId;
-#endif
 };
 
 void representationConfigInit(struct RepresentationConfig *config,

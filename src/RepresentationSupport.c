@@ -9,7 +9,6 @@
 
 #include <string.h>
 
-#if WITH_REGISTER
 /**
  * @brief Unchangable deviceId register, which every ndlcom-instance has
  *
@@ -18,14 +17,12 @@
  */
 CREATE_REGISTER_PROPS(REGISTERNAME_TO_PROPSNAME(ndlcomOwnDeviceId), 0, uint8_t,
                       "Current node id")
-#endif
 
 /* forward decl */
 void representationMapperHandleMessage(void *context,
                                        const struct NDLComHeader *header,
                                        const void *payload, const void *origin);
 
-#if WITH_REGISTER
 /**
  * @brief Called when "registerValueWrite" received for deviceId register
  */
@@ -56,7 +53,6 @@ void ndlcomDeviceIdReadCallback(const struct RegisterInformation *info,
     const struct NDLComNode *node = (const struct NDLComNode *)info->context;
     toBeReadInto->as.uint8 = ndlcomNodeGetOwnDeviceId(node);
 }
-#endif
 
 void representationConfigInit(struct RepresentationConfig *config,
                               RepresentationsRegisterId firstDynamicRegisterId,
@@ -72,7 +68,6 @@ void representationConfigInit(struct RepresentationConfig *config,
      */
     config->missionStart = config->getTimestamp();
 
-#if WITH_REGISTER
     registerStorageInit(&config->storage, firstDynamicRegisterId);
     /**
      * The address is not used in the moment as we call the accessor-function
@@ -86,7 +81,6 @@ void representationConfigInit(struct RepresentationConfig *config,
     config->regInfo_ndlcomOwnDeviceId.props = &regProps_ndlcomOwnDeviceId;
     /* and finally: make this register great again */
     registerStorageAdd(&config->storage, &config->regInfo_ndlcomOwnDeviceId);
-#endif
 
     /**
      * where to send strings to
@@ -113,7 +107,6 @@ void representationConfigInit(struct RepresentationConfig *config,
     representationMapperRegister(
         config, REPRESENTATIONS_REPRESENTATION_ID_RepresentationsPing,
         &pingHandler, config);
-#if WITH_REGISTER
     representationMapperRegister(
         config, REPRESENTATIONS_REPRESENTATION_ID_RegisterValueWrite,
         &registerValueWriteHandler, config);
@@ -123,7 +116,6 @@ void representationConfigInit(struct RepresentationConfig *config,
     representationMapperRegister(
         config, REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionQuery,
         &registerDescriptionQueryHandler, config);
-#endif
     /* routing table. NOTE: only the "request" handled automatically */
     representationMapperRegister(
         config, REPRESENTATIONS_REPRESENTATION_ID_RepresentationsRoutingTable,
