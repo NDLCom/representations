@@ -8,3 +8,4 @@ Version: @PROJECT_VERSION@
 Libs: -L${libdir} -l@PROJECT_NAME@
 # the explicit binary dir is needed 'cause 'o the generated header "id.h"
 Cflags: -I@CMAKE_CURRENT_SOURCE_DIR@/include -I@CMAKE_CURRENT_BINARY_DIR@/include
+Requires: ndlcom

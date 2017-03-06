@@ -7,3 +7,4 @@ Description: Data structures for data exchange.
 Version: @PROJECT_VERSION@
 Libs: -L${libdir} -lrepresentations
 Cflags: -I${includedir}
+Requires: ndlcom

@@ -1,0 +1,115 @@
+#include "represupport/RegisterHandler.h"
+#include "represupport/RegisterTypes.h"
+#include "represupport/RepresentationSupport.h"
+
+#include "representations/id.h"
+
+#include <string.h> // strlen+memcpy
+
+void registerDescriptionQueryHandler(void *context,
+                                     const struct NDLComHeader *header,
+                                     const void *payload, const void *origin) {
+
+    const struct RepresentationConfig *config =
+        (const struct RepresentationConfig *)context;
+    const struct RegisterDescriptionQuery *query =
+        (const struct RegisterDescriptionQuery *)payload;
+    struct RegisterDescriptionResponse response = {{0}};
+
+    const char *desc = NULL;
+
+    response.mRegisterId = query->mRegisterId;
+
+    struct RegisterInformation *info =
+        registerInfoForId(&config->storage, query->mRegisterId);
+
+    /* ignore queries for invalid register-ids */
+    if (info == NULL) {
+        return;
+    }
+
+    desc = info->props->description;
+
+    // two cases:
+    // - there is a description, which we return in the relevant packet
+    // - there is none. then we return an empty response packet
+    if (desc) {
+        size_t txtLen = strlen(desc);
+        size_t dataLen = (sizeof(response) + sizeof(char) * txtLen);
+        uint8_t dataToSend[NDLCOM_MAX_PAYLOAD_SIZE];
+        memcpy(dataToSend, &response, sizeof(response));
+        memcpy(dataToSend + sizeof(response), desc, sizeof(char) * txtLen);
+        representationSend(
+            config,
+            REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionResponse,
+            header->mSenderId, dataToSend, dataLen);
+    } else {
+        representationSend(
+            config,
+            REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionResponse,
+            header->mSenderId, &response, sizeof(response));
+    }
+}
+
+void registerValueQueryHandler(void *context, const struct NDLComHeader *header,
+                               const void *payload, const void *origin) {
+
+    struct RepresentationConfig *config =
+        (struct RepresentationConfig *)context;
+    const struct RegisterValueQuery *query =
+        (const struct RegisterValueQuery *)payload;
+    struct RegisterValueResponse response =  {{0}};
+
+    const struct RegisterInformation *info =
+        registerInfoForId(&config->storage, query->mRegisterId);
+
+    response.mRegisterId = query->mRegisterId;
+
+    if (info == NULL) {
+        /* there is no register for this id, set the type to "error". note that
+         * we will send a package nevertheless! */
+        response.mValue.type = REPRESENTATIONS_REGISTER_ERROR;
+    } else {
+
+        response.mValue.type = info->props->type;
+
+        /** not having a read-callback... well, its a pointer, so check it anyways */
+        if (info->readCallback) {
+            info->readCallback(info, &response.mValue);
+        }
+    }
+
+    /* we have to respond an error-message, even for lookup failures */
+    representationSend(config,
+                       REPRESENTATIONS_REPRESENTATION_ID_RegisterValueResponse,
+                       header->mSenderId, &response, sizeof(response));
+}
+
+void registerValueWriteHandler(void *context, const struct NDLComHeader *header,
+                               const void *payload, const void *origin) {
+
+    struct RepresentationConfig *config =
+        (struct RepresentationConfig *)context;
+    const struct RegisterValueWrite *write =
+        (const struct RegisterValueWrite *)payload;
+    /* lookup info from database */
+    struct RegisterInformation *info =
+        registerInfoForId(&config->storage, write->mRegisterId);
+    /*
+     * hrmpf... ignore writes to invalid ids or types. some kind of error
+     * message would be helpfull...
+     */
+    if (info == NULL) {
+        return;
+    }
+    /*
+     * be sure that the commanded type matches the known type
+     */
+    if (write->mValue.type != info->props->type) {
+        return;
+    }
+    /* not having a write-callback would mean "read-only" register */
+    if (info->writeCallback) {
+        info->writeCallback(info, &write->mValue);
+    }
+}
