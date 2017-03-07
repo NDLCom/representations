@@ -12,11 +12,13 @@
 /**
  * @brief Unchangable deviceId register, which every ndlcom-instance has
  *
- * Always uses registerId "0" without description
+ * Always uses registerId "0" with a minimal description
  *
  */
+CREATE_REGISTER_DESC(REGISTERNAME_TO_DESCNAME(ndlcomOwnDeviceId),
+                     "Current node id");
 CREATE_REGISTER_PROPS(REGISTERNAME_TO_PROPSNAME(ndlcomOwnDeviceId), 0, uint8_t,
-                      "Current node id")
+                      REGISTERNAME_TO_DESCNAME(ndlcomOwnDeviceId))
 
 /* forward decl */
 void representationMapperHandleMessage(void *context,
@@ -127,6 +129,7 @@ void representationConfigInit(struct RepresentationConfig *config,
     representationPacketHandlerInit(&config->registerDescriptionQueryHandler,
                                     REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionQuery,
                                     registerDescriptionQueryHandler, config);
+    representationPacketHandlerRegister(config, &config->registerDescriptionQueryHandler);
 
     /* routing table. NOTE: only the "request" sub-type is handled automatically */
     representationPacketHandlerInit(&config->routingTableHandler,

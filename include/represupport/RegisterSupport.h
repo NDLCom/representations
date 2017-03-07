@@ -353,6 +353,9 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  *
  * The runtime-info contains a lot of of pointers, the callbacks as well as the
  * linked-list anchors.
+ *
+ * NOTE: although this "info" struct may contain a seemingly valid "registerId"
+ * for static registers, you sill have to register the register at the storage.
  */
 #define CREATE_REGISTER_INFO(infoName, address, readCallback, writeCallback,   \
                              context, propsPointer, actualRegisterId)          \

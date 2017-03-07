@@ -90,7 +90,7 @@ registerStorageAdd(struct RegisterStorage *storage,
          */
         storage->mostRecentDynamicRegisterId++;
     } else {
-        registerIdToBeUsed = entry->actualRegisterId;
+        registerIdToBeUsed = entry->props->intendedRegisterId;
     }
 
     /*
