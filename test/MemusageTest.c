@@ -5,6 +5,7 @@
 #include "ndlcom/NodeHandler.h"
 #include "ndlcom/BridgeHandler.h"
 #include "ndlcom/Bridge.h"
+#include "ndlcom/Node.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -20,6 +21,8 @@ char *testVariousSizesInC() {
               sizeof(struct NDLComNodeHandler) == 48);
     mu_assert("sizeof(struct NDLComExternalInterface) == 344",
               sizeof(struct NDLComExternalInterface) == 344);
+    mu_assert("sizeof(struct NDLComNode) == 328",
+              sizeof(struct NDLComNode) == 328);
     mu_assert("sizeof(struct NDLComBridge) == 2088",
               sizeof(struct NDLComBridge) == 2088);
 
