@@ -49,8 +49,11 @@ int main(int argc, char *argv[]) {
     representationConfigRegister(&config, &node);
 
     // we do not need a "context" pointer, just use zero
-    representationMapperRegister(
-        &config, REPRESENTATIONS_REPRESENTATION_ID_ForceTorque, callbackFkt, 0);
+    struct RepresentationPacketHandler handler;
+    representationPacketHandlerInit(
+        &handler, REPRESENTATIONS_REPRESENTATION_ID_ForceTorque, callbackFkt,
+        0);
+    representationPacketHandlerRegister(&config, &handler);
 
     printf("setup done, press any key to exit\n");
 

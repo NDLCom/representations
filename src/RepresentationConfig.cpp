@@ -20,7 +20,8 @@ Config::Config(struct NDLComNode &node,
 void Config::register_c_Callback(const RepresentationId id,
                                  RepresentationMapperFunction callback,
                                  void *context) {
-    representationMapperRegister(&config, id, callback, context);
+#warning "missing..."
+//    representationMapperRegister(&config, id, callback, context);
 }
 
 void Config::registerHandler() {

@@ -26,8 +26,8 @@ char *testVariousSizesInC() {
     mu_assert("sizeof(struct NDLComBridge) == 2088",
               sizeof(struct NDLComBridge) == 2088);
 
-    mu_assert("sizeof(struct RepresentationConfig) == 4272",
-              sizeof(struct RepresentationConfig) == 4272);
+    mu_assert("sizeof(struct RepresentationConfig) == 512",
+              sizeof(struct RepresentationConfig) == 512);
     // this is a real fatty... not sure if this will fit into a threaded
     // chibios env...
     mu_assert("sizeof(struct TableOfTables) == 66048",

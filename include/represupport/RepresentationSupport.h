@@ -8,6 +8,7 @@
 // this is a straight dependency to ndlcom... makes me unhappy... well...
 #include "ndlcom/Node.h"
 #include "ndlcom/NodeHandler.h"
+#include "ndlcom/list.h"
 
 #include <stddef.h>
 
@@ -69,11 +70,18 @@ typedef RepresentationTimestamp (*RepresentationTimestampGet)();
  * context-pointer. The context pointer can be given by the user during
  * registration of the handler.
  */
-struct RepresentationHandler {
+struct RepresentationPacketHandler {
     /** our own context, passed into the callback when called */
     void *context;
     /** the actual function which is called */
     RepresentationMapperFunction callback;
+    /**
+     * Individual handlers are stored in a linked list which is traversed
+     * during handling of each message.
+     */
+    struct list_head list;
+    /** which id is handled */
+    RepresentationId packetId;
 };
 
 /**
@@ -88,13 +96,20 @@ struct RepresentationHandler {
  */
 struct RepresentationConfig {
     /**
-     * One callback per representation id...? Should one id have multple
-     * handlers?  Wouldbe nice, but more complicated...
-     *
-     * Also, this table is very large -- 256*4*2 makes 4k... some people will
-     * not like this... another reason to switch to linked lists...
+     * uses a linked list to store individual handlers accociated which each
+     * packetId. The list may have multiple handlers packetId
      */
-    struct RepresentationHandler table[MAXOF(RepresentationId) + 1];
+    struct list_head representationHandlerList;
+
+    struct RepresentationPacketHandler pingHandler;
+    struct RepresentationPacketHandler routingTableHandler;
+    struct RepresentationPacketHandler registerValueQueryHandler;
+    struct RepresentationPacketHandler registerValueWriteHandler;
+    struct RepresentationPacketHandler registerDescriptionQueryHandler;
+    struct RepresentationPacketHandler resumeHandler;
+    struct RepresentationPacketHandler stopHandler;
+    struct RepresentationPacketHandler resetHandler;
+
     /**
      * @brief Will be called from NDLComNode when a packet "for us" got received
      *
@@ -234,17 +249,26 @@ void representationSend(const struct RepresentationConfig *config,
                         const size_t dataLen);
 
 /**
- * @brief Add a new handler function for the given "packetId"
- * 
- * @param config
+ * @brief initialize
+ *
+ * @param handler
  * @param packetId
  * @param callback
  * @param context pointer passed into the callback function when invoked
  */
-void representationMapperRegister(struct RepresentationConfig *config,
-                                  const RepresentationId packetId,
-                                  const RepresentationMapperFunction callback,
-                                  void *context);
+void representationPacketHandlerInit(
+    struct RepresentationPacketHandler *handler, RepresentationId packetId,
+    RepresentationMapperFunction callback, void *context);
+
+/**
+ * @brief register
+ * 
+ * @param config
+ * @param handler
+ */
+void representationPacketHandlerRegister(
+    struct RepresentationConfig *config,
+    struct RepresentationPacketHandler *handler);
 
 /**
  * @brief the registerWrite-callback which is used for the deviceId register
