@@ -72,6 +72,10 @@ endif(SEEMS_TO_BE_POSIX)
 # variable in this file. so we glob it. but that needs a rerun of cmake once in
 # a while, since it can't detect adding of new files
 FILE(GLOB MESSAGE_HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/include/representations/*.h)
+# special version of this list, where the relative path will be passed into the
+# "generate-c-getsize" program, which will turn these into include-statements
+FILE(GLOB MESSAGE_HEADERS_RELATIVE RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/representations/*.h)
 FILE(GLOB SUPPORT_HEADERS_C ${CMAKE_CURRENT_SOURCE_DIR}/include/represupport/*.h)
 if(SEEMS_TO_BE_POSIX)
     FILE(GLOB SUPPORT_HEADERS_CPP ${CMAKE_CURRENT_SOURCE_DIR}/include/represupport/*.hpp)
@@ -94,7 +98,7 @@ target_link_libraries(${PROJECT_NAME} ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES})
 add_custom_command(OUTPUT ${GENERATED_GETSIZE}
     COMMAND mkdir -p `dirname ${GENERATED_GETSIZE}`
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
-    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize ${MESSAGE_HEADERS} > ${GENERATED_GETSIZE}_tmp
+    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize ${MESSAGE_HEADERS_RELATIVE} > ${GENERATED_GETSIZE}_tmp
     # create a ${DEFINES_H}_tmp file and only if this succeeds, rename it to ${DEFINES_H}
     COMMAND mv ${GENERATED_GETSIZE}_tmp ${GENERATED_GETSIZE}
     DEPENDS ${MESSAGE_HEADERS} ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c
