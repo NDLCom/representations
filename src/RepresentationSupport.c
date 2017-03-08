@@ -16,7 +16,7 @@
  *
  */
 CREATE_REGISTER_DESC(REGISTERNAME_TO_DESCNAME(ndlcomOwnDeviceId),
-                     "Current node id");
+                     "Current node id")
 CREATE_REGISTER_PROPS(REGISTERNAME_TO_PROPSNAME(ndlcomOwnDeviceId), 0, uint8_t,
                       REGISTERNAME_TO_DESCNAME(ndlcomOwnDeviceId))
 
