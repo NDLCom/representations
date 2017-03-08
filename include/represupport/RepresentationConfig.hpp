@@ -48,20 +48,6 @@ class Config : public ndlcom::NodeHandlerBase {
     void registerHandler() override final;
     void deregisterHandler() override final;
 
-    /**
-     * register additional callbacks.
-     * 
-     * NOTE: a number of callbacks are present by default!
-     * - Ping
-     * - RegisterValueWrite, RegisterValueQuery, RegisterDescriptionQuery
-     * - RepresentationsRoutingTable (only handles requests...)
-     *
-     * Only one callback can be present for each mBase-id...
-     */
-    void register_c_Callback(const RepresentationId id,
-                             RepresentationMapperFunction callback,
-                             void *context);
-
   public:
     struct RepresentationConfig config;
 };

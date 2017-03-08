@@ -35,11 +35,6 @@ char *customTimestampFunction() {
     return 0;
 }
 
-char *initConfig() {
-#warning "add more tests"
-    return 0;
-}
-
 char *packetPrepare() {
     struct Representation repre = {0};
     representationPreparePacket(&config, 19, &repre, sizeof(repre));
@@ -55,7 +50,6 @@ char *RepresentationSupportTest() {
     // common "config" struct
     representationConfigInitDefault(&config, 1);
 
-    mu_run_test(initConfig);
     mu_run_test(test);
     mu_run_test(packetPrepare);
     
