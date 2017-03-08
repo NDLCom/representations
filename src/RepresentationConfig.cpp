@@ -17,12 +17,6 @@ Config::Config(struct NDLComNode &node,
 }
 #endif
 
-void Config::register_c_Callback(const RepresentationId id,
-                                 RepresentationMapperFunction callback,
-                                 void *context) {
-    representationMapperRegister(&config, id, callback, context);
-}
-
 void Config::registerHandler() {
     /* will also register the internal NDLComNodeHandler */
     representationConfigRegister(&config, &caller);

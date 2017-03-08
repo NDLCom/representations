@@ -18,6 +18,7 @@ struct NDLComNode nodeSenderOfRequests;
 struct NDLComNode node;
 struct RepresentationConfig configSenderOfRequests;
 struct RepresentationConfig config;
+struct RepresentationPacketHandler requestHandler;
 
 /** this datastructure shall move to "RoutingTableSupport.h" */
 struct CollectedRoutingTables {
@@ -138,9 +139,12 @@ char *RoutingTableHandlerTest() {
     representationConfigRegister(&configSenderOfRequests,
                                  &nodeSenderOfRequests);
 
-    representationMapperRegister(
-        &configSenderOfRequests, REPRESENTATIONS_REPRESENTATION_ID_RepresentationsRoutingTable,
-        &routingTableHandleResponse, &collectedTables);
+    representationPacketHandlerInit(
+        &requestHandler,
+        REPRESENTATIONS_REPRESENTATION_ID_RepresentationsRoutingTable,
+        routingTableHandleResponse, &collectedTables);
+    representationPacketHandlerRegister(&configSenderOfRequests,
+                                        &requestHandler);
 
     mu_run_test(generalTest);
     return 0;

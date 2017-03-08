@@ -33,22 +33,19 @@ void registerDescriptionQueryHandler(void *context,
     // two cases:
     // - there is a description, which we return in the relevant packet
     // - there is none. then we return an empty response packet
-    if (desc) {
-        size_t txtLen = strlen(desc);
-        size_t dataLen = (sizeof(response) + sizeof(char) * txtLen);
-        uint8_t dataToSend[NDLCOM_MAX_PAYLOAD_SIZE];
-        memcpy(dataToSend, &response, sizeof(response));
-        memcpy(dataToSend + sizeof(response), desc, sizeof(char) * txtLen);
-        representationSend(
-            config,
-            REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionResponse,
-            header->mSenderId, dataToSend, dataLen);
-    } else {
-        representationSend(
-            config,
-            REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionResponse,
-            header->mSenderId, &response, sizeof(response));
-    }
+    //
+    // both cases: send data produced by the following conundrum:
+    size_t txtLen =
+        strnlen(desc, NDLCOM_MAX_PAYLOAD_SIZE -
+                          sizeof(struct RegisterDescriptionResponse));
+    size_t dataLen = (sizeof(response) + sizeof(char) * txtLen);
+    uint8_t dataToSend[NDLCOM_MAX_PAYLOAD_SIZE];
+    memcpy(dataToSend, &response, sizeof(response));
+    memcpy(dataToSend + sizeof(response), desc, sizeof(char) * txtLen);
+    representationSend(
+        config,
+        REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionResponse,
+        header->mSenderId, dataToSend, dataLen);
 }
 
 void registerValueQueryHandler(void *context, const struct NDLComHeader *header,

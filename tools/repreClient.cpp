@@ -201,7 +201,7 @@ int main(int argc, char *argv[]) {
     std::weak_ptr<represupport::Config> p =
         node.lock()->createNodeHandler<represupport::Config>(1);
     // this is just for demo-purpose:
-    p.lock()->register_c_Callback(19, callbackFkt, nullptr);
+    //p.lock()->register_c_Callback(19, callbackFkt, nullptr);
 
     bridge.enablePrintMiss();
 

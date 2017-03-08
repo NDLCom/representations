@@ -35,17 +35,6 @@ char *customTimestampFunction() {
     return 0;
 }
 
-char *initConfig() {
-    mu_assert("number of per-id-callbacks",
-              sizeof(config.table) / sizeof(config.table[0]) == 256);
-    mu_assert(
-        "minimum supported callbacks",
-        config.table[REPRESENTATIONS_REPRESENTATION_ID_RESUME].callback &&
-            config.table[REPRESENTATIONS_REPRESENTATION_ID_STOP].callback);
-
-    return 0;
-}
-
 char *packetPrepare() {
     struct Representation repre = {0};
     representationPreparePacket(&config, 19, &repre, sizeof(repre));
@@ -61,7 +50,6 @@ char *RepresentationSupportTest() {
     // common "config" struct
     representationConfigInitDefault(&config, 1);
 
-    mu_run_test(initConfig);
     mu_run_test(test);
     mu_run_test(packetPrepare);
     

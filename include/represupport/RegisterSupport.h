@@ -327,11 +327,15 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
 #define REGISTERNAME_TO_VARNAME(registerName) regVar_##registerName
 #define REGISTERNAME_TO_INFONAME(registerName) regInfo_##registerName
 #define REGISTERNAME_TO_PROPSNAME(registerName) regProps_##registerName
+#define REGISTERNAME_TO_DESCNAME(registerName) regDesc_##registerName
 #define REGISTERNAME_TO_READ_CB(registerName) regReadCb_##registerName
 #define REGISTERNAME_TO_WRITE_CB(registerName) regWriteCb_##registerName
 
 #define REGISTER_ASSIGN(registerName, value)                                   \
     REGISTERNAME_TO_VARNAME(registerName) = value
+
+#define CREATE_REGISTER_DESC(descName, registerDesc)                           \
+    const static char descName[] = registerDesc;
 
 /**
  * @brief declare and define constant properties of register
@@ -349,10 +353,13 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  *
  * The runtime-info contains a lot of of pointers, the callbacks as well as the
  * linked-list anchors.
+ *
+ * NOTE: although this "info" struct may contain a seemingly valid "registerId"
+ * for static registers, you sill have to register the register at the storage.
  */
 #define CREATE_REGISTER_INFO(infoName, address, readCallback, writeCallback,   \
                              context, propsPointer, actualRegisterId)          \
-    struct RegisterInformation infoName =                               \
+    struct RegisterInformation infoName =                                      \
         {/** explicit casting, required by the gcc-4.8 of psoc creator... */   \
          ((void *)address),                                                    \
          readCallback,                                                         \
@@ -369,8 +376,9 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  */
 #define CREATE_REGISTER(cType, registerName, address, registerId,              \
                         readCallback, writeCallback, registerDesc)             \
+    CREATE_REGISTER_DESC(REGISTERNAME_TO_DESCNAME(registerName), registerDesc) \
     CREATE_REGISTER_PROPS(REGISTERNAME_TO_PROPSNAME(registerName), registerId, \
-                          cType, (const char *)registerDesc)                   \
+                          cType, REGISTERNAME_TO_DESCNAME(registerName)) \
     CREATE_REGISTER_INFO(REGISTERNAME_TO_INFONAME(registerName), address,      \
                          readCallback, writeCallback, ((void *)0),             \
                          &REGISTERNAME_TO_PROPSNAME(registerName), registerId)
@@ -432,12 +440,25 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
         registerDesc)
 
 /**
+ * another variant of the macro, which allows to give the read/write callbacks
+ * directly
+ */
+#define CREATE_DYNAMIC_REGISTER_WITH_CB(cType, registerName, initialValue,     \
+                                        readCallback, writeCallback,           \
+                                        registerDesc)                          \
+    CREATE_REGISTER_VAR(cType, REGISTERNAME_TO_VARNAME(registerName),          \
+                        initialValue)                                          \
+    CREATE_DYNAMIC_REGISTER_FULL(cType, registerName,                          \
+                                 &REGISTERNAME_TO_VARNAME(registerName),       \
+                                 readCallback, writeCallback, registerDesc)
+
+/**
  * Static registers don't need descriptions, won't be queried anyways.
  */
 #define CREATE_STATIC_REGISTER_FULL(cType, registerName, address, registerId,  \
                                     readCallback, writeCallback)               \
     CREATE_REGISTER(cType, registerName, address, registerId, readCallback,    \
-                    writeCallback, ((void *)0))
+                    writeCallback, "")
 
 /**
  * use default callbacks
@@ -460,10 +481,23 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
                                 &registerDefaultValueWriteCallback)
 
 /**
+ * another variant of the macro, which allows to give the read/write callbacks
+ * directly
+ */
+#define CREATE_STATIC_REGISTER_WITH_CB(cType, registerName, initialValue,      \
+                                       registerId, readCallback,               \
+                                       writeCallback)                          \
+    CREATE_REGISTER_VAR(cType, REGISTERNAME_TO_VARNAME(registerName),          \
+                        initialValue)                                          \
+    CREATE_STATIC_REGISTER_FULL(cType, registerName,                           \
+                                &REGISTERNAME_TO_VARNAME(registerName),        \
+                                registerId, readCallback, writeCallback)
+
+/**
  * a very simple one
  */
 #define CREATE_DYNAMIC_REGISTER_SHORT(cType, registerName)                     \
-    CREATE_DYNAMIC_REGISTER_WITH_VAR(cType, registerName, 0, NULL)
+    CREATE_DYNAMIC_REGISTER_WITH_VAR(cType, registerName, 0, "")
 
 #ifdef __cplusplus
 }

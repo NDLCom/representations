@@ -12,11 +12,13 @@
 /**
  * @brief Unchangable deviceId register, which every ndlcom-instance has
  *
- * Always uses registerId "0" without description
+ * Always uses registerId "0" with a minimal description
  *
  */
+CREATE_REGISTER_DESC(REGISTERNAME_TO_DESCNAME(ndlcomOwnDeviceId),
+                     "Current node id")
 CREATE_REGISTER_PROPS(REGISTERNAME_TO_PROPSNAME(ndlcomOwnDeviceId), 0, uint8_t,
-                      "Current node id")
+                      REGISTERNAME_TO_DESCNAME(ndlcomOwnDeviceId))
 
 /* forward decl */
 void representationMapperHandleMessage(void *context,
@@ -61,6 +63,8 @@ void representationConfigInit(struct RepresentationConfig *config,
     bzero(config, sizeof(struct RepresentationConfig));
     config->getTimestamp = getter;
 
+    INIT_LIST_HEAD(&config->representationHandlerList);
+
     /*
      * Zero the "current mission time" on "now"...
      *
@@ -93,33 +97,45 @@ void representationConfigInit(struct RepresentationConfig *config,
      *
      * stopping and resume:
      */
-    representationMapperRegister(config,
-                                 REPRESENTATIONS_REPRESENTATION_ID_RESUME,
-                                 &representationResumeDevice, config);
-    representationMapperRegister(config, REPRESENTATIONS_REPRESENTATION_ID_STOP,
-                                 &representationStopDevice, config);
-    representationMapperRegister(config,
-                                 REPRESENTATIONS_REPRESENTATION_ID_RESET,
-                                 &representationResetDevice, config);
+    representationPacketHandlerInit(&config->resumeHandler,
+                                    REPRESENTATIONS_REPRESENTATION_ID_RESUME,
+                                    representationResumeDevice, config);
+    representationPacketHandlerRegister(config, &config->resumeHandler);
+    representationPacketHandlerInit(&config->stopHandler,
+                                    REPRESENTATIONS_REPRESENTATION_ID_STOP,
+                                    representationStopDevice, config);
+    representationPacketHandlerRegister(config, &config->stopHandler);
+    representationPacketHandlerInit(&config->resetHandler,
+                                    REPRESENTATIONS_REPRESENTATION_ID_RESET,
+                                    representationResetDevice, config);
+    representationPacketHandlerRegister(config, &config->resetHandler);
+
     /**
      * ping and register handlers:
      */
-    representationMapperRegister(
-        config, REPRESENTATIONS_REPRESENTATION_ID_RepresentationsPing,
-        &pingHandler, config);
-    representationMapperRegister(
-        config, REPRESENTATIONS_REPRESENTATION_ID_RegisterValueWrite,
-        &registerValueWriteHandler, config);
-    representationMapperRegister(
-        config, REPRESENTATIONS_REPRESENTATION_ID_RegisterValueQuery,
-        &registerValueQueryHandler, config);
-    representationMapperRegister(
-        config, REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionQuery,
-        &registerDescriptionQueryHandler, config);
-    /* routing table. NOTE: only the "request" handled automatically */
-    representationMapperRegister(
-        config, REPRESENTATIONS_REPRESENTATION_ID_RepresentationsRoutingTable,
-        &routingTableRequestHandler, config);
+    representationPacketHandlerInit(&config->pingHandler,
+                                    REPRESENTATIONS_REPRESENTATION_ID_RepresentationsPing,
+                                    pingHandler, config);
+    representationPacketHandlerRegister(config, &config->pingHandler);
+
+    representationPacketHandlerInit(&config->registerValueQueryHandler,
+                                    REPRESENTATIONS_REPRESENTATION_ID_RegisterValueQuery,
+                                    registerValueQueryHandler, config);
+    representationPacketHandlerRegister(config, &config->registerValueQueryHandler);
+    representationPacketHandlerInit(&config->registerValueWriteHandler,
+                                    REPRESENTATIONS_REPRESENTATION_ID_RegisterValueWrite,
+                                    registerValueWriteHandler, config);
+    representationPacketHandlerRegister(config, &config->registerValueWriteHandler);
+    representationPacketHandlerInit(&config->registerDescriptionQueryHandler,
+                                    REPRESENTATIONS_REPRESENTATION_ID_RegisterDescriptionQuery,
+                                    registerDescriptionQueryHandler, config);
+    representationPacketHandlerRegister(config, &config->registerDescriptionQueryHandler);
+
+    /* routing table. NOTE: only the "request" sub-type is handled automatically */
+    representationPacketHandlerInit(&config->routingTableHandler,
+                                    REPRESENTATIONS_REPRESENTATION_ID_RepresentationsRoutingTable,
+                                    routingTableRequestHandler, config);
+    representationPacketHandlerRegister(config, &config->routingTableHandler);
 
     /**
      * This initializes the common handler called for every packet directed at
@@ -183,20 +199,30 @@ void representationMapperHandleMessage(void *context,
         return;
     }
 
-    /* and call a handler, if one was registered */
-    if (config->table[repre->mId].callback) {
-        config->table[repre->mId].callback(config->table[repre->mId].context,
-                                           header, payload, origin);
+    /* iterate all known handlers, and call these which match the packetId */
+    struct RepresentationPacketHandler *handler, *temp;
+    list_for_each_entry_safe(handler, temp,
+            &config->representationHandlerList, list) {
+        if (handler->packetId == repre->mId) {
+            handler->callback(handler->context, header, payload, origin);
+        }
     }
 }
 
-/* register new per-id handler */
-void representationMapperRegister(struct RepresentationConfig *config,
-                                  const RepresentationId packetId,
-                                  const RepresentationMapperFunction callback,
-                                  void *context) {
-    config->table[packetId].callback = callback;
-    config->table[packetId].context = context;
+void representationPacketHandlerInit(
+    struct RepresentationPacketHandler *handler, RepresentationId packetId,
+    RepresentationMapperFunction callback, void *context) {
+    INIT_LIST_HEAD(&handler->list);
+    handler->packetId = packetId;
+    handler->context = context;
+    handler->callback = callback;
+}
+
+/* register new packetId handler */
+void representationPacketHandlerRegister(
+    struct RepresentationConfig *config,
+    struct RepresentationPacketHandler *handler) {
+    list_add(&handler->list, &config->representationHandlerList);
 }
 
 /* similar to a constructor in c++ */
