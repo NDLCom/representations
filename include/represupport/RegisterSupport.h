@@ -440,6 +440,19 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
         registerDesc)
 
 /**
+ * another variant of the macro, which allows to give the read/write callbacks
+ * directly
+ */
+#define CREATE_DYNAMIC_REGISTER_WITH_CB(cType, registerName, initialValue,     \
+                                        readCallback, writeCallback,           \
+                                        registerDesc)                          \
+    CREATE_REGISTER_VAR(cType, REGISTERNAME_TO_VARNAME(registerName),          \
+                        initialValue)                                          \
+    CREATE_DYNAMIC_REGISTER_FULL(cType, registerName,                          \
+                                 &REGISTERNAME_TO_VARNAME(registerName),       \
+                                 readCallback, writeCallback, registerDesc)
+
+/**
  * Static registers don't need descriptions, won't be queried anyways.
  */
 #define CREATE_STATIC_REGISTER_FULL(cType, registerName, address, registerId,  \
@@ -466,6 +479,19 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
                                 &REGISTERNAME_TO_VARNAME(registerName),        \
                                 registerId, &registerDefaultValueReadCallback, \
                                 &registerDefaultValueWriteCallback)
+
+/**
+ * another variant of the macro, which allows to give the read/write callbacks
+ * directly
+ */
+#define CREATE_STATIC_REGISTER_WITH_CB(cType, registerName, initialValue,      \
+                                       registerId, readCallback,               \
+                                       writeCallback)                          \
+    CREATE_REGISTER_VAR(cType, REGISTERNAME_TO_VARNAME(registerName),          \
+                        initialValue)                                          \
+    CREATE_STATIC_REGISTER_FULL(cType, registerName,                           \
+                                &REGISTERNAME_TO_VARNAME(registerName),        \
+                                registerId, readCallback, writeCallback)
 
 /**
  * a very simple one
