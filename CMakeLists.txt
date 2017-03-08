@@ -97,7 +97,7 @@ add_custom_command(OUTPUT ${GENERATED_GETSIZE}
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize ${MESSAGE_HEADERS} > ${GENERATED_GETSIZE}_tmp
     # create a ${DEFINES_H}_tmp file and only if this succeeds, rename it to ${DEFINES_H}
     COMMAND mv ${GENERATED_GETSIZE}_tmp ${GENERATED_GETSIZE}
-    DEPENDS ${MESSAGE_HEADERS} ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c ${MESSAGE_HEADERS}
+    DEPENDS ${MESSAGE_HEADERS} ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c
     DEPENDS ${DEFINES_H}
 )
 # no explicit custom target is needed. the ${GENERATED_GETSIZE} is part of the
@@ -115,7 +115,7 @@ add_custom_command(OUTPUT ${DEFINES_H}
     # create a ${DEFINES_H}_tmp file and only if this succeeds, rename it to ${DEFINES_H}
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-header-id > ${DEFINES_H}_tmp
     COMMAND mv ${DEFINES_H}_tmp ${DEFINES_H}
-    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c ${MESSAGE_HEADERS}
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-header-id.c
     )
 add_custom_target(${PROJECT_NAME}-generate_c_defines DEPENDS ${DEFINES_H})
 
@@ -143,7 +143,7 @@ add_custom_command(OUTPUT ${REPRESENTATIONS_VHD}
     # representations
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/export-vhd-representations -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-representations.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/export-vhd-representations > ${REPRESENTATIONS_VHD} || rm ${REPRESENTATIONS_VHD}
-    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-representations.c ${MESSAGE_HEADERS}
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/export-vhd-representations.c
     )
 add_custom_target(${PROJECT_NAME}-generate_vhd_defines ALL DEPENDS ${REPRESENTATIONS_VHD})
 
