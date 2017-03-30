@@ -14,7 +14,7 @@ struct SpineMotorTelemetry
     int32_t speed;
     int16_t pwm;
 
-    uint16_t current; // mA
+    int16_t current; // mA
 
     // debug
     int16_t desiredPosition;
@@ -35,7 +35,7 @@ struct SpineJointTelemetry
     struct SpineMotorTelemetry motor[6];
 
     uint16_t voltage;    // mV
-    uint16_t current;    // mA
+    int16_t current;    // mA
     int16_t temperature; // °C (8.8 fixed float)
 
     // debug
