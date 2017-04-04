@@ -1,16 +1,14 @@
 { stdenv
 , cmake, pkgconfig
-, actualSrc ? ./.
-, ndlcom
-, ... }:
+, lib_ndlcom
+, package
+}:
 
 stdenv.mkDerivation rec {
+  name = package.name;
+  src = package.src;
 
-  name = "representations";
-
-  src = actualSrc;
-
-  nativeBuildInputs = [ pkgconfig ndlcom cmake ];
+  nativeBuildInputs = [ pkgconfig lib_ndlcom cmake ];
   enableParallelBuilding = true;
   hardeningDisable = [ "all" ];
 }
