@@ -96,7 +96,7 @@ void registerSendCurrentValue(const struct RepresentationConfig *config,
     const struct RegisterInformation *info =
         registerInfoForId(&config->storage, registerId);
 
-    response.mRegisterId = info->actualRegisterId;
+    response.mRegisterId = registerId;
 
     if (info == NULL) {
         /* there is no register for this id, set the type to "error". note that
