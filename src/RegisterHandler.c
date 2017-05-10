@@ -55,31 +55,8 @@ void registerValueQueryHandler(void *context, const struct NDLComHeader *header,
         (struct RepresentationConfig *)context;
     const struct RegisterValueQuery *query =
         (const struct RegisterValueQuery *)payload;
-    struct RegisterValueResponse response =  {{0}};
 
-    const struct RegisterInformation *info =
-        registerInfoForId(&config->storage, query->mRegisterId);
-
-    response.mRegisterId = query->mRegisterId;
-
-    if (info == NULL) {
-        /* there is no register for this id, set the type to "error". note that
-         * we will send a package nevertheless! */
-        response.mValue.type = REPRESENTATIONS_REGISTER_ERROR;
-    } else {
-
-        response.mValue.type = info->props->type;
-
-        /** not having a read-callback... well, its a pointer, so check it anyways */
-        if (info->readCallback) {
-            info->readCallback(info, &response.mValue);
-        }
-    }
-
-    /* we have to respond an error-message, even for lookup failures */
-    representationSend(config,
-                       REPRESENTATIONS_REPRESENTATION_ID_RegisterValueResponse,
-                       header->mSenderId, &response, sizeof(response));
+    registerSendCurrentValue(config, header->mSenderId, query->mRegisterId);
 }
 
 void registerValueWriteHandler(void *context, const struct NDLComHeader *header,
@@ -109,4 +86,35 @@ void registerValueWriteHandler(void *context, const struct NDLComHeader *header,
     if (info->writeCallback) {
         info->writeCallback(info, &write->mValue);
     }
+}
+
+void registerSendCurrentValue(const struct RepresentationConfig *config,
+                              const NDLComId receiverId,
+                              const RepresentationsRegisterId registerId) {
+
+    struct RegisterValueResponse response = {{0}};
+    const struct RegisterInformation *info =
+        registerInfoForId(&config->storage, registerId);
+
+    response.mRegisterId = info->actualRegisterId;
+
+    if (info == NULL) {
+        /* there is no register for this id, set the type to "error". note that
+         * we will send a package nevertheless! */
+        response.mValue.type = REPRESENTATIONS_REGISTER_ERROR;
+    } else {
+
+        response.mValue.type = info->props->type;
+
+        /** not having a read-callback... well, its a pointer, so check it
+         * anyways */
+        if (info->readCallback) {
+            info->readCallback(info, &response.mValue);
+        }
+    }
+
+    /* we have to respond an error-message, even for lookup failures */
+    representationSend(config,
+                       REPRESENTATIONS_REPRESENTATION_ID_RegisterValueResponse,
+                       receiverId, &response, sizeof(response));
 }
