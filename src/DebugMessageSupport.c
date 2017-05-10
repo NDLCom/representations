@@ -33,7 +33,7 @@ void representationsDebugMessage(struct RepresentationConfig *config,
     } __attribute__((packed)) pkg;
 
     // zero out the whole array, to obtain null-terminated strings
-    bzero(pkg.msg, MAX_BUF_LEN);
+    memset(pkg.msg, 0, MAX_BUF_LEN);
     // set the level in the packet
     pkg.mDebugMessage.mLevel = messageLevel;
 

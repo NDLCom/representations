@@ -60,7 +60,7 @@ void representationConfigInit(struct RepresentationConfig *config,
                               RepresentationsRegisterId firstDynamicRegisterId,
                               RepresentationTimestampGet getter) {
     /* tabula rasa */
-    bzero(config, sizeof(struct RepresentationConfig));
+    memset(config, 0, sizeof(struct RepresentationConfig));
     config->getTimestamp = getter;
 
     INIT_LIST_HEAD(&config->representationHandlerList);

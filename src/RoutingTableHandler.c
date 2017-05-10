@@ -46,7 +46,7 @@ void routingTableRequestHandler(void *context, const struct NDLComHeader *header
         (struct RepresentationsRoutingTable *)payload;
     struct RepresentationsRoutingTable responses[2];
     // null-null-null:
-    bzero(responses, sizeof(responses));
+    memset(responses, 0, sizeof(responses));
 
     // TODO: handle later, but handle here?
     if (request->type == REPRESENTATIONS_ROUTINGTABLE_RESPONSE_LOWERHALF ||
