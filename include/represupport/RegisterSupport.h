@@ -126,9 +126,10 @@ void registerDefaultValueWriteCallback(
  * @brief Structure with information about a _single_ register
  *
  * NOTE: It would be nice to keep this struct as a "const static" in memory, as
- * registers going during runtime are not supported at all. Once this struct is
- * assigned a registerId during registration, it has to stay as it is to not
- * confuse other devices.
+ * registers going away during runtime are not supported at all. Once this
+ * struct is assigned a registerId during registration, it has to stay as this
+ * would confuse other devices. But it cannot be const, as it will be chaned
+ * during registration... Different for the "props" substructure.
  *
  * If a user wants to register (SIC!) a register, he has to create one of these
  * structs as a static variable in his code and provide its pointer when
@@ -315,7 +316,7 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  * NOTE: initializes to given value!
  */
 #define CREATE_REGISTER_VAR(cType, varName, initialValue)                      \
-    cType varName = initialValue;
+    static cType varName = initialValue;
 
 /**
  * some naming conversions. to have common prefixed names for different
@@ -349,17 +350,19 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
 /**
  * @brief declare and define the runtime-information for a register
  *
- * needs to be "static" because...
+ * has to be "static" to be able to avert the "static initialisation order
+ * fiasco" by calling this macro inside an initialization function.
  *
  * The runtime-info contains a lot of of pointers, the callbacks as well as the
  * linked-list anchors.
  *
  * NOTE: although this "info" struct may contain a seemingly valid "registerId"
- * for static registers, you sill have to register the register at the storage.
+ * for static registers, you sill have to register the register at the
+ * "storage" to work.
  */
 #define CREATE_REGISTER_INFO(infoName, address, readCallback, writeCallback,   \
                              context, propsPointer, actualRegisterId)          \
-    struct RegisterInformation infoName =                                      \
+    static struct RegisterInformation infoName =                                      \
         {/** explicit casting, required by the gcc-4.8 of psoc creator... */   \
          ((void *)address),                                                    \
          readCallback,                                                         \
