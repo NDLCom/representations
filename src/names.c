@@ -113,6 +113,8 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
     {81, "SpinePose", FIXED_PACKET_SIZE, "Spine.h"},
     {82, "SpineState", FIXED_PACKET_SIZE, "Spine.h"},
 
+    {83, "RecuperaForearmTelemetry", FIXED_PACKET_SIZE, "RecuperaForearmTelemetry.h"},
+
     // continue actuator messages
     {102, "BLDCJointTelemetryMessage", FIXED_PACKET_SIZE, "BLDCJointTelemetry.h"},
     {103, "AnkleJointTelemetryMessage", FIXED_PACKET_SIZE, "AnkleJointTelemetry.h"},
