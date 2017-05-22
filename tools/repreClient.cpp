@@ -17,6 +17,9 @@
 #include "ndlcom/Node.hpp"
 
 #include "represupport/RepresentationConfig.hpp"
+// for c-level register api...:
+// TODO: add a proper wrapper in the Config-class...
+#include "represupport/RegisterSupport.h"
 
 class ndlcom::Bridge bridge;
 
@@ -30,6 +33,31 @@ void callbackFkt(void *context, const struct NDLComHeader *header,
                  const void *payload, const void *origin) {
     printf("callbackFkt got a packet!\n");
 }
+
+
+/**
+ * create a dynamic int8 register (called testRegister) with initial value of
+ * 42 and a explicit description. the string will be stored in PROGMEM, so
+ * don't hesitate to document what the register shall do.
+ */
+CREATE_DYNAMIC_REGISTER_WITH_VAR(int8_t, test, 42, "1234567890")
+
+/**
+ * this will create a static register of type "double" with the initial value
+ * of "-1", where the last argumument in this macro gives the intended
+ * registerId as named in RobotConfig.
+ */
+//CREATE_STATIC_REGISTER_WITH_VAR(double, anotherTest, -1, robotconfig::THE_REGISTER_NAME);
+
+/**
+ * a more complex dynamic register will a custom read- and no write-callback
+ */
+void testReadCallback(const struct RegisterInformation *info,
+                      RepresentationsRegisterValue *toBeReadInto) {
+    toBeReadInto->as.uint32 = rand();
+}
+CREATE_DYNAMIC_REGISTER_WITH_CB(uint32_t, test1, 14, testReadCallback, NULL,
+                                "returns result of 'rand()', is write-only")
 
 void help(const char *_name) {
     std::string name(_name);
@@ -202,6 +230,11 @@ int main(int argc, char *argv[]) {
         node.lock()->createNodeHandler<represupport::Config>(1);
     // this is just for demo-purpose:
     //p.lock()->register_c_Callback(19, callbackFkt, nullptr);
+
+    // TODO: design, implement and test a proper cpp-api wrapper around
+    // "registers". for the time beeing: use the c-variant...
+    registerStorageAdd(&p.lock()->config.storage, &REGISTERNAME_TO_INFONAME(test));
+    registerStorageAdd(&p.lock()->config.storage, &REGISTERNAME_TO_INFONAME(test1));
 
     bridge.enablePrintMiss();
 

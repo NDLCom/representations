@@ -45,6 +45,8 @@ int main(int argc, char *argv[]) {
     ndlcomNodeInit(&node, 9); /* will listen to deviceId 9 */
     ndlcomNodeRegister(&node, &bridge);
     struct RepresentationConfig config;
+    /* "1" is the "first dynamic register id", which cannot be zero due to the
+     * implicit ndlcomNodeId register at 0: */
     representationConfigInitDefault(&config, 1);
     representationConfigRegister(&config, &node);
 
