@@ -21,6 +21,7 @@
 // for c-level register api...:
 // TODO: add a proper wrapper in the Config-class...
 #include "represupport/RegisterSupport.h"
+#include "represupport/RegisterSupport.hpp"
 
 class ndlcom::Bridge bridge;
 
@@ -54,6 +55,16 @@ class AccelerationHandler : public represupport::PacketHandler {
                 const void *origin) override {
         // called for every "Acceleration" packet passing through...
         std::cout << "callbackFkt got a packet!\n";
+    };
+};
+
+class MyCustomRegister : public represupport::RegisterDynamic<float> {
+  public:
+    MyCustomRegister(struct RegisterStorage *storage)
+        : RegisterDynamic<float>(storage, "moar testing") {};
+    void writeCallback(struct RegisterInformation *info,
+                       const RepresentationsRegisterValue *toBeWrittenFrom) {
+        return;
     };
 };
 
@@ -253,6 +264,14 @@ int main(int argc, char *argv[]) {
 
     std::weak_ptr<AccelerationHandler> h =
         p.lock()->createRepresentationPacketHandler<AccelerationHandler>();
+
+    // a generic "float" register using an internal memory location to keep the
+    // value. there is "getValue()" and "setValue()".
+    std::weak_ptr<represupport::RegisterDynamic<float> > r =
+        p.lock()->createRegister<represupport::RegisterDynamic<float> >(
+            "this is a test", 9.f);
+    // or create a specialized register-implementation with changed callbacks:
+    p.lock()->createRegister<MyCustomRegister>();
 
     // TODO: design, implement and test a proper cpp-api wrapper around
     // "registers". for the time beeing: use the c-variant...

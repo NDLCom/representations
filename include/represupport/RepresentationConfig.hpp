@@ -6,6 +6,7 @@
 #include "represupport/RepresentationSupport.h"
 #include "represupport/RepresentationPacketHandler.h"
 #include "represupport/RepresentationPacketHandler.hpp"
+#include "represupport/RegisterSupport.hpp"
 
 #include <memory>
 #include <vector>
@@ -60,6 +61,17 @@ class Config : public ndlcom::NodeHandlerBase {
         return ret;
     }
 
+    template <class T, class... A>
+        std::weak_ptr<T> createRegister(A... args) {
+        static_assert(
+            std::is_base_of<represupport::RegisterBase, T>(),
+            "can only create classes derived from represupport::RegisterBase");
+        std::shared_ptr<T> ret = std::make_shared<T>(&config.storage, args...);
+        // have to store the weak_ptr, so the object is kept alive
+        allRegisters.push_back(ret);
+        return ret;
+    }
+
     /**
      * generic removal of the given PacketHandlers
      */
@@ -105,6 +117,7 @@ class Config : public ndlcom::NodeHandlerBase {
   private:
     /* storing the std::weak_ptr of all owned PacketHandler */
     std::vector<std::shared_ptr<represupport::PacketHandler>> packetHandler;
+    std::vector<std::shared_ptr<represupport::RegisterBase>> allRegisters;
 };
 
 }
