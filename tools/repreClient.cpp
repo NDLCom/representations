@@ -16,6 +16,7 @@
 #include "ndlcom/Bridge.hpp"
 #include "ndlcom/Node.hpp"
 
+#include "representations/id.h"
 #include "represupport/RepresentationConfig.hpp"
 // for c-level register api...:
 // TODO: add a proper wrapper in the Config-class...
@@ -29,11 +30,32 @@ double mainLoopFrequency_hz = 100.0;
 
 void signal_handler(int signal) { stopMainLoop = true; }
 
-void callbackFkt(void *context, const struct NDLComHeader *header,
-                 const void *payload, const void *origin) {
-    printf("callbackFkt got a packet!\n");
-}
+/**
+ * A small and fast ad-hoc implementation of a "PacketHandler" coupled to a
+ * given RepresentationId (for Acceleration in this case).
+ *
+ * Implement and fill the ctor and fill the "handle" function. Then create it
+ * by calling the factory fnuction "createRepresentationHandler" of the
+ * RepresentationConfig object.
+ *
+ * Multiple handlers can be added for the same packetId.
+ */
+class AccelerationHandler : public represupport::PacketHandler {
+    public:
+    AccelerationHandler(struct RepresentationConfig &config)
+        : represupport::PacketHandler(
+              config, REPRESENTATIONS_REPRESENTATION_ID_Acceleration,
+              "AccelerationHandler"){};
 
+    /**
+     * this function here is what you'll need to fill sensibly ;-)
+     */
+    void handle(const struct NDLComHeader *header, const void *payload,
+                const void *origin) override {
+        // called for every "Acceleration" packet passing through...
+        std::cout << "callbackFkt got a packet!\n";
+    };
+};
 
 /**
  * create a dynamic int8 register (called testRegister) with initial value of
@@ -228,8 +250,9 @@ int main(int argc, char *argv[]) {
 
     std::weak_ptr<represupport::Config> p =
         node.lock()->createNodeHandler<represupport::Config>(1);
-    // this is just for demo-purpose:
-    //p.lock()->register_c_Callback(19, callbackFkt, nullptr);
+
+    std::weak_ptr<AccelerationHandler> h =
+        p.lock()->createRepresentationPacketHandler<AccelerationHandler>();
 
     // TODO: design, implement and test a proper cpp-api wrapper around
     // "registers". for the time beeing: use the c-variant...

@@ -66,6 +66,7 @@ set(SOURCES
 if(SEEMS_TO_BE_POSIX)
     list(APPEND SOURCES
         src/RepresentationConfig.cpp
+        src/RepresentationPacketHandler.cpp
         )
 endif(SEEMS_TO_BE_POSIX)
 

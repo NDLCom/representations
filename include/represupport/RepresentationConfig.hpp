@@ -2,8 +2,13 @@
 #define REPRESENTATION_REPRESENTATIONCONFIG_HPP
 
 #include "ndlcom/InternalHandler.hpp"
+
 #include "represupport/RepresentationSupport.h"
 #include "represupport/RepresentationPacketHandler.h"
+#include "represupport/RepresentationPacketHandler.hpp"
+
+#include <memory>
+#include <vector>
 
 namespace represupport {
 
@@ -11,9 +16,14 @@ namespace represupport {
  * this cpp-wrapper does basically provide nothing on its own except some
  * housekeeping ;-)
  *
- * NOTE: by directly inheriting "NodeHandlerBase" we state that we'll register
+ * The "Config" is a specialized "NodeHandler", e.g.: it is registered at a
+ * "NDLComNode" and called for each message directed at its receiverId. The
+ * NDLComNode in turn has to be connected to the NDLComBridge in order to
+ * connect to actual interfaces.
+ *
+ * NOTE: By directly inheriting "NodeHandlerBase" we state that we'll register
  * the c-level callback ourselves... dangerous terretory! Another reason is
- * because we have to implement the "registerHandler" outselfes.
+ * because we have to implement the "registerHandler" outselves.
  */
 class Config : public ndlcom::NodeHandlerBase {
   public:
@@ -27,7 +37,37 @@ class Config : public ndlcom::NodeHandlerBase {
 #endif
 
     ~Config() {
-        // TODO:destroy owned handers?
+        /* destroy owned packetHandlers: */
+        while (!packetHandler.empty()) {
+            destroyRepresentationPacketHandler<represupport::PacketHandler>(
+                packetHandler.front());
+        }
+    }
+
+    /**
+     * generic factory function to create new "represupport::PacketHandlers"
+     *
+     * Note that multiple handlers for the same packetId can be registered.
+     */
+    template <class T, class... A>
+    std::weak_ptr<T> createRepresentationPacketHandler(A... args) {
+        static_assert(
+            std::is_base_of<represupport::PacketHandler, T>(),
+            "can only create classes derived from represupport::PacketHandler");
+        std::shared_ptr<T> ret = std::make_shared<T>(config, args...);
+        ret->registerHandler();
+        packetHandler.push_back(ret);
+        return ret;
+    }
+
+    /**
+     * generic removal of the given PacketHandlers
+     */
+    template <class T> void destroyRepresentationPacketHandler(std::weak_ptr<T> a) {
+        std::shared_ptr<T> p = a.lock();
+        p->deregisterHandler();
+        packetHandler.erase(std::remove(packetHandler.begin(), packetHandler.end(), p),
+                         packetHandler.end());
     }
 
     /**
@@ -36,21 +76,35 @@ class Config : public ndlcom::NodeHandlerBase {
     RepresentationTimestamp getCurrentTimestamp() const;
 
 
-    // this is the default "send" method. dont want this!
+    /**
+     * dont want to provide the default "send" method. use the wrapped one.
+     */
     void send(const NDLComId receiverId, const void *payload,
               const size_t length) = delete;
 
-    // will only transmit when registered to a NDLComNode
+    /**
+     * will only transmit when registered to a NDLComNode
+     */
     void send(const RepresentationId id, const NDLComId receiverId,
               void *payload, const size_t dataLen) {
         representationSend(&config, id, receiverId, payload, dataLen);
     }
 
+    /**
+     * will register the NDLComNodeHandler contained in our
+     * "RepresentationConfig" struct at the responsible NDLComNode.
+     */
     void registerHandler() override final;
+
+    /**
+     */
     void deregisterHandler() override final;
 
   public:
     struct RepresentationConfig config;
+  private:
+    /* storing the std::weak_ptr of all owned PacketHandler */
+    std::vector<std::shared_ptr<represupport::PacketHandler>> packetHandler;
 };
 
 }
