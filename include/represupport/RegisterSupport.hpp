@@ -4,6 +4,7 @@
 #include "represupport/RegisterSupport.h"
 
 #include <iostream>
+#include <stdexcept>
 
 namespace represupport {
 
