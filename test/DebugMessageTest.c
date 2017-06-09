@@ -1,4 +1,5 @@
 #include "ndlcom/NodeHandler.h"
+#include "ndlcom/Node.h"
 #include "represupport/DebugMessageSupport.h"
 #include "represupport/RepresentationSupport.h"
 

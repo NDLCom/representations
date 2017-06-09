@@ -7,6 +7,8 @@
 #include "represupport/RepresentationTimestamp.h"
 #include "represupport/RoutingTableHandler.h"
 
+#include "ndlcom/Node.h"
+
 #include <string.h>
 
 /**
@@ -207,22 +209,6 @@ void representationMapperHandleMessage(void *context,
             handler->callback(handler->context, header, payload, origin);
         }
     }
-}
-
-void representationPacketHandlerInit(
-    struct RepresentationPacketHandler *handler, RepresentationId packetId,
-    RepresentationMapperFunction callback, void *context) {
-    INIT_LIST_HEAD(&handler->list);
-    handler->packetId = packetId;
-    handler->context = context;
-    handler->callback = callback;
-}
-
-/* register new packetId handler */
-void representationPacketHandlerRegister(
-    struct RepresentationConfig *config,
-    struct RepresentationPacketHandler *handler) {
-    list_add(&handler->list, &config->representationHandlerList);
 }
 
 /* similar to a constructor in c++ */

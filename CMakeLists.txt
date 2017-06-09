@@ -52,6 +52,7 @@ set(SOURCES
     src/RoutingTableSupport.c
     src/DebugMessageSupport.c
     src/RepresentationSupport.c
+    src/RepresentationPacketHandler.c
     src/RepresentationTimestamp.c
     src/RepresentationStopResumeReset.c
     src/PingHandler.c

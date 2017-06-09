@@ -3,6 +3,7 @@
 
 #include "ndlcom/InternalHandler.hpp"
 #include "represupport/RepresentationSupport.h"
+#include "represupport/RepresentationPacketHandler.h"
 
 namespace represupport {
 

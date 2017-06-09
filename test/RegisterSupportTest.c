@@ -5,6 +5,8 @@
 #include "representations/id.h"
 #include "represupport/RepresentationSupport.h"
 
+#include "ndlcom/Node.h"
+
 #include <stdio.h>
 #include <string.h>
 

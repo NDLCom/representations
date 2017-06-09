@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "ndlcom/Bridge.h"
+#include "ndlcom/Node.h"
 #include "ndlcom/ExternalInterface.h"
 
 /**

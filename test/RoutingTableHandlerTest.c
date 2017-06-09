@@ -4,6 +4,7 @@
 #include "representations/id.h"
 
 #include "ndlcom/ExternalInterface.h"
+#include "ndlcom/Node.h"
 
 #include <stdio.h>
 #include <unistd.h>
