@@ -280,10 +280,9 @@ int main(int argc, char *argv[]) {
     // or create a specialized register-implementation with changed callbacks:
     p.lock()->createRegister<MyCustomRegister>();
 
-    // TODO: design, implement and test a proper cpp-api wrapper around
-    // "registers". for the time beeing: use the c-variant...
-    registerStorageAdd(&p.lock()->config.storage, &REGISTERNAME_TO_INFONAME(test));
-    registerStorageAdd(&p.lock()->config.storage, &REGISTERNAME_TO_INFONAME(test1));
+    // it is also advised to use the c-language macros on the c++ api:
+    p.lock()->addRegister(&REGISTERNAME_TO_INFONAME(test));
+    p.lock()->addRegister(&REGISTERNAME_TO_INFONAME(test1));
 
     bridge.enablePrintMiss();
 

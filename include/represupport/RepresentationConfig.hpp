@@ -82,6 +82,13 @@ class Config : public ndlcom::NodeHandlerBase {
     }
 
     /**
+     * wrapper function to add a new register to the contained storage:
+     */
+    RepresentationsRegisterId addRegister(struct RegisterInformation* info) {
+        return registerStorageAdd(&config.storage, info);
+    }
+
+    /**
      * generic removal of the given PacketHandlers
      */
     template <class T> void destroyRepresentationPacketHandler(std::weak_ptr<T> a) {
