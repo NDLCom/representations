@@ -1,17 +1,17 @@
-#include <getopt.h>
-#include <unistd.h>
 #include <errno.h>
-#include <string.h>   /* for strerror() */
+#include <getopt.h>
+#include <string.h> /* for strerror() */
+#include <unistd.h>
 
-#include <cstdio>
-#include <sstream>
-#include <iostream>
-#include <csignal>
-#include <cstdlib>
-#include <vector>
-#include <cmath>
 #include <chrono>
+#include <cmath>
+#include <csignal>
+#include <cstdio>
+#include <cstdlib>
+#include <iostream>
+#include <sstream>
 #include <thread>
+#include <vector>
 
 #include "ndlcom/Bridge.hpp"
 #include "ndlcom/Node.hpp"
@@ -42,7 +42,7 @@ void signal_handler(int signal) { stopMainLoop = true; }
  * Multiple handlers can be added for the same packetId.
  */
 class AccelerationHandler : public represupport::PacketHandler {
-    public:
+  public:
     AccelerationHandler(struct RepresentationConfig &config)
         : represupport::PacketHandler(
               config, REPRESENTATIONS_REPRESENTATION_ID_Acceleration,
@@ -60,10 +60,17 @@ class AccelerationHandler : public represupport::PacketHandler {
 
 class MyCustomRegister : public represupport::RegisterDynamic<float> {
   public:
+    /** pass some values to the parent ctor */
     MyCustomRegister(struct RegisterStorage *storage)
-        : RegisterDynamic<float>(storage, "moar testing") {};
+        : RegisterDynamic<float>(storage, "moar description testing"){};
+    /** overload the "writeCallback" with custom code */
     void writeCallback(struct RegisterInformation *info,
                        const RepresentationsRegisterValue *toBeWrittenFrom) {
+        // arbritrary decision... use "getValue()" and "setValue()" provided by
+        // the base-class...
+        if (getValue() == 13.f) {
+            RegisterBase::writeCallback(info, toBeWrittenFrom);
+        }
         return;
     };
 };
@@ -80,7 +87,7 @@ CREATE_DYNAMIC_REGISTER_WITH_VAR(int8_t, test, 42, "1234567890")
  * of "-1", where the last argumument in this macro gives the intended
  * registerId as named in RobotConfig.
  */
-//CREATE_STATIC_REGISTER_WITH_VAR(double, anotherTest, -1, robotconfig::THE_REGISTER_NAME);
+// CREATE_STATIC_REGISTER_WITH_VAR(double, anotherTest, -1, robotconfig::THE_REGISTER_NAME);
 
 /**
  * a more complex dynamic register will a custom read- and no write-callback
@@ -200,8 +207,8 @@ int main(int argc, char *argv[]) {
             break;
         }
         case 'm': {
-            bridge.createInterface(
-                optarg, NDLCOM_EXTERNAL_INTERFACE_FLAGS_DEFAULT);
+            bridge.createInterface(optarg,
+                                   NDLCOM_EXTERNAL_INTERFACE_FLAGS_DEFAULT);
             break;
         }
         case 'i': {
@@ -267,8 +274,8 @@ int main(int argc, char *argv[]) {
 
     // a generic "float" register using an internal memory location to keep the
     // value. there is "getValue()" and "setValue()".
-    std::weak_ptr<represupport::RegisterDynamic<float> > r =
-        p.lock()->createRegister<represupport::RegisterDynamic<float> >(
+    std::weak_ptr<represupport::RegisterDynamic<float>> r =
+        p.lock()->createRegister<represupport::RegisterDynamic<float>>(
             "this is a test", 9.f);
     // or create a specialized register-implementation with changed callbacks:
     p.lock()->createRegister<MyCustomRegister>();

@@ -61,6 +61,15 @@ class Config : public ndlcom::NodeHandlerBase {
         return ret;
     }
 
+    /**
+     * factory function to create and add register-derived classes at runtime.
+     *
+     * normally this is done like this:
+
+        std::shared_ptr<class RegisterStatic<float>> p =
+                config.createRegister<class RegisterStatic<float>>();
+
+     */
     template <class T, class... A>
         std::weak_ptr<T> createRegister(A... args) {
         static_assert(
