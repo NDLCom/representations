@@ -37,13 +37,7 @@ class Config : public ndlcom::NodeHandlerBase {
            const RepresentationsRegisterId firstDynamicRegisterId);
 #endif
 
-    ~Config() {
-        /* destroy owned packetHandlers: */
-        while (!packetHandler.empty()) {
-            destroyRepresentationPacketHandler<represupport::PacketHandler>(
-                packetHandler.front());
-        }
-    }
+    ~Config() ;
 
     /**
      * generic factory function to create new "represupport::PacketHandlers"
@@ -82,14 +76,7 @@ class Config : public ndlcom::NodeHandlerBase {
     }
 
     /**
-     * wrapper function to add a new register to the contained storage:
-     */
-    RepresentationsRegisterId addRegister(struct RegisterInformation* info) {
-        return registerStorageAdd(&config.storage, info);
-    }
-
-    /**
-     * generic removal of the given PacketHandlers
+     * generic removal of the given PacketHandler
      */
     template <class T> void destroyRepresentationPacketHandler(std::weak_ptr<T> a) {
         std::shared_ptr<T> p = a.lock();
@@ -99,39 +86,50 @@ class Config : public ndlcom::NodeHandlerBase {
     }
 
     /**
+     * wrapper function to add a new register to the contained storage:
+     */
+    RepresentationsRegisterId addRegister(struct RegisterInformation* info);
+
+    /**
      * careful... multithreading... eieiei...
      */
     RepresentationTimestamp getCurrentTimestamp() const;
 
 
     /**
-     * dont want to provide the default "send" method. use the wrapped one.
+     * dont want to provide the default "send" method (which would internally
+     * call "ndlcom::Node::send". please use the wrapped one below.
      */
     void send(const NDLComId receiverId, const void *payload,
               const size_t length) = delete;
 
     /**
-     * will only transmit when registered to a NDLComNode
+     * send typed representation packets. will fill the packetId and timestamp
+     * before transmission.
+     *
+     * will only transmit when registered to a NDLComNode.
      */
     void send(const RepresentationId id, const NDLComId receiverId,
-              void *payload, const size_t dataLen) {
-        representationSend(&config, id, receiverId, payload, dataLen);
-    }
+              void *payload, const size_t dataLen);
 
     /**
      * will register the NDLComNodeHandler contained in our
-     * "RepresentationConfig" struct at the responsible NDLComNode.
+     * "RepresentationConfig" struct at the responsible NDLComNode. this
+     * function is called by the factory-function from "ndlcom::Node" directly
+     * after creation of this object.
      */
     void registerHandler() override final;
 
     /**
+     * remove our handle from the associated ndlcom::Node object. this function
+     * is called from the context of ndlcom::Node prior to removal.
      */
     void deregisterHandler() override final;
 
-  public:
-    struct RepresentationConfig config;
   private:
-    /* storing the std::weak_ptr of all owned PacketHandler */
+    /* the c-object which is wrapper by this class */
+    struct RepresentationConfig config;
+    /* storing the std::weak_ptr of all owned PacketHandler and registers */
     std::vector<std::shared_ptr<represupport::PacketHandler>> packetHandler;
     std::vector<std::shared_ptr<represupport::RegisterBase>> allRegisters;
 };

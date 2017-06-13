@@ -17,6 +17,23 @@ Config::Config(struct NDLComNode &node,
 }
 #endif
 
+Config::~Config() {
+    /* destroy owned packetHandlers: */
+    while (!packetHandler.empty()) {
+        destroyRepresentationPacketHandler<represupport::PacketHandler>(
+            packetHandler.front());
+    }
+    /* destory owned registers. explictly empy the vector before this
+     * object is removed to prevent any use-after-free like stuff. also, in
+     * case some action is needed later, we won't forget as easily that
+     * this vector exists. */
+    while (!allRegisters.empty()) {
+        /* mind-model: the shared_ptr moves our of scope and deletes the
+         * managed object... */
+        allRegisters.pop_back();
+    }
+}
+
 void Config::registerHandler() {
     /* will also register the internal NDLComNodeHandler */
     representationConfigRegister(&config, &caller);
@@ -27,6 +44,16 @@ void Config::deregisterHandler() {
     representationConfigDeregister(&config);
 }
 
+void Config::send(const RepresentationId id, const NDLComId receiverId,
+                  void *payload, const size_t dataLen) {
+    representationSend(&config, id, receiverId, payload, dataLen);
+}
+
 RepresentationTimestamp Config::getCurrentTimestamp() const {
     return config.getTimestamp();
+}
+
+RepresentationsRegisterId
+Config::addRegister(struct RegisterInformation *info) {
+    return registerStorageAdd(&config.storage, info);
 }

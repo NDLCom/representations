@@ -48,10 +48,13 @@ class RegisterBase {
 
     /**
      * once a "Register" was created it shall never be removed. other devices
-     * might have queried its id+type and rely on it not to change.
+     * might have queried its id+type and rely on it to _not_ change. to
+     * clarify: there is intentionally no way to remove a register once it was
+     * added.
      *
-     * having no dtor does not work with shared_ptr, as even then the dtor is
-     * called from the dtor of the factory class...
+     * having no (or private) dtor does not work as nicely as it should,
+     * combined with the factory-functions in represupport::Config. someone
+     * will have to delete the object sometime in the future...
      */
     ~RegisterBase(){};//= delete;
 

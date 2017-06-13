@@ -18,10 +18,19 @@
 
 #include "representations/id.h"
 #include "represupport/RepresentationConfig.hpp"
-// for c-level register api...:
-// TODO: add a proper wrapper in the Config-class...
+// for a c and c++-level register api...:
 #include "represupport/RegisterSupport.h"
 #include "represupport/RegisterSupport.hpp"
+
+/**
+ * this mini-tool demonstrates some use-cases of the "represupport::Config"
+ * wrapper object, based on the lower-level objects "ndlcom::Bridge" and
+ * "ndlcom::Node". this file also shows on how to implement some registers.
+ *
+ * note that this class shall be used for "one off" commandline applications on
+ * POSIX computers. due to dynamic memory allocation some approaches here are
+ * not suitable for embedded systems.
+ */
 
 class ndlcom::Bridge bridge;
 
@@ -35,8 +44,8 @@ void signal_handler(int signal) { stopMainLoop = true; }
  * A small and fast ad-hoc implementation of a "PacketHandler" coupled to a
  * given RepresentationId (for Acceleration in this case).
  *
- * Implement and fill the ctor and fill the "handle" function. Then create it
- * by calling the factory fnuction "createRepresentationHandler" of the
+ * Implement ctor and fill the "handle" function. Then create it at runtime by
+ * calling the factory function "createRepresentationHandler" of the
  * RepresentationConfig object.
  *
  * Multiple handlers can be added for the same packetId.
@@ -58,6 +67,10 @@ class AccelerationHandler : public represupport::PacketHandler {
     };
 };
 
+/**
+ * inheriting the RegisterDyanmic class to provide a custom implementation for
+ * a register object.
+ */
 class MyCustomRegister : public represupport::RegisterDynamic<float> {
   public:
     /** pass some values to the parent ctor */
@@ -76,9 +89,12 @@ class MyCustomRegister : public represupport::RegisterDynamic<float> {
 };
 
 /**
- * create a dynamic int8 register (called testRegister) with initial value of
- * 42 and a explicit description. the string will be stored in PROGMEM, so
- * don't hesitate to document what the register shall do.
+ * create a dynamic int8_t register (called testRegister) with initial value of
+ * 42 and a explicit description. the string will be stored in read-only
+ * memory, so don't hesitate to document what the register shall do.
+ *
+ * note that you still have to add the register to the RepresentationConfig
+ * object. see below.
  */
 CREATE_DYNAMIC_REGISTER_WITH_VAR(int8_t, test, 42, "1234567890")
 
@@ -91,6 +107,7 @@ CREATE_DYNAMIC_REGISTER_WITH_VAR(int8_t, test, 42, "1234567890")
 
 /**
  * a more complex dynamic register will a custom read- and no write-callback
+ * using the c-api
  */
 void testReadCallback(const struct RegisterInformation *info,
                       RepresentationsRegisterValue *toBeReadInto) {
@@ -105,57 +122,15 @@ void help(const char *_name) {
     std::string folder(name.substr(0, pos));
     std::string actualName(name.substr(pos + 1));
 
-    /* clang-format off */
-    fprintf(stderr,
-"\n%s\n\n"
-"Low-level tool to create multiple NDLCom-interfaces, connect them by routing messages as needed and listen to multiple nodeIds. Can print miss-events by observing the packet-counter of pasing messages\n"
-"\n"
-"Besides creating ordinary interfaces which will be used in the dynamic routing table, additional 'mirror interfaces' can requested as well. These will output a copy of _all_ passing messages and allows injecting arbritrary messages without updating the routing table. To print the content of the current routingTable press 'r' during normal operation.\n"
-"\n"
-"options:\n"
-"--uri\t\t-u\tInterface to create. Possible: 'fpga', 'serial', 'pty', 'pipe', 'udp'\n"
-"--mirrorUri\t-m\tMirror interface to create, otherwise the same as in '--uri'\n"
-"--ownDeviceId\t-i\tCreates and adds a node to the bridge listening to this deviceId\n"
-"--frequency\t-f\tPolling of the main-loop in Hz\n"
-"--print-all\t-A\tPrint every packet\n"
-"--print-own\t-O\tPrint packets directed at the last given 'ownDeviceId'\n"
-"--print-miss\t-M\tPrint miss events of packets passing thorugh the bridge\n"
-"--realtime\t-R\ttry to obtain realtime scheduling. needs root.\n"
-"\n"
-"examples:\n"
-"\n"
-"routing of messages from serial to udp on localhost, usable by CommonGui:\n"
-"\n"
-"\t%s -u udp://localhost:34000:34001 -u serial:///dev/ttyUSB0:921600\n"
-"\n"
-"route between kernel-module with udp-connection, print missing packages:\n"
-"\n"
-"\t%s -u fpga:///dev/NDLCom -u udp://localhost:34000:34001 -M\n"
-"\n"
-"create pseudoterminal and open this in CommonGui:\n"
-"\n"
-"\t%s -u pty:///tmp/symlink\n"
-"\n"
-"route from one hex-encoded pipe to another, print all passing packages:\n"
-"\n"
-"\t%s -u pipe://pipeA -u pipe://pipeB -A\n"
-"\n"
-"then create random packages and write them into the first pipe:\n"
-"\n"
-"\twhile (true); do\n"
-"\t    sleep 0.5 ; %s/ndlcomPacketProducer -H > pipeA_rx\n"
-"\tdone\n"
-"\n"
-"then read and print the packets from the second pipe:\n"
-"\n"
-"\tstdbuf -i0 %s/ndlcomPacketConsumer < pipeB_tx\n"
-"\n"
-"NOTE: Be careful about stdio-buffering...\n",
-
-actualName.c_str(), name.c_str(), name.c_str(), name.c_str(), name.c_str(), folder.c_str(), folder.c_str());
+    fprintf(
+        stderr,
+        "\n%s\n\n"
+        "commandline demo application. mandatory argument: '-i ownDeviceId'."
+        "\n",
+        actualName.c_str());
 }
-/* clang-format on */
 
+// helper function to possibly terminate the main-loop with "q"
 void handleInput() {
     fd_set s_rd;
     struct timeval tv;
@@ -179,6 +154,8 @@ void handleInput() {
 
 int main(int argc, char *argv[]) {
 
+    // this pointer is default-constructed (hence NULL internally) and properly
+    // filled when the mandatory "-i" commandline option is parsed.
     std::weak_ptr<class ndlcom::Node> node;
 
     /* option handling is based on the manpage optarg(3). */
@@ -266,9 +243,13 @@ int main(int argc, char *argv[]) {
         exit(EXIT_FAILURE);
     }
 
+    // this here is the actual "demo": having the "config" node handler, which
+    // in turn will take care to handle upon a certain set of packet types.
+    // also call user-provided handlers.
     std::weak_ptr<represupport::Config> p =
         node.lock()->createNodeHandler<represupport::Config>(1);
 
+    // this is a user-provided handler:
     std::weak_ptr<AccelerationHandler> h =
         p.lock()->createRepresentationPacketHandler<AccelerationHandler>();
 
@@ -284,6 +265,7 @@ int main(int argc, char *argv[]) {
     p.lock()->addRegister(&REGISTERNAME_TO_INFONAME(test));
     p.lock()->addRegister(&REGISTERNAME_TO_INFONAME(test1));
 
+    // just for giggles:
     bridge.enablePrintMiss();
 
     if (optind != argc) {
