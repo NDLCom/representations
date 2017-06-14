@@ -34,6 +34,11 @@ Config::~Config() {
     }
 }
 
+void Config::setOwnDeviceIdWriteCallback(
+    RepresentationsRegisterWriteCallback callback) {
+    config.regInfo_ndlcomOwnDeviceId.writeCallback = callback;
+}
+
 void Config::registerHandler() {
     /* will also register the internal NDLComNodeHandler */
     representationConfigRegister(&config, &caller);

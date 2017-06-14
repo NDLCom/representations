@@ -40,6 +40,22 @@ class Config : public ndlcom::NodeHandlerBase {
     ~Config() ;
 
     /**
+     * dont want to provide the default "send" method (which would internally
+     * call "ndlcom::Node::send". please use the wrapped one below.
+     */
+    void send(const NDLComId receiverId, const void *payload,
+              const size_t length) = delete;
+
+    /**
+     * send typed representation packets. will fill the packetId and timestamp
+     * before transmission.
+     *
+     * will only transmit when registered to a NDLComNode.
+     */
+    void send(const RepresentationId id, const NDLComId receiverId,
+              void *payload, const size_t dataLen);
+
+    /**
      * generic factory function to create new "represupport::PacketHandlers"
      *
      * Note that multiple handlers for the same packetId can be registered.
@@ -95,22 +111,12 @@ class Config : public ndlcom::NodeHandlerBase {
      */
     RepresentationTimestamp getCurrentTimestamp() const;
 
-
     /**
-     * dont want to provide the default "send" method (which would internally
-     * call "ndlcom::Node::send". please use the wrapped one below.
+     * This will change the c-function pointer which is called for
+     * RegisterValueWrites for the special "OwnDeviceId" register. By setting
+     * this to NULL, no writes to this register are possible...
      */
-    void send(const NDLComId receiverId, const void *payload,
-              const size_t length) = delete;
-
-    /**
-     * send typed representation packets. will fill the packetId and timestamp
-     * before transmission.
-     *
-     * will only transmit when registered to a NDLComNode.
-     */
-    void send(const RepresentationId id, const NDLComId receiverId,
-              void *payload, const size_t dataLen);
+    void setOwnDeviceIdWriteCallback(RepresentationsRegisterWriteCallback callback);
 
     /**
      * will register the NDLComNodeHandler contained in our
