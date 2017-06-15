@@ -3,6 +3,8 @@ cmake_minimum_required(VERSION 2.8)
 project(representations)
 
 include_directories(include)
+# code used here references the generated id.h:
+include_directories(${CMAKE_CURRENT_BINARY_DIR}/include)
 
 if(USE_CMAKE_ADD_SUBDIRECTORY)
     if(NOT TARGET ndlcom)
@@ -35,9 +37,6 @@ pkg_check_modules(${PROJECT_NAME}_PKGCONFIG REQUIRED ndlcom)
 include_directories(${${PROJECT_NAME}_PKGCONFIG_INCLUDE_DIRS})
 link_directories(${${PROJECT_NAME}_PKGCONFIG_LIBRARY_DIRS})
 add_definitions(${${PROJECT_NAME}_PKGCONFIG_CFLAGS_OTHER})
-
-# code used here references the generated id.h:
-include_directories(${CMAKE_CURRENT_BINARY_DIR}/include)
 
 # how the generated files are is called and placed
 SET(DEFINES_H ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h)
