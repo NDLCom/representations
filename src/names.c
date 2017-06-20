@@ -73,7 +73,7 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
     {34, "RepresentationsRoutingTable", FIXED_PACKET_SIZE, "RoutingTable.h"},
 
     {36, "CPMBTelemetry", FIXED_PACKET_SIZE, "CPMBTelemetry.h"},
-    {37, "Recupera_Hand_Telemetry", FIXED_PACKET_SIZE, "Recupera_Hand_Telemetry.h"},
+    {37, "RecuperaHandTelemetry", FIXED_PACKET_SIZE, "RecuperaHandTelemetry.h"},
 
     {38, "RepresentationsDebugPlotQuaternion", FIXED_PACKET_SIZE, "DebugPlotQuaternion.h"},
     {39, "RepresentationsDebugPlotVector", FIXED_PACKET_SIZE, "DebugPlotVector.h"},
