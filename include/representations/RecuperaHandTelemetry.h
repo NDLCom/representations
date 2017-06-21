@@ -9,7 +9,7 @@
 
 #include "Representation.h"
 
-struct Recupera_Hand_Telemetry {
+struct RecuperaHandTelemetry {
     struct Representation mBase;
 
     uint8_t joystick;
@@ -23,10 +23,10 @@ struct Recupera_Hand_Telemetry {
 
 #ifdef __cplusplus
 namespace representations {
-struct Recupera_Hand_Telemetry
-    : public ::Recupera_Hand_Telemetry {
+struct RecuperaHandTelemetry
+    : public ::RecuperaHandTelemetry {
 } __attribute__((packed));
 }
 #endif /*__cplusplus*/
 
-#endif /*RECUPERA_HAND_TELEMETRY_H*/
+#endif /*RECUPERAHANDTELEMETRY_H*/
