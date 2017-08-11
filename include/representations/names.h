@@ -24,11 +24,11 @@ RepresentationId representationsNamesGetRepresentationId(const char* name);
  * \relates representations::Names
  * get c-string of the (class-)name of a representation by it's id.
  */
-const char* representationsNamesGetRepresentationName(RepresentationId id);
+const char* representationsNamesGetRepresentationName(const RepresentationId id);
 
-int representationsNamesIsDynamicSized(RepresentationId id);
+int representationsNamesIsDynamicSized(const RepresentationId id);
 
-const char* representationsNamesGetHeader(RepresentationId id);
+const char* representationsNamesGetHeader(const RepresentationId id);
 
 /**
  * \relates representations::Names
@@ -55,17 +55,17 @@ namespace representations
             return representationsNamesGetRepresentationId(name);
         }
 
-        static const char* getRepresentationName(RepresentationId id)
+        static const char* getRepresentationName(const RepresentationId id)
         {
             return representationsNamesGetRepresentationName(id);
         }
 
-        static int isDynamicSized(RepresentationId id)
+        static int isDynamicSized(const RepresentationId id)
         {
             return representationsNamesIsDynamicSized(id);
         }
 
-        static const char* representationsNamesGetRepresenationsHeader(RepresentationId id)
+        static const char* representationsNamesGetRepresenationsHeader(const RepresentationId id)
         {
             return representationsNamesGetHeader(id);
         }

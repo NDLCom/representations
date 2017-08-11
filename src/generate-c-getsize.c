@@ -16,7 +16,7 @@ void outputFunctionRepresentationsGetSize(const char*(queryFkt)(RepresentationId
     /* generate function */
     RepresentationId id;
     printf("\n"
-           "int representationsGetSize(RepresentationId id)\n"
+           "int representationsGetSize(const RepresentationId id)\n"
 	   "{\n"
 	   "    switch(id)\n"
 	   "    {\n");
