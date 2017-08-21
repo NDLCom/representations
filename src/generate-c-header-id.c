@@ -56,7 +56,7 @@ int main(int argc, char* argv[])
            "#define REPRESENTATIONS_ID_H\n"
            "\n"
            "/* GENERATED FILE. DO NOT MODIFY, CHANGES WILL BE LOST! */\n"
-           "/* Add your device- or representation-name to names.c instead. */\n"
+           "/* Add your representation-name to names.c instead. */\n"
            "\n"
            );
     outputDefineRepresentationId();

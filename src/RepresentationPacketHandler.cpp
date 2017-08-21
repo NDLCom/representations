@@ -17,7 +17,7 @@ void PacketHandler::send(const RepresentationId id, const NDLComId receiverId,
     // we actually would have to check if this handler is part of _a_ config...
     // skipping this test for now, as I cannot image a case where this
     // happens... "representationCheckPacketHandler()" might be suitable!
-    // 
+    //
     // same as for the BridgeHandler and NodeHandler...
     representationSend(&caller, id, receiverId, payload, dataLen);
 }

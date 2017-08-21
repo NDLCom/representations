@@ -101,7 +101,7 @@ add_custom_command(OUTPUT ${GENERATED_GETSIZE}
     COMMAND mkdir -p `dirname ${GENERATED_GETSIZE}`
     COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
     COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-c-getsize ${MESSAGE_HEADERS_RELATIVE} > ${GENERATED_GETSIZE}_tmp
-    # create a ${DEFINES_H}_tmp file and only if this succeeds, rename it to ${DEFINES_H}
+    # create a ${GENERATED_GETSIZE}_tmp file and only if this succeeds, rename it to ${GENERATED_GETSIZE}
     COMMAND mv ${GENERATED_GETSIZE}_tmp ${GENERATED_GETSIZE}
     DEPENDS ${MESSAGE_HEADERS} ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-c-getsize.c
     DEPENDS ${DEFINES_H}

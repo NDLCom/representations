@@ -206,6 +206,10 @@ void representationPreparePacket(const struct RepresentationConfig *config,
  * NOTE: Setting the "config->stopped" option will prevent ANY outgoing
  * pakets, silently...!
  *
+ * NOTE: this function will try to automatically fill the content of the common
+ * "struct Representation" header. if it is not possible (zero sized packets,
+ * or too small) the packet is without initializing the representation-header.
+ *
  * @param config The configuration to use
  * @param packetId The value of the actual messageId to be used
  * @param receiverId The deviceId where to send to

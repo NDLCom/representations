@@ -47,8 +47,8 @@ class Config : public ndlcom::NodeHandlerBase {
               const size_t length) = delete;
 
     /**
-     * send typed representation packets. will fill the packetId and timestamp
-     * before transmission.
+     * send typed representation packets. will fill the packetId and timestamp,
+     * if possible, before transmission.
      *
      * will only transmit when registered to a NDLComNode.
      */
@@ -102,7 +102,6 @@ class Config : public ndlcom::NodeHandlerBase {
     }
 
     /**
-     * wrapper function to add a new register to the contained storage:
      * @brief Print its own "label", then recurses into all owned handlers
      */
     void printStatus(const std::string prefix) const override;
