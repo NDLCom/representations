@@ -27,9 +27,9 @@ char *apiTest() {
 
 int callbackWasCalled = 0;
 char buffer[1024] = {0};
-void callbackForReceivingDebugMessage(void *context,
-                                      const struct NDLComHeader *header,
-                                      const void *payload, const void *origin) {
+void callbackForReceivingDebugMessage(
+    void *context, const struct NDLComHeader *header, const void *payload,
+    const struct NDLComExternalInterface *origin) {
     callbackWasCalled++;
 
     struct DebugMessage *msg = (struct DebugMessage *)payload;

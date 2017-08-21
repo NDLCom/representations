@@ -6,6 +6,7 @@ extern "C" {
 #endif /*__cplusplus*/
 
 struct NDLComHeader;
+struct NDLComExternalInterface;
 struct RepresentationConfig;
 
 /**
@@ -16,7 +17,8 @@ struct RepresentationConfig;
  * Expects a "RepresentationConfig" as "context" pointer
  */
 void representationStopDevice(void *context, const struct NDLComHeader *header,
-                              const void *payload, const void *origin);
+                              const void *payload,
+                              const struct NDLComExternalInterface *origin);
 
 /**
  * @brief clear the "config->stopped" option
@@ -25,7 +27,8 @@ void representationStopDevice(void *context, const struct NDLComHeader *header,
  */
 void representationResumeDevice(void *context,
                                 const struct NDLComHeader *header,
-                                const void *payload, const void *origin);
+                                const void *payload,
+                                const struct NDLComExternalInterface *origin);
 
 /**
  * @brief Reset device is "config->resetDevice" is set
@@ -34,8 +37,8 @@ void representationResumeDevice(void *context,
  * pointer settable via "representationSetResetFunction"
  */
 void representationResetDevice(void *context, const struct NDLComHeader *header,
-                               const void *payload, const void *origin);
-
+                               const void *payload,
+                               const struct NDLComExternalInterface *origin);
 
 /**
  * @brief Register a new function to reset the device

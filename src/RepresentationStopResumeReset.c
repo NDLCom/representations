@@ -4,21 +4,25 @@
 
 // default implementation to stop, reset and resume a device.
 void representationStopDevice(void *context, const struct NDLComHeader *header,
-                const void *payload, const void *origin) {
+                              const void *payload,
+                              const struct NDLComExternalInterface *origin) {
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;
     config->stopped = 1;
 }
 
-void representationResumeDevice(void *context, const struct NDLComHeader *header,
-                  const void *payload, const void *origin) {
+void representationResumeDevice(void *context,
+                                const struct NDLComHeader *header,
+                                const void *payload,
+                                const struct NDLComExternalInterface *origin) {
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;
     config->stopped = 0;
 }
 
 void representationResetDevice(void *context, const struct NDLComHeader *header,
-                 const void *payload, const void *origin) {
+                               const void *payload,
+                               const struct NDLComExternalInterface *origin) {
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;
     if (config->resetDevice) {

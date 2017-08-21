@@ -406,7 +406,8 @@ void drawTreeAsDot(const struct tree *t, int (*printflike)(const char *, ...)) {
  */
 void routingTableResponseHandler(struct TableOfTables *tbl,
                                  const struct NDLComHeader *header,
-                                 const void *payload, const void *origin) {
+                                 const void *payload,
+                                 const struct NDLComExternalInterface *origin) {
     // not sure if this happens too often. well. better safe than sorry
     if (header->mSenderId == NDLCOM_ADDR_BROADCAST) {
         return;

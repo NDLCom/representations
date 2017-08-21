@@ -61,7 +61,7 @@ class AccelerationHandler : public represupport::PacketHandler {
      * this function here is what you'll need to fill sensibly ;-)
      */
     void handle(const struct NDLComHeader *header, const void *payload,
-                const void *origin) override {
+                const struct NDLComExternalInterface *origin) override {
         // called for every "Acceleration" packet passing through...
         std::cout << "callbackFkt got a packet!\n";
     };

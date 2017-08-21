@@ -23,9 +23,9 @@ CREATE_REGISTER_PROPS(REGISTERNAME_TO_PROPSNAME(ndlcomOwnDeviceId), 0, uint8_t,
                       REGISTERNAME_TO_DESCNAME(ndlcomOwnDeviceId))
 
 /* forward decl */
-void representationMapperHandleMessage(void *context,
-                                       const struct NDLComHeader *header,
-                                       const void *payload, const void *origin);
+void representationMapperHandleMessage(
+    void *context, const struct NDLComHeader *header, const void *payload,
+    const struct NDLComExternalInterface *origin);
 
 /**
  * @brief Called when "registerValueWrite" received for deviceId register
@@ -178,10 +178,9 @@ void representationConfigDeregister(struct RepresentationConfig *config) {
     config->regInfo_ndlcomOwnDeviceId.context = 0;
 }
 
-void representationMapperHandleMessage(void *context,
-                                       const struct NDLComHeader *header,
-                                       const void *payload,
-                                       const void *origin) {
+void representationMapperHandleMessage(
+    void *context, const struct NDLComHeader *header, const void *payload,
+    const struct NDLComExternalInterface *origin) {
     /* check for empty packets. NOTE: should this move into the "Node"? */
     if (header->mDataLen == 0) {
         return;

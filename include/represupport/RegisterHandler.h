@@ -8,15 +8,17 @@
 extern "C" {
 #endif /*__cplusplus*/
 
-struct NDLComHeader;
+struct NDLComExternalInterface;
 
-void registerDescriptionQueryHandler(void *context,
-                                     const struct NDLComHeader *header,
-                                     const void *payload, const void *origin);
+void registerDescriptionQueryHandler(
+    void *context, const struct NDLComHeader *header, const void *payload,
+    const struct NDLComExternalInterface *origin);
 void registerValueQueryHandler(void *context, const struct NDLComHeader *header,
-                               const void *payload, const void *origin);
+                               const void *payload,
+                               const struct NDLComExternalInterface *origin);
 void registerValueWriteHandler(void *context, const struct NDLComHeader *header,
-                               const void *payload, const void *origin);
+                               const void *payload,
+                               const struct NDLComExternalInterface *origin);
 
 /**
  * @brief Send RegisterValueResponse of given registerId to given deviceId

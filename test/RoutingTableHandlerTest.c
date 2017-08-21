@@ -50,7 +50,8 @@ struct CollectedRoutingTables collectedTables = {{{0}}};
  */
 void routingTableHandleResponse(void *context,
                                 const struct NDLComHeader *header,
-                                const void *payload, const void *origin) {
+                                const void *payload,
+                                const struct NDLComExternalInterface *origin) {
 
     struct CollectedRoutingTables *collTabl =
         (struct CollectedRoutingTables *)context;

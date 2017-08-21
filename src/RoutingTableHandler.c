@@ -38,8 +38,10 @@ void checkInTable(const struct NDLComRoutingTable *table, const void *toCompare,
     }
 }
 
-void routingTableRequestHandler(void *context, const struct NDLComHeader *header,
-                         const void *payload, const void *origin) {
+void routingTableRequestHandler(void *context,
+                                const struct NDLComHeader *header,
+                                const void *payload,
+                                const struct NDLComExternalInterface *origin) {
 
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;
