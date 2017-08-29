@@ -181,8 +181,8 @@ void representationConfigDeregister(struct RepresentationConfig *config) {
 void representationMapperHandleMessage(
     void *context, const struct NDLComHeader *header, const void *payload,
     const struct NDLComExternalInterface *origin) {
-    /* check for empty packets. NOTE: should this move into the "Node"? */
-    if (header->mDataLen == 0) {
+    /* check for invalid representation payloads */
+    if (header->mDataLen <= sizeof(struct Representation)) {
         return;
     }
     /* prepare pointers by casting the context stuff */
