@@ -132,9 +132,10 @@ class Config : public ndlcom::NodeHandlerBase {
      */
     void deregisterHandler() override final;
 
-  private:
     /* the c-object which is wrapper by this class */
     struct RepresentationConfig config;
+
+private:
     /* storing the std::weak_ptr of all owned PacketHandler and registers */
     std::vector<std::shared_ptr<represupport::PacketHandler>> packetHandler;
     std::vector<std::shared_ptr<represupport::RegisterBase>> allRegisters;
