@@ -40,6 +40,7 @@ add_definitions(${${PROJECT_NAME}_PKGCONFIG_CFLAGS_OTHER})
 
 # how the generated files are is called and placed
 SET(DEFINES_H ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h)
+SET(DEFINES_HPP ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.hpp)
 # how the generated vhdl is called and placed, note the different default location
 SET(REPRESENTATIONS_VHD ${CMAKE_CURRENT_SOURCE_DIR}/vhdl/Representations.vhd)
 
@@ -125,6 +126,17 @@ add_custom_command(OUTPUT ${DEFINES_H}
     )
 add_custom_target(${PROJECT_NAME}-generate_c_defines DEPENDS ${DEFINES_H})
 
+# and, finally, a cpp-version with some template-function to allow
+# type-inference of reprepresentation-properties
+add_custom_command(OUTPUT ${DEFINES_HPP}
+    COMMAND mkdir -p `dirname ${DEFINES_HPP}`
+    COMMAND cc -o ${CMAKE_CURRENT_BINARY_DIR}/generate-hpp-template -I${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-hpp-template.c ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c
+    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/generate-hpp-template > ${DEFINES_HPP}_tmp
+    COMMAND mv ${DEFINES_HPP}_tmp ${DEFINES_HPP}
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/names.c ${CMAKE_CURRENT_SOURCE_DIR}/src/generate-hpp-template.c
+    )
+add_custom_target(${PROJECT_NAME}-generate_hpp_template DEPENDS ${DEFINES_HPP})
+
 # TODO this additional dependency is only needed for small cmake version, but
 # breaks later ones... so someone might remove this if everyone moved past
 # ubuntu 11.10
@@ -132,6 +144,9 @@ if(${CMAKE_VERSION} VERSION_LESS 2.8.5)
     message("-- ${PROJECT_NAME}: adding manual dependency for generated id.h as fix for old cmake-version ${CMAKE_VERSION}")
     add_dependencies(${PROJECT_NAME} ${PROJECT_NAME}-generate_c_defines)
 endif()
+
+# always...
+add_dependencies(${PROJECT_NAME} ${PROJECT_NAME}-generate_hpp_template)
 
 # Compile (on build-system) and run a test-program which checks the sizes of
 # the representation structs.
@@ -157,6 +172,7 @@ add_custom_target(${PROJECT_NAME}-generate_vhd_defines ALL DEPENDS ${REPRESENTAT
 set_directory_properties(PROPERTIES
     ADDITIONAL_MAKE_CLEAN_FILES ${REPRESENTATIONS_VHD}
     ADDITIONAL_MAKE_CLEAN_FILES ${DEFINES_H}
+    ADDITIONAL_MAKE_CLEAN_FILES ${DEFINES_HPP}
     ADDITIONAL_MAKE_CLEAN_FILES ${GENERATED_GETSIZE}
     )
 
@@ -218,7 +234,7 @@ if(SEEMS_TO_BE_POSIX)
 endif(SEEMS_TO_BE_POSIX)
 # the id.h get create below the BINARY dir of cmake, and is merged with the
 # other files into one dir during install
-install(FILES ${DEFINES_H} DESTINATION include/${PROJECT_NAME})
+install(FILES ${DEFINES_H} ${DEFINES_HPP} DESTINATION include/${PROJECT_NAME})
 
 # pkg-config, to be installed:
 configure_file(${PROJECT_NAME}.pc.in
