@@ -90,7 +90,13 @@ registerStorageAdd(struct RegisterStorage *storage,
          */
         storage->mostRecentDynamicRegisterId++;
     } else {
+
         registerIdToBeUsed = entry->props->intendedRegisterId;
+    }
+
+    /* checks that nobody is trying to fool us with a stupid registerId */
+    if (registerIdToBeUsed >= storage->mostRecentDynamicRegisterId) {
+        return REPRESENTATIONS_REGISTER_INVALID_ID;
     }
 
     /*
