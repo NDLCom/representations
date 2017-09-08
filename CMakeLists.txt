@@ -67,6 +67,7 @@ if(SEEMS_TO_BE_POSIX)
     list(APPEND SOURCES
         src/RepresentationConfig.cpp
         src/RepresentationPacketHandler.cpp
+        src/TypedPayload.cpp
         src/RegisterSupport.cpp
         )
 endif(SEEMS_TO_BE_POSIX)
