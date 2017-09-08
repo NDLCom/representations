@@ -6,7 +6,7 @@
 /* linux-implementation to return a timestamp in microseconds */
 RepresentationTimestamp representationDefaultLinuxTimestampGet() {
     struct timespec timespec;
-    int r = clock_gettime(CLOCK_REALTIME, &timespec);
+    int r = clock_gettime(CLOCK_MONOTONIC, &timespec);
     if (r == -1) {
         return 0;
     } else {
