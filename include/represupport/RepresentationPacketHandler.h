@@ -57,7 +57,7 @@ struct RepresentationPacketHandler {
  * @param context pointer passed into the callback function when invoked
  */
 void representationPacketHandlerInit(
-    struct RepresentationPacketHandler *handler, RepresentationId packetId,
+    struct RepresentationPacketHandler *handler, const RepresentationId packetId,
     RepresentationMapperFunction callback, void *context);
 
 /**

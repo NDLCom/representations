@@ -21,7 +21,7 @@ class PacketHandler
                                      struct RepresentationPacketHandler> {
   public:
     template <typename... Args>
-    PacketHandler(struct RepresentationConfig &_caller, RepresentationId id,
+    PacketHandler(struct RepresentationConfig &_caller, const RepresentationId id,
                   Args &&... args)
         : InternalHandler(_caller, internal, std::forward<Args>(args)...) {
         representationPacketHandlerInit(&internal, id, handleWrapper, this);
