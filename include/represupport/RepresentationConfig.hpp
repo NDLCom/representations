@@ -109,7 +109,7 @@ class Config : public ndlcom::NodeHandlerBase {
     /**
      * careful... multithreading... eieiei...
      */
-    RepresentationTimestamp getCurrentTimestamp() const;
+    RepresentationTimestamp getCurrentMissionTime() const;
 
     /**
      * This will change the c-function pointer which is called for

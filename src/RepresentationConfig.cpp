@@ -1,4 +1,5 @@
 #include "represupport/RepresentationConfig.hpp"
+#include "represupport/RepresentationTimestamp.h"
 
 using namespace represupport;
 
@@ -54,8 +55,8 @@ void Config::send(const RepresentationId id, const NDLComId receiverId,
     representationSend(&config, id, receiverId, payload, dataLen);
 }
 
-RepresentationTimestamp Config::getCurrentTimestamp() const {
-    return config.getTimestamp();
+RepresentationTimestamp Config::getCurrentMissionTime() const {
+    return representationGetCurrentMissionTime(&config);
 }
 
 RepresentationsRegisterId

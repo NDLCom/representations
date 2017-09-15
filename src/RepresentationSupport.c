@@ -70,7 +70,8 @@ void representationConfigInit(struct RepresentationConfig *config,
     /*
      * Zero the "current mission time" on "now"...
      *
-     * The timestamp will be monotonically increasing from now on.
+     * The timestamp returned by "getTimestamp()" will be monotonically
+     * increasing from now on, starting with "zero" after calling init.
      */
     config->missionStart = config->getTimestamp();
 

@@ -27,5 +27,6 @@ representationGetCurrentMissionTime(const struct RepresentationConfig *config) {
 
 void representationSetCurrentMissionStart(struct RepresentationConfig *config,
                                           const RepresentationTimestamp stamp) {
-    config->missionStart = stamp;
+    RepresentationTimestamp now = config->getTimestamp();
+    config->missionStart = now - stamp;
 }

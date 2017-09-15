@@ -107,9 +107,12 @@ struct RepresentationConfig {
      */
     uint8_t stopped;
     /**
-     * @brief Obtain current timestamp in microseconds
+     * @brief User provided function to obtain current system timestamp in microseconds
      *
-     * Defaults to use "clock_gettime()" on Linux.
+     * Defaults to "clock_gettime(CLOCK_MONOTONIC)" on Linux.
+     *
+     * To obtain get the concrete missionTime, for example to initialize the
+     * a packets timestamp field, call representationGetCurrentMissionTime()
      */
     RepresentationTimestampGet getTimestamp;
     /**
