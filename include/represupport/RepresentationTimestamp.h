@@ -7,6 +7,9 @@
 extern "C" {
 #endif /*__cplusplus*/
 
+/** forward decl */
+struct RepresentationConfig;
+
 /**
  * @brief timestamp handling
  *

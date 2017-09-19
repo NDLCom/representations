@@ -8,6 +8,8 @@
 extern "C" {
 #endif /*__cplusplus*/
 
+/** forward decl */
+struct RepresentationConfig;
 struct NDLComExternalInterface;
 
 void registerDescriptionQueryHandler(

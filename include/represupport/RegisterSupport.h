@@ -4,6 +4,7 @@
 #include "representations/Register.h"
 
 #include "ndlcom/list.h"
+#include "ndlcom/Types.h"
 
 #include <stddef.h>
 
