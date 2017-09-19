@@ -244,6 +244,32 @@ registerInfoForId(const struct RegisterStorage *storage,
                   const RepresentationsRegisterId actualRegisterId);
 
 /**
+ * @brief Send RegisterValueResponse of given registerId to given deviceId
+ * 
+ * This message is "fake" because there was no query received, which would
+ * normally precede a response.
+ *
+ * Create and send a message which contains the current value, obtained by
+ * calling the readCallback of the register.
+ *
+ * While this is actually a helper-function for registerValueQueryHandler(), it
+ * can be useful for sending the current state after bootup for example, so that
+ * the other end knows our current value.
+ *
+ * Note that an invalid registerId will cause a packet to be sent, with type
+ * set to "ERROR". This is a quirk.
+ *
+ * @param config the config to use
+ * @param receiverId ndlcom deviceId to send the message to
+ * @param registerId the internal register id, either assigned by
+ *                   robotconfig via define, or received as return value
+ *                   form "commRegisterAdd()"
+ */
+void registerSendCurrentValue(const struct RepresentationConfig *config,
+                              const NDLComId receiverId,
+                              const RepresentationsRegisterId registerId);
+
+/**
  * @brief Writing to "RegisterInformation", read from void-pointer
  *
  * Chooses the cast based on "mType" of the RegisterInformation at runtime.

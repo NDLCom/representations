@@ -1,5 +1,6 @@
 #include "represupport/RegisterHandler.h"
 #include "represupport/RegisterTypes.h"
+#include "represupport/RegisterSupport.h"
 #include "represupport/RepresentationSupport.h"
 
 #include "representations/id.h"
@@ -88,35 +89,4 @@ void registerValueWriteHandler(void *context, const struct NDLComHeader *header,
     if (info->writeCallback) {
         info->writeCallback(info, &write->mValue);
     }
-}
-
-void registerSendCurrentValue(const struct RepresentationConfig *config,
-                              const NDLComId receiverId,
-                              const RepresentationsRegisterId registerId) {
-
-    struct RegisterValueResponse response = {{0}};
-    const struct RegisterInformation *info =
-        registerInfoForId(&config->storage, registerId);
-
-    response.mRegisterId = registerId;
-
-    if (info == NULL) {
-        /* there is no register for this id, set the type to "error". note that
-         * we will send a package nevertheless! */
-        response.mValue.type = REPRESENTATIONS_REGISTER_ERROR;
-    } else {
-
-        response.mValue.type = info->props->type;
-
-        /** not having a read-callback... well, its a pointer, so check it
-         * anyways */
-        if (info->readCallback) {
-            info->readCallback(info, &response.mValue);
-        }
-    }
-
-    /* we have to respond an error-message, even for lookup failures */
-    representationSend(config,
-                       REPRESENTATIONS_REPRESENTATION_ID_RegisterValueResponse,
-                       receiverId, &response, sizeof(response));
 }
