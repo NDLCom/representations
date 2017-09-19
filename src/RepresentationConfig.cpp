@@ -68,6 +68,7 @@ RepresentationTimestamp Config::getCurrentMissionTime() const {
     return representationGetCurrentMissionTime(&config);
 }
 
+// this function looks very suspiciously stupid... dangerous...
 RepresentationsRegisterId
 Config::addRegister(struct RegisterInformation *info) {
     return registerStorageAdd(&config.storage, info);

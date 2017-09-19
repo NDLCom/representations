@@ -37,7 +37,7 @@ class Config : public ndlcom::NodeHandlerBase {
            const RepresentationsRegisterId firstDynamicRegisterId);
 #endif
 
-    ~Config() ;
+    ~Config();
 
     /**
      * dont want to provide the default "send" method (which would internally
@@ -76,7 +76,7 @@ class Config : public ndlcom::NodeHandlerBase {
      *
      * normally this is done like this:
 
-        std::shared_ptr<class RegisterStatic<float>> p =
+        std::weak_ptr<class RegisterStatic<float>> p =
                 config.createRegister<class RegisterStatic<float>>();
 
      */
@@ -86,7 +86,7 @@ class Config : public ndlcom::NodeHandlerBase {
             std::is_base_of<represupport::RegisterBase, T>(),
             "can only create classes derived from represupport::RegisterBase");
         std::shared_ptr<T> ret = std::make_shared<T>(&config.storage, args...);
-        // have to store the weak_ptr, so the object is kept alive
+        // have to store the shared_ptr, so the object is kept alive forever
         allRegisters.push_back(ret);
         return ret;
     }
