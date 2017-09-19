@@ -8,9 +8,23 @@
 #include "representations/id.hpp"
 
 #include <tuple>
+#include <deque>
 #include <unordered_map>
 
 namespace represupport {
+
+/**
+ * store not only the single last packet in the map, but a deque of specified
+ * time-range. discard very old packets at the end, prepend each new packet at
+ * the front. or something. this allows to query for "time windows" with maxAge
+ * and minAge, to return a vector of packets. could look like this:
+
+    std::deque<ndlcom::IncomingPayload> getTimeWindowedPacket(
+        const NDLComId fromDeviceId, const RepresentationId packetId,
+        std::chrono::milliseconds maxAge,
+        std::chrono::milliseconds minAge = std::chrono::milliseconds(0));
+
+ */
 
 /**
  * Provides a map of "NDLComId+RepreId" to "last received Packet".
@@ -32,8 +46,12 @@ struct keyEqual : public std::binary_function<InKey_t, InKey_t, bool> {
                 (std::get<1>(k1) == std::get<1>(k2)));
     }
 };
-/** and finally the actual database */
-typedef std::unordered_map<InKey_t, ndlcom::IncomingPayload, keyHash, keyEqual>
+/**
+ * and finally the actual database
+ *
+ * why is this using "unordered_map"? "map" would be sufficient?
+ */
+typedef std::unordered_map<InKey_t, std::deque<ndlcom::IncomingPayload>, keyHash, keyEqual>
     InCache_t;
 
 /**
@@ -45,7 +63,7 @@ typedef std::unordered_map<InKey_t, ndlcom::IncomingPayload, keyHash, keyEqual>
  *
  * NOTE: due to how the key is organized, packets directed at the "ownSenderId"
  * and those directed at the NDLCOM_ADDR_BROADCAST will alias... please speak
- * if this is a problem.
+ * if this is a problem. can be fixed, but needs some more lines of code...
  */
 class CachingIncomingPacketHandler : public ndlcom::NodeHandler {
   public:
@@ -64,6 +82,18 @@ class CachingIncomingPacketHandler : public ndlcom::NodeHandler {
     ndlcom::IncomingPayload getPastPacket(const NDLComId fromDeviceId,
                                           const RepresentationId packetId,
                                           std::chrono::milliseconds maxAge) ;
+
+    /**
+     * allows to receive a range of packets, effectivly a "buffer" based on the
+     * "receiveAt" time of each ndlcom::IncomingPayload.
+     *
+     * TODO: needs better testing, some condition might be wrong
+     */
+    std::vector<ndlcom::IncomingPayload> getWindowedPackets(
+        const NDLComId fromDeviceId, const RepresentationId packetId,
+        std::chrono::time_point<std::chrono::system_clock> oldestTimepoint,
+        std::chrono::time_point<std::chrono::system_clock> newestTimepoint);
+
     /**
      * templated variant
      *
@@ -99,6 +129,8 @@ class CachingIncomingPacketHandler : public ndlcom::NodeHandler {
      * not work. now it is our "own cache". does work.
      */
     InCache_t ownCache;
+
+    const std::chrono::milliseconds keepTime = std::chrono::milliseconds(0);
 };
 
 } // namespace represupport
