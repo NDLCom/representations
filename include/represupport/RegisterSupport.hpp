@@ -148,7 +148,7 @@ class RegisterBase {
  * type "ERROR", as only the 8 specialized types are supported!
  */
 template <typename T>
-struct fundamentalTypeToRegisterId
+struct fundamentalTypeToRegisterType
     : std::integral_constant<RepresentationsRegisterType, REPRESENTATIONS_REGISTER_ERROR> { };
 /**
  * here come the 8 different specializations for the "type to id" converter:
@@ -158,27 +158,27 @@ struct fundamentalTypeToRegisterId
  * - two floating point (float+double)
  */
 /** signed integers: */
-template<> struct fundamentalTypeToRegisterId<int8_t>
+template<> struct fundamentalTypeToRegisterType<int8_t>
     : std::integral_constant<RepresentationsRegisterType, REPRESENTATIONS_REGISTER_INT8> { };
-template<> struct fundamentalTypeToRegisterId<int16_t>
+template<> struct fundamentalTypeToRegisterType<int16_t>
     : std::integral_constant<RepresentationsRegisterType, REPRESENTATIONS_REGISTER_INT16> { };
-template<> struct fundamentalTypeToRegisterId<int32_t>
+template<> struct fundamentalTypeToRegisterType<int32_t>
     : std::integral_constant<RepresentationsRegisterType, REPRESENTATIONS_REGISTER_INT32> { };
-template<> struct fundamentalTypeToRegisterId<int64_t>
+template<> struct fundamentalTypeToRegisterType<int64_t>
     : std::integral_constant<RepresentationsRegisterType, REPRESENTATIONS_REGISTER_INT64> { };
 /** unsigned integers: */
-template<> struct fundamentalTypeToRegisterId<uint8_t>
+template<> struct fundamentalTypeToRegisterType<uint8_t>
     : std::integral_constant<RepresentationsRegisterType, REPRESENTATIONS_REGISTER_UINT8> { };
-template<> struct fundamentalTypeToRegisterId<uint16_t>
+template<> struct fundamentalTypeToRegisterType<uint16_t>
     : std::integral_constant<RepresentationsRegisterType, REPRESENTATIONS_REGISTER_UINT16> { };
-template<> struct fundamentalTypeToRegisterId<uint32_t>
+template<> struct fundamentalTypeToRegisterType<uint32_t>
     : std::integral_constant<RepresentationsRegisterType, REPRESENTATIONS_REGISTER_UINT32> { };
-template<> struct fundamentalTypeToRegisterId<uint64_t>
+template<> struct fundamentalTypeToRegisterType<uint64_t>
     : std::integral_constant<RepresentationsRegisterType, REPRESENTATIONS_REGISTER_UINT64> { };
 /** floating point: */
-template<> struct fundamentalTypeToRegisterId<float>
+template<> struct fundamentalTypeToRegisterType<float>
     : std::integral_constant<RepresentationsRegisterType, REPRESENTATIONS_REGISTER_SINGLEFLOAT> { };
-template<> struct fundamentalTypeToRegisterId<double>
+template<> struct fundamentalTypeToRegisterType<double>
     : std::integral_constant<RepresentationsRegisterType, REPRESENTATIONS_REGISTER_DOUBLEFLOAT> { };
 
 extern const char registerType_c_name_uint8[];
@@ -241,7 +241,7 @@ const std::string registerValueToRegisterTypeName(const RepresentationsRegisterV
  * templated typeId-vs-T checker. will throw up its hand in the air!
  */
 template <typename T> void checkUnion(const RepresentationsRegisterValue *val) {
-    if (val->type != fundamentalTypeToRegisterId<T>::value) {
+    if (val->type != fundamentalTypeToRegisterType<T>::value) {
         throw std::runtime_error(
             "mismatched registerType: union contains type '" +
             registerValueToRegisterTypeName(val) + "' while '" +
@@ -265,7 +265,7 @@ template <> struct accessUnion<uint8_t> {
     typedef uint8_t f_type;
     static void writeUnion(RepresentationsRegisterValue *toBeReadInto,
                            f_type toBeWrittenFrom) {
-        toBeReadInto->type = fundamentalTypeToRegisterId<f_type>::value;
+        toBeReadInto->type = fundamentalTypeToRegisterType<f_type>::value;
         toBeReadInto->as.uint8 = toBeWrittenFrom;
     }
     static f_type readUnion(const RepresentationsRegisterValue *toBeReadFrom) {
@@ -277,7 +277,7 @@ template <> struct accessUnion<uint16_t> {
     typedef uint16_t f_type;
     static void writeUnion(RepresentationsRegisterValue *toBeReadInto,
                            f_type toBeWrittenFrom) {
-        toBeReadInto->type = fundamentalTypeToRegisterId<f_type>::value;
+        toBeReadInto->type = fundamentalTypeToRegisterType<f_type>::value;
         toBeReadInto->as.uint16 = toBeWrittenFrom;
     }
     static f_type readUnion(const RepresentationsRegisterValue *toBeReadFrom) {
@@ -289,7 +289,7 @@ template <> struct accessUnion<uint32_t> {
     typedef uint32_t f_type;
     static void writeUnion(RepresentationsRegisterValue *toBeReadInto,
                            f_type toBeWrittenFrom) {
-        toBeReadInto->type = fundamentalTypeToRegisterId<f_type>::value;
+        toBeReadInto->type = fundamentalTypeToRegisterType<f_type>::value;
         toBeReadInto->as.uint32 = toBeWrittenFrom;
     }
     static f_type readUnion(const RepresentationsRegisterValue *toBeReadFrom) {
@@ -301,7 +301,7 @@ template <> struct accessUnion<uint64_t> {
     typedef uint64_t f_type;
     static void writeUnion(RepresentationsRegisterValue *toBeReadInto,
                            f_type toBeWrittenFrom) {
-        toBeReadInto->type = fundamentalTypeToRegisterId<f_type>::value;
+        toBeReadInto->type = fundamentalTypeToRegisterType<f_type>::value;
         toBeReadInto->as.uint64 = toBeWrittenFrom;
     }
     static f_type readUnion(const RepresentationsRegisterValue *toBeReadFrom) {
@@ -314,7 +314,7 @@ template <> struct accessUnion<int8_t> {
     typedef int8_t f_type;
     static void writeUnion(RepresentationsRegisterValue *toBeReadInto,
                            f_type toBeWrittenFrom) {
-        toBeReadInto->type = fundamentalTypeToRegisterId<f_type>::value;
+        toBeReadInto->type = fundamentalTypeToRegisterType<f_type>::value;
         toBeReadInto->as.int8 = toBeWrittenFrom;
     }
     static f_type readUnion(const RepresentationsRegisterValue *toBeReadFrom) {
@@ -326,7 +326,7 @@ template <> struct accessUnion<int16_t> {
     typedef int16_t f_type;
     static void writeUnion(RepresentationsRegisterValue *toBeReadInto,
                            f_type toBeWrittenFrom) {
-        toBeReadInto->type = fundamentalTypeToRegisterId<f_type>::value;
+        toBeReadInto->type = fundamentalTypeToRegisterType<f_type>::value;
         toBeReadInto->as.int16 = toBeWrittenFrom;
     }
     static f_type readUnion(const RepresentationsRegisterValue *toBeReadFrom) {
@@ -338,7 +338,7 @@ template <> struct accessUnion<int32_t> {
     typedef int32_t f_type;
     static void writeUnion(RepresentationsRegisterValue *toBeReadInto,
                            f_type toBeWrittenFrom) {
-        toBeReadInto->type = fundamentalTypeToRegisterId<f_type>::value;
+        toBeReadInto->type = fundamentalTypeToRegisterType<f_type>::value;
         toBeReadInto->as.int32 = toBeWrittenFrom;
     }
     static f_type readUnion(const RepresentationsRegisterValue *toBeReadFrom) {
@@ -350,7 +350,7 @@ template <> struct accessUnion<int64_t> {
     typedef int64_t f_type;
     static void writeUnion(RepresentationsRegisterValue *toBeReadInto,
                            f_type toBeWrittenFrom) {
-        toBeReadInto->type = fundamentalTypeToRegisterId<f_type>::value;
+        toBeReadInto->type = fundamentalTypeToRegisterType<f_type>::value;
         toBeReadInto->as.int64 = toBeWrittenFrom;
     }
     static f_type readUnion(const RepresentationsRegisterValue *toBeReadFrom) {
@@ -363,7 +363,7 @@ template <> struct accessUnion<double> {
     typedef double f_type;
     static void writeUnion(RepresentationsRegisterValue *toBeReadInto,
                            f_type toBeWrittenFrom) {
-        toBeReadInto->type = fundamentalTypeToRegisterId<f_type>::value;
+        toBeReadInto->type = fundamentalTypeToRegisterType<f_type>::value;
         toBeReadInto->as.doubleFloat = toBeWrittenFrom;
     }
     static f_type readUnion(const RepresentationsRegisterValue *toBeReadFrom) {
@@ -375,7 +375,7 @@ template <> struct accessUnion<float> {
     typedef float f_type;
     static void writeUnion(RepresentationsRegisterValue *toBeReadInto,
                            f_type toBeWrittenFrom) {
-        toBeReadInto->type = fundamentalTypeToRegisterId<f_type>::value;
+        toBeReadInto->type = fundamentalTypeToRegisterType<f_type>::value;
         toBeReadInto->as.singleFloat = toBeWrittenFrom;
     }
     static f_type readUnion(const RepresentationsRegisterValue *toBeReadFrom) {
@@ -400,14 +400,14 @@ template <typename T,
           /* "enable_if" takes care to only allow supported types.
            * TODO: use "std::enable_if_t" when c++14 is used */
           typename =
-              typename std::enable_if<fundamentalTypeToRegisterId<T>::value !=
+              typename std::enable_if<fundamentalTypeToRegisterType<T>::value !=
                                           REPRESENTATIONS_REGISTER_ERROR,
                                       void>::type>
 class RegisterCommon : public RegisterBase {
   public:
     RegisterCommon(struct RegisterStorage *storage, const char *description,
                    RepresentationsRegisterId intendedRegisterId, const T init)
-        : RegisterBase(storage, fundamentalTypeToRegisterId<T>::value,
+        : RegisterBase(storage, fundamentalTypeToRegisterType<T>::value,
                        description, intendedRegisterId),
           value(init){};
 
@@ -467,5 +467,14 @@ template <typename T> class RegisterStatic : public RegisterCommon<T> {
         : RegisterCommon<T>(storage, NULL, registerId, init){};
 };
 }
+
+// nice helpers
+
+std::ostream &operator<<(std::ostream &o,
+                         const RepresentationsRegisterValue &r);
+
+template <typename T>
+std::ostream &operator<<(std::ostream &o,
+                         const represupport::RegisterCommon<T> &r);
 
 #endif /*REPRESUPPORT_REGISTERSUPPORT_HPP*/

@@ -77,12 +77,13 @@ class MyCustomRegister : public represupport::RegisterDynamic<float> {
     MyCustomRegister(struct RegisterStorage *storage)
         : RegisterDynamic<float>(storage, "moar description testing"){};
     /** overload the "writeCallback" with custom code */
-    void writeCallback(struct RegisterInformation *info,
-                       const RepresentationsRegisterValue *toBeWrittenFrom) {
+    void writeCallback(
+        struct RegisterInformation *info,
+        const RepresentationsRegisterValue *toBeWrittenFrom) override {
         // arbritrary decision... use "getValue()" and "setValue()" provided by
         // the base-class...
         if (getValue() == 13.f) {
-            RegisterBase::writeCallback(info, toBeWrittenFrom);
+            RegisterCommon::writeCallback(info, toBeWrittenFrom);
         }
         return;
     };

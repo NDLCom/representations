@@ -34,22 +34,41 @@ const static std::string repreError       = "REPRESENTATIONS_REGISTER_ERROR";
 // the actual function to return these:
 const std::string registerValueToRegisterTypeName(const RepresentationsRegisterValue *val) {
     switch (val->type) {
-        case 0:  return repreUint8;
-        case 1:  return repreInt8;
-        case 2:  return repreUint16;
-        case 3:  return repreInt16;
-        case 4:  return repreSingleFloat;
-        case 5:  return repreUint32;
-        case 6:  return repreInt32;
-        case 7:  return repreDoubleFloat;
-        case 8:  return repreUint64;
-        case 9:  return repreInt64;
-        case 255:return repreError;
-        default: return "seriously invalid ("+std::to_string((int)val->type)+")";
+    case REPRESENTATIONS_REGISTER_UINT8:       return repreUint8;
+    case REPRESENTATIONS_REGISTER_INT8:        return repreInt8;
+    case REPRESENTATIONS_REGISTER_UINT16:      return repreUint16;
+    case REPRESENTATIONS_REGISTER_INT16:       return repreInt16;
+    case REPRESENTATIONS_REGISTER_UINT32:      return repreUint32;
+    case REPRESENTATIONS_REGISTER_INT32:       return repreInt32;
+    case REPRESENTATIONS_REGISTER_UINT64:      return repreUint64;
+    case REPRESENTATIONS_REGISTER_INT64:       return repreInt64;
+    case REPRESENTATIONS_REGISTER_SINGLEFLOAT: return repreSingleFloat;
+    case REPRESENTATIONS_REGISTER_DOUBLEFLOAT: return repreDoubleFloat;
+    case REPRESENTATIONS_REGISTER_ERROR:       return repreError;
+    default:
+        return "seriously invalid ("+std::to_string((int)val->type)+")";
     }
 }
+const std::string registerValueToCTypeName(const RepresentationsRegisterValue *val) {
+    switch (val->type) {
+    case REPRESENTATIONS_REGISTER_UINT8:       return registerType_c_name_uint8;
+    case REPRESENTATIONS_REGISTER_INT8:        return registerType_c_name_int8;
+    case REPRESENTATIONS_REGISTER_UINT16:      return registerType_c_name_uint16;
+    case REPRESENTATIONS_REGISTER_INT16:       return registerType_c_name_int16;
+    case REPRESENTATIONS_REGISTER_UINT32:      return registerType_c_name_uint32;
+    case REPRESENTATIONS_REGISTER_INT32:       return registerType_c_name_int32;
+    case REPRESENTATIONS_REGISTER_UINT64:      return registerType_c_name_uint64;
+    case REPRESENTATIONS_REGISTER_INT64:       return registerType_c_name_int64;
+    case REPRESENTATIONS_REGISTER_SINGLEFLOAT: return registerType_c_name_singleFloat;
+    case REPRESENTATIONS_REGISTER_DOUBLEFLOAT: return registerType_c_name_doubleFloat;
+    case REPRESENTATIONS_REGISTER_ERROR:       return repreError;
+    default:
+        return "seriously invalid ("+std::to_string((int)val->type)+")";
+    }
 }
-/* clang-format off */
+
+}
+/* clang-format on */
 
 RegisterBase::RegisterBase(struct RegisterStorage *storage, 
                            RepresentationsRegisterType type,
@@ -115,4 +134,36 @@ void RegisterBase::writeCallbackWrapper(
     // cast and call:
     class RegisterBase *self = static_cast<class RegisterBase *>(info->context);
     self->writeCallback(info, toBeWrittenFrom);
+}
+
+std::ostream &operator<<(std::ostream &o, const RepresentationsRegisterValue &r) {
+    std::string t = std::string("[") +
+                    std::string(registerValueToCTypeName(&r)) +
+                    std::string("]");
+    switch (r.type) {
+case REPRESENTATIONS_REGISTER_UINT8:       return o << t << " " << std::to_string(r.as.uint8);
+case REPRESENTATIONS_REGISTER_INT8:        return o << t << " " << std::to_string(r.as.int8);
+case REPRESENTATIONS_REGISTER_UINT16:      return o << t << " " << std::to_string(r.as.uint16);
+case REPRESENTATIONS_REGISTER_INT16:       return o << t << " " << std::to_string(r.as.int16);
+case REPRESENTATIONS_REGISTER_UINT32:      return o << t << " " << std::to_string(r.as.uint32);
+case REPRESENTATIONS_REGISTER_INT32:       return o << t << " " << std::to_string(r.as.int32);
+case REPRESENTATIONS_REGISTER_UINT64:      return o << t << " " << std::to_string(r.as.uint64);
+case REPRESENTATIONS_REGISTER_INT64:       return o << t << " " << std::to_string(r.as.int64);
+case REPRESENTATIONS_REGISTER_SINGLEFLOAT: return o << t << " " << std::to_string(r.as.singleFloat);
+case REPRESENTATIONS_REGISTER_DOUBLEFLOAT: return o << t << " " << std::to_string(r.as.doubleFloat);
+case REPRESENTATIONS_REGISTER_ERROR:       return o << t;
+default:                                   return o << t;
+    }
+}
+
+template <typename T>
+std::ostream &operator<<(std::ostream &o,
+                         const represupport::RegisterCommon<T> &r) {
+    std::string t = std::string("[") +
+                    std::string(fundamentalTypeToCTypeName<T>::value) +
+                    std::string("]");
+    // this is not correct, in the error and invalid cast only "t" would have
+    // to be returned. but we just rely on the fact that registers of these
+    // types should not be created in the first place. so...
+    return o << t << " " << std::to_string(r.getValue());
 }
