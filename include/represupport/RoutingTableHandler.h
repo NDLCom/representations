@@ -14,6 +14,7 @@
  */
 void routingTableRequestHandler(void *context,
                                 const struct NDLComHeader *header,
-                                const void *payload, const void *origin);
+                                const void *payload,
+                                const struct NDLComExternalInterface *origin);
 
 #endif /*REPRESENTATIONS_ROUTINGTABLE_HANDLER_H*/

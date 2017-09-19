@@ -21,23 +21,30 @@ class PacketHandler
                                      struct RepresentationPacketHandler> {
   public:
     template <typename... Args>
-    PacketHandler(struct RepresentationConfig &_caller, RepresentationId id,
+    PacketHandler(struct RepresentationConfig &_caller, const RepresentationId id,
                   Args &&... args)
         : InternalHandler(_caller, internal, std::forward<Args>(args)...) {
         representationPacketHandlerInit(&internal, id, handleWrapper, this);
     }
-
+    /**
+     * can be used to transmit packets via the connected bridge
+     *
+     * uses the stored reference to the "caller", obtained from the
+     * template-argument of the ndlcom::InternalHandler
+     */
+    void send(const RepresentationId id, const NDLComId receiverId,
+              void *payload, const size_t dataLen);
     /**
      * To be called after ctor
      */
     void registerHandler() final;
-
     /**
      * To be called before dtor
      */
     void deregisterHandler() final;
 
   private:
+    /** Intentionally kept private! */
     struct RepresentationPacketHandler internal;
 };
 } // namespace represupport

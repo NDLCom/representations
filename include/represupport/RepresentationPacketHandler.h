@@ -20,10 +20,9 @@ struct RepresentationConfig;
  * Similar to the NDLComInternalHandlerFkt callback, copied in fact. At least
  * in the moment.
  */
-typedef void (*RepresentationMapperFunction)(void *context,
-                                             const struct NDLComHeader *header,
-                                             const void *payload,
-                                             const void *origin);
+typedef void (*RepresentationMapperFunction)(
+    void *context, const struct NDLComHeader *header, const void *payload,
+    const struct NDLComExternalInterface *origin);
 
 /**
  * @brief datastructure to describe one handler
@@ -58,7 +57,7 @@ struct RepresentationPacketHandler {
  * @param context pointer passed into the callback function when invoked
  */
 void representationPacketHandlerInit(
-    struct RepresentationPacketHandler *handler, RepresentationId packetId,
+    struct RepresentationPacketHandler *handler, const RepresentationId packetId,
     RepresentationMapperFunction callback, void *context);
 
 /**

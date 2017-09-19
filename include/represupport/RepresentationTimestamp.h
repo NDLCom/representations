@@ -27,7 +27,11 @@ extern "C" {
  */
 
 #ifdef __linux
-/** linux-implementation to return a timestamp in microseconds */
+/**
+ * linux-implementation to return a timestamp in microseconds
+ *
+ * uses CLOCK_MONOTONIC in the background
+ */
 RepresentationTimestamp representationDefaultLinuxTimestampGet();
 #endif
 

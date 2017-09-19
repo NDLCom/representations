@@ -79,10 +79,13 @@ registerStorageAdd(struct RegisterStorage *storage,
      * one id which would be actually valid...
      */
     if (entry->props->intendedRegisterId == REPRESENTATIONS_REGISTER_DYNAMIC_ID) {
-        /* this is for "dynamic registers" which dont need to have the same id
-         * between firmware revisions */
+        /*
+         * this is for "dynamic registers" which dont need to have the same id
+         * between firmware revisions
+         */
         registerIdToBeUsed = storage->mostRecentDynamicRegisterId;
-        /* we added a new dynamic register, so increment for the to-be-used
+        /*
+         * we added a new dynamic register, so increment for the to-be-used
          * index for the next call
          *
          * The last dynamic RegisterId could also be accessed at the tail of
@@ -90,29 +93,39 @@ registerStorageAdd(struct RegisterStorage *storage,
          */
         storage->mostRecentDynamicRegisterId++;
     } else {
+
         registerIdToBeUsed = entry->props->intendedRegisterId;
     }
 
+    /* checks that nobody is trying to fool us with a stupid registerId */
+    if (registerIdToBeUsed >= storage->mostRecentDynamicRegisterId) {
+        return REPRESENTATIONS_REGISTER_INVALID_ID;
+    }
+
     /*
-     * check that this id not yet registered
+     * check that this id not yet registered by trying to obtain the pointer to
+     * the possibly-previously added struct.
      *
-     * TODO: what about double-adding dynamic registers?
+     * TODO: what about double-adding dynamic registers? if we would allow this
+     * they would have two different registerIds but represent the same entity
      */
     if (registerInfoForId(storage, registerIdToBeUsed)) {
         return REPRESENTATIONS_REGISTER_INVALID_ID;
     }
 
-    /**
+    /*
      * as the RegisterInformation only provides a concrete RegisterId in case
-     * of static registers, in the dynamical case we still need to store the
-     * choosen id inside the struct. */
+     * of static registers, in the dynamic case we still need to store the
+     * choosen id inside the struct.
+     */
     entry->actualRegisterId = registerIdToBeUsed;
 
     /*
      * put the pointer and the chosen id into the list.
      * putting it at the end is like building a queue (rather than a stack).
      * does not matter in our case, we just need to store the unordered
-     * pointer. */
+     * pointer.
+     */
     list_add_tail(&entry->list, &storage->registerList);
 
     return registerIdToBeUsed;

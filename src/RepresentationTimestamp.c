@@ -6,7 +6,7 @@
 /* linux-implementation to return a timestamp in microseconds */
 RepresentationTimestamp representationDefaultLinuxTimestampGet() {
     struct timespec timespec;
-    int r = clock_gettime(CLOCK_REALTIME, &timespec);
+    int r = clock_gettime(CLOCK_MONOTONIC, &timespec);
     if (r == -1) {
         return 0;
     } else {
@@ -27,5 +27,6 @@ representationGetCurrentMissionTime(const struct RepresentationConfig *config) {
 
 void representationSetCurrentMissionStart(struct RepresentationConfig *config,
                                           const RepresentationTimestamp stamp) {
-    config->missionStart = stamp;
+    RepresentationTimestamp now = config->getTimestamp();
+    config->missionStart = now - stamp;
 }

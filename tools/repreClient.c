@@ -23,7 +23,8 @@ int checkAvailableBytesOnStdin() {
 }
 
 void callbackFkt(void *context, const struct NDLComHeader *header,
-                 const void *payload, const void *origin) {
+                 const void *payload,
+                 const struct NDLComExternalInterface *origin) {
     printf("got a ForceTorque packet\n");
 }
 

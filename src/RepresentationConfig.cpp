@@ -1,4 +1,5 @@
 #include "represupport/RepresentationConfig.hpp"
+#include "represupport/RepresentationTimestamp.h"
 
 using namespace represupport;
 
@@ -39,6 +40,15 @@ void Config::setOwnDeviceIdWriteCallback(
     config.regInfo_ndlcomOwnDeviceId.writeCallback = callback;
 }
 
+void Config::printStatus(const std::string prefix) const {
+    HandlerCommon::printStatus(prefix);
+    std::string newPrefix = "  " + prefix;
+    out << newPrefix << "represupportPacketHandler:\n";
+    for (auto it : packetHandler) {
+        it->printStatus(newPrefix);
+    }
+}
+
 void Config::registerHandler() {
     /* will also register the internal NDLComNodeHandler */
     representationConfigRegister(&config, &caller);
@@ -54,10 +64,11 @@ void Config::send(const RepresentationId id, const NDLComId receiverId,
     representationSend(&config, id, receiverId, payload, dataLen);
 }
 
-RepresentationTimestamp Config::getCurrentTimestamp() const {
-    return config.getTimestamp();
+RepresentationTimestamp Config::getCurrentMissionTime() const {
+    return representationGetCurrentMissionTime(&config);
 }
 
+// this function looks very suspiciously stupid... dangerous...
 RepresentationsRegisterId
 Config::addRegister(struct RegisterInformation *info) {
     return registerStorageAdd(&config.storage, info);

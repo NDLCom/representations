@@ -6,9 +6,9 @@
 
 #include <string.h> // strlen+memcpy
 
-void registerDescriptionQueryHandler(void *context,
-                                     const struct NDLComHeader *header,
-                                     const void *payload, const void *origin) {
+void registerDescriptionQueryHandler(
+    void *context, const struct NDLComHeader *header, const void *payload,
+    const struct NDLComExternalInterface *origin) {
 
     const struct RepresentationConfig *config =
         (const struct RepresentationConfig *)context;
@@ -49,7 +49,8 @@ void registerDescriptionQueryHandler(void *context,
 }
 
 void registerValueQueryHandler(void *context, const struct NDLComHeader *header,
-                               const void *payload, const void *origin) {
+                               const void *payload,
+                               const struct NDLComExternalInterface *origin) {
 
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;
@@ -60,7 +61,8 @@ void registerValueQueryHandler(void *context, const struct NDLComHeader *header,
 }
 
 void registerValueWriteHandler(void *context, const struct NDLComHeader *header,
-                               const void *payload, const void *origin) {
+                               const void *payload,
+                               const struct NDLComExternalInterface *origin) {
 
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;

@@ -3,7 +3,8 @@
 #include "representations/id.h"
 
 void pingHandler(void *context, const struct NDLComHeader *header,
-                 const void *payload, const void *origin) {
+                 const void *payload,
+                 const struct NDLComExternalInterface *origin) {
 
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;

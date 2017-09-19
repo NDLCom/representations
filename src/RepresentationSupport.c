@@ -23,9 +23,9 @@ CREATE_REGISTER_PROPS(REGISTERNAME_TO_PROPSNAME(ndlcomOwnDeviceId), 0, uint8_t,
                       REGISTERNAME_TO_DESCNAME(ndlcomOwnDeviceId))
 
 /* forward decl */
-void representationMapperHandleMessage(void *context,
-                                       const struct NDLComHeader *header,
-                                       const void *payload, const void *origin);
+void representationMapperHandleMessage(
+    void *context, const struct NDLComHeader *header, const void *payload,
+    const struct NDLComExternalInterface *origin);
 
 /**
  * @brief Called when "registerValueWrite" received for deviceId register
@@ -70,7 +70,8 @@ void representationConfigInit(struct RepresentationConfig *config,
     /*
      * Zero the "current mission time" on "now"...
      *
-     * The timestamp will be monotonically increasing from now on.
+     * The timestamp returned by "getTimestamp()" will be monotonically
+     * increasing from now on, starting with "zero" after calling init.
      */
     config->missionStart = config->getTimestamp();
 
@@ -178,12 +179,11 @@ void representationConfigDeregister(struct RepresentationConfig *config) {
     config->regInfo_ndlcomOwnDeviceId.context = 0;
 }
 
-void representationMapperHandleMessage(void *context,
-                                       const struct NDLComHeader *header,
-                                       const void *payload,
-                                       const void *origin) {
-    /* check for empty packets. NOTE: should this move into the "Node"? */
-    if (header->mDataLen == 0) {
+void representationMapperHandleMessage(
+    void *context, const struct NDLComHeader *header, const void *payload,
+    const struct NDLComExternalInterface *origin) {
+    /* check for invalid representation payloads */
+    if (header->mDataLen <= sizeof(struct Representation)) {
         return;
     }
     /* prepare pointers by casting the context stuff */

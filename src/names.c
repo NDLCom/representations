@@ -3,7 +3,7 @@
 #include <string.h>
 
 /**
- * internal database
+ * internal database, not supposed to be visible from the outside
  */
 struct RepresentationsNamesEntry {
     /**
@@ -20,7 +20,9 @@ struct RepresentationsNamesEntry {
      */
     int extendedPacketSize;
     /**
-     *
+     * the header file which contains the declaration of this struct. only the
+     * file-name, the prefix "representations/" will be prepended during code
+     * generation.
      */
     const char* headerFile;
 };
@@ -30,7 +32,13 @@ struct RepresentationsNamesEntry {
 
 /**
  * The IDs of message types (first byte in the payload).
+ *
+ * this is a static array _inside_ a function. this prevents the "static
+ * initialization order fiasco" to strike as it guarantees that the content of
+ * the array will be initialized before the function is called. anyways, thats
+ * how i understood it...
  */
+const struct RepresentationsNamesEntry* getRepresentationsDatabase() {
 static const struct RepresentationsNamesEntry representationsDatabase[] =
 {
     {0, "###ERROR###", FIXED_PACKET_SIZE, NULL},
@@ -151,6 +159,8 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
     // end-of-list
     {0,0,0,0}
 };
+return representationsDatabase;
+}
 
 
 static inline const char* representationsNamesGetName(RepresentationId id,
@@ -211,22 +221,22 @@ static const char* representationsNamesRepresentationGetHeader(RepresentationId 
 
 const char* representationsNamesGetRepresentationName(RepresentationId id)
 {
-    return representationsNamesGetName(id, representationsDatabase);
+    return representationsNamesGetName(id, getRepresentationsDatabase());
 }
 
 RepresentationId representationsNamesGetRepresentationId(const char* name)
 {
-    return representationsNamesGetId(name, representationsDatabase);
+    return representationsNamesGetId(name, getRepresentationsDatabase());
 }
 
 int representationsNamesIsDynamicSized(RepresentationId id)
 {
-    return representationsNamesRepresentationIsDynamicSized(id, representationsDatabase);
+    return representationsNamesRepresentationIsDynamicSized(id, getRepresentationsDatabase());
 }
 
 const char * representationsNamesGetHeader(RepresentationId id)
 {
-    return representationsNamesRepresentationGetHeader(id, representationsDatabase);
+    return representationsNamesRepresentationGetHeader(id, getRepresentationsDatabase());
 }
 
 /* returns the actual pointer to the mId from the memory region where we think a representations packet is */

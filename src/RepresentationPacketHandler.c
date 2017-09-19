@@ -3,7 +3,7 @@
 #include "represupport/RepresentationSupport.h"
 
 void representationPacketHandlerInit(
-    struct RepresentationPacketHandler *handler, RepresentationId packetId,
+    struct RepresentationPacketHandler *handler, const RepresentationId packetId,
     RepresentationMapperFunction callback, void *context) {
     INIT_LIST_HEAD(&handler->list);
     handler->packetId = packetId;

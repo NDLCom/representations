@@ -8,10 +8,15 @@ extern "C" {
 #endif /*__cplusplus*/
 
 /**
- * handler to handle
+ * handler to handle pings
+ * 
+ * intended for use in the c-level api
+ *
+ * expects RepresentationConfig in the context pointer
  */
 void pingHandler(void *context, const struct NDLComHeader *header,
-                 const void *payload, const void* origin);
+                 const void *payload,
+                 const struct NDLComExternalInterface *origin);
 
 #ifdef __cplusplus
 }

@@ -90,7 +90,8 @@ struct TableOfTables {
  */
 void routingTableResponseHandler(struct TableOfTables *tbl,
                                  const struct NDLComHeader *header,
-                                 const void *payload, const void *origin);
+                                 const void *payload,
+                                 const struct NDLComExternalInterface *origin);
 
 /**
  * @brief churn the data, baby
