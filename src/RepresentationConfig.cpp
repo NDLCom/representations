@@ -40,6 +40,15 @@ void Config::setOwnDeviceIdWriteCallback(
     config.regInfo_ndlcomOwnDeviceId.writeCallback = callback;
 }
 
+void Config::printStatus(const std::string prefix) const {
+    HandlerCommon::printStatus(prefix);
+    std::string newPrefix = "  " + prefix;
+    out << newPrefix << "represupportPacketHandler:\n";
+    for (auto it : packetHandler) {
+        it->printStatus(newPrefix);
+    }
+}
+
 void Config::registerHandler() {
     /* will also register the internal NDLComNodeHandler */
     representationConfigRegister(&config, &caller);

@@ -103,6 +103,17 @@ class Config : public ndlcom::NodeHandlerBase {
 
     /**
      * wrapper function to add a new register to the contained storage:
+     * @brief Print its own "label", then recurses into all owned handlers
+     */
+    void printStatus(const std::string prefix) const override;
+
+    /**
+     * @brief Wrapper function to add a new register to the contained storage:
+     *
+     * dangerous and "deprecated"... directly goes to c-level interface. could
+     * work, but: locking? synchronization?
+     *
+     * Is this used anywhere?
      */
     RepresentationsRegisterId addRegister(struct RegisterInformation* info);
 
