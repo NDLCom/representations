@@ -11,13 +11,13 @@ struct XJointTelemetry
     uint16_t state;
 
     int16_t position;
-    int32_t speed;
+    int16_t speed;
     int16_t current;
     int16_t pwm;
     int16_t temperature;
 
     // debug
-    int16_t unused[9];
+    int16_t unused[10];
 } __attribute__((packed));
 
 /**
