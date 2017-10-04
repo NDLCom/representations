@@ -1,0 +1,42 @@
+#ifndef _XJOINTTELEMETRY_H_
+#define _XJOINTTELEMETRY_H_
+
+#include "Representation.h"
+
+/**
+ * 32 byte telemetry values
+ */
+struct XJointTelemetry
+{
+    uint16_t state;
+
+    int16_t position;
+    int16_t speed;
+    int16_t current;
+    int16_t pwm;
+    int16_t temperature;
+
+    // debug
+    int16_t unused[10];
+} __attribute__((packed));
+
+/**
+ * The message which is send by the X Joints
+ * including the XJointTelemetry
+ */
+struct XJointTelemetryMessage
+{
+    struct Representation mBase;
+
+    struct XJointTelemetry telemetry;
+
+} __attribute__((packed));
+
+#ifdef __cplusplus
+namespace representations
+{
+    struct XJointTelemetryMessage : public ::XJointTelemetryMessage {} __attribute__((packed));
+} //of namespace
+#endif
+
+#endif //_XJOINTTELEMETRY_H_
