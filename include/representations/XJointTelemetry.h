@@ -4,7 +4,7 @@
 #include "Representation.h"
 
 /**
- * 32 byte telemetry values
+ * 66 byte telemetry values
  */
 struct XJointTelemetry
 {
@@ -16,8 +16,13 @@ struct XJointTelemetry
     int16_t pwm;
     int16_t temperature;
 
-    // debug
-    int16_t unused[10];
+    uint16_t error_flags;
+    uint32_t protector_flags;
+
+    int16_t adc128s102_values[8];
+    int16_t mcp3208_values[8];
+    int16_t ad7888_values[8];
+
 } __attribute__((packed));
 
 /**
