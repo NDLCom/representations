@@ -5,6 +5,10 @@
 
 #include <stddef.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif /*__cplusplus*/
+
 /**
  * @brief Write to typed value from a void pointer
  *
@@ -44,5 +48,9 @@ int registerCompareValueOfUnions(const RepresentationsRegisterValue *left,
  * @return the size of the coded type in bytes, 0 on error
  */
 size_t registerTypeToSize(enum RepresentationsRegisterType type);
+
+#ifdef __cplusplus
+}
+#endif /*__cplusplus*/
 
 #endif /*REGISTERTYPES_H*/
