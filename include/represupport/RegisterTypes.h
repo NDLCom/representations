@@ -30,6 +30,14 @@ void registerWriteToVoidFromUnion(void *to,
                                   const RepresentationsRegisterValue *from);
 
 /**
+ * TODO: documentation is missing
+ *
+ * uses memcmp() on memory of union
+ */
+int registerCompareValueOfUnions(const RepresentationsRegisterValue *left,
+                                 const RepresentationsRegisterValue *right);
+
+/**
  * @brief convert registerType to "size in bytes"
  *
  * @param type Type in question
