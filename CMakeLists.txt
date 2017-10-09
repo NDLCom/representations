@@ -68,6 +68,7 @@ if(SEEMS_TO_BE_POSIX)
         src/RepresentationConfig.cpp
         src/RepresentationPacketHandler.cpp
         src/TypedPayload.cpp
+        src/CachingIncomingPacketHandler.cpp
         src/RegisterSupport.cpp
         )
 endif(SEEMS_TO_BE_POSIX)
