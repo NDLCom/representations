@@ -183,7 +183,7 @@ void representationMapperHandleMessage(
     void *context, const struct NDLComHeader *header, const void *payload,
     const struct NDLComExternalInterface *origin) {
     /* check for invalid representation payloads */
-    if (header->mDataLen <= sizeof(struct Representation)) {
+    if (header->mDataLen < sizeof(struct Representation)) {
         return;
     }
     /* prepare pointers by casting the context stuff */
