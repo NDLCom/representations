@@ -30,6 +30,8 @@ void representationResetDevice(void *context, const struct NDLComHeader *header,
     }
     // in case there is no reset function: at least reset the "stop" flag
     config->stopped = 0;
+    // and fake a "reset" by zeroing the "currentMissionTime"
+    representationSetCurrentMissionStart(config, 0);
 }
 
 /* simple: store the function pointer to reset the device */
