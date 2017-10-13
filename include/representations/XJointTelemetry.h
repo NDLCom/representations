@@ -16,7 +16,7 @@ struct XJointTelemetry
     int16_t pwm;
     int16_t temperature;
 
-    uint16_t error_flags;
+    uint32_t error_flags;
     uint32_t protector_flags;
 
     int16_t adc128s102_values[8];
