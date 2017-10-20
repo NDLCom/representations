@@ -237,7 +237,8 @@ void representationSend(const struct RepresentationConfig *config,
     }
     /**
      * this is really harsh... will prevent ANY pakets from being sent after a
-     * "stop" was received.
+     * "stop" was received by this deviceId... might confuse users, but these
+     * are the rules...
      */
     if (config->stopped &&
         (packetId != REPRESENTATIONS_REPRESENTATION_ID_RESUME) &&

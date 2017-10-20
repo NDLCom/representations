@@ -56,6 +56,13 @@ void registerWriteToUnionFromVoid(RepresentationsRegisterValue *to,
     }
 }
 
+int registerCompareValueOfUnions(const RepresentationsRegisterValue *left,
+                                 const RepresentationsRegisterValue *right) {
+    if (left->type != right->type)
+        return -10000;
+    return memcmp(left, right, registerTypeToSize(left->type));
+}
+
 /**
  * setting a typed value on a void-pointer from the "union
  * RepresentationsRegisterValue"
