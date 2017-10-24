@@ -342,7 +342,7 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  * NOTE: initializes to given value!
  */
 #define CREATE_REGISTER_VAR(cType, varName, initialValue)                      \
-    cType varName = initialValue;
+    static cType varName = initialValue;
 
 /**
  * some naming conversions. to have common prefixed names for different
@@ -367,6 +367,10 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
 /**
  * @brief declare and define constant properties of register
  *
+ * Has to be "static" to be able to avert the "static initialisation order
+ * fiasco" by calling this macro inside an initialization function. See
+ * microDMSBoard.
+ *
  * creates a variable and initialize with the given members.
  */
 #define CREATE_REGISTER_PROPS(propsName, registerId, cType, registerDesc)      \
@@ -376,7 +380,9 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
 /**
  * @brief declare and define the runtime-information for a register
  *
- * needs to be "static" because...
+ * Has to be "static" to be able to avert the "static initialisation order
+ * fiasco" by calling this macro inside an initialization function. See
+ * microDMSBoard.
  *
  * The runtime-info contains a lot of of pointers, the callbacks as well as the
  * linked-list anchors.
@@ -386,7 +392,7 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  */
 #define CREATE_REGISTER_INFO(infoName, address, readCallback, writeCallback,   \
                              context, propsPointer, actualRegisterId)          \
-    struct RegisterInformation infoName =                                      \
+    static struct RegisterInformation infoName =                                      \
         {/** explicit casting, required by the gcc-4.8 of psoc creator... */   \
          ((void *)address),                                                    \
          readCallback,                                                         \
