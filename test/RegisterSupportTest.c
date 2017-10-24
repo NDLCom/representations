@@ -142,6 +142,40 @@ char *copyPointerToRegInfo() {
     return 0;
 }
 
+// this is the case from the microDMSBoard, which did get fixed twice...
+void initRegistersWithStaticStorageInFunction(struct RegisterStorage* storage) {
+    static uint8_t aVar = 1;
+    CREATE_DYNAMIC_REGISTER_FULL(uint8_t, test1, &aVar, NULL, NULL, "some string");
+    CREATE_STATIC_REGISTER_WITH_VAR(double, test2, 2017.1024, 5)
+    CREATE_DYNAMIC_REGISTER_SHORT(uint8_t, test3);
+
+    registerStorageAdd(storage, &REGISTERNAME_TO_INFONAME(test1));
+    registerStorageAdd(storage, &REGISTERNAME_TO_INFONAME(test2));
+    registerStorageAdd(storage, &REGISTERNAME_TO_INFONAME(test3));
+}
+
+char *addMultipleDynamicRegisters() {
+
+    struct RegisterStorage storage;
+    registerStorageInit(&storage, 100);
+    initRegistersWithStaticStorageInFunction(&storage);
+
+    static uint8_t bVar = 1;
+    CREATE_STATIC_REGISTER(uint8_t, test4, &bVar, 88);
+
+    mu_assert("added registers with static storage in another function",
+              *(double*)(registerInfoForId(&storage, 5)->address) == 2017.1024);
+
+    mu_assert("adding static registers after dynamics",
+              registerStorageAdd(&storage, &REGISTERNAME_TO_INFONAME(test4)) ==
+                  88);
+    mu_assert("adding multiple static registers is prohited",
+              registerStorageAdd(&storage, &REGISTERNAME_TO_INFONAME(test4)) ==
+                  REPRESENTATIONS_REGISTER_INVALID_ID);
+
+    return 0;
+}
+
 char *testStorage() {
     CREATE_DYNAMIC_REGISTER_SHORT(uint8_t, test4);
 
@@ -186,6 +220,7 @@ char *RegisterSupportTest() {
     mu_run_test(copyRegInfoToPointer);
     mu_run_test(callbacksAreCalled);
     mu_run_test(copyPointerToRegInfo);
+    mu_run_test(addMultipleDynamicRegisters);
     mu_run_test(testStorage);
     return 0;
 }
