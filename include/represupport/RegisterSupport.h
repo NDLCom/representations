@@ -401,8 +401,16 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  *
  * Tying the const and non-const parts of a "register" together with one macro.
  */
-#define CREATE_REGISTER(cType, registerName, address, registerId,              \
-                        readCallback, writeCallback, registerDesc)             \
+#define CREATE_REGISTER_WO_DESC(cType, registerName, address, registerId,              \
+                        readCallback, writeCallback)                           \
+    CREATE_REGISTER_PROPS(REGISTERNAME_TO_PROPSNAME(registerName), registerId, \
+                          cType, NULL)                                         \
+    CREATE_REGISTER_INFO(REGISTERNAME_TO_INFONAME(registerName), address,      \
+                         readCallback, writeCallback, ((void *)0),             \
+                         &REGISTERNAME_TO_PROPSNAME(registerName), registerId)
+
+#define CREATE_REGISTER_WITH_DESC(cType, registerName, address, registerId,    \
+                                  readCallback, writeCallback, registerDesc)   \
     CREATE_REGISTER_DESC(REGISTERNAME_TO_DESCNAME(registerName), registerDesc) \
     CREATE_REGISTER_PROPS(REGISTERNAME_TO_PROPSNAME(registerName), registerId, \
                           cType, REGISTERNAME_TO_DESCNAME(registerName)) \
@@ -432,17 +440,17 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
                                  registerId, registerDesc)                     \
     CREATE_REGISTER_VAR(cType, REGISTERNAME_TO_VARNAME(registerName),          \
                         initialValue)                                          \
-    CREATE_REGISTER(cType, registerName,                                       \
-                    &REGISTERNAME_TO_VARNAME(registerName), registerId,        \
-                    &registerDefaultValueReadCallback,                         \
-                    &registerDefaultValueWriteCallback, registerDesc)
+    CREATE_REGISTER_WITH_DESC(                                                 \
+        cType, registerName, &REGISTERNAME_TO_VARNAME(registerName),           \
+        registerId, &registerDefaultValueReadCallback,                         \
+        &registerDefaultValueWriteCallback, registerDesc)
 
 /**
  * Dynamic registers don't need a registerId
  */
 #define CREATE_DYNAMIC_REGISTER_FULL(                                          \
     cType, registerName, address, readCallback, writeCallback, registerDesc)   \
-    CREATE_REGISTER(cType, registerName, address,                              \
+    CREATE_REGISTER_WITH_DESC(cType, registerName, address,                              \
                     REPRESENTATIONS_REGISTER_DYNAMIC_ID, readCallback,         \
                     writeCallback, registerDesc)
 
@@ -484,8 +492,8 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  */
 #define CREATE_STATIC_REGISTER_FULL(cType, registerName, address, registerId,  \
                                     readCallback, writeCallback)               \
-    CREATE_REGISTER(cType, registerName, address, registerId, readCallback,    \
-                    writeCallback, "")
+    CREATE_REGISTER_WO_DESC(cType, registerName, address, registerId,          \
+                            readCallback, writeCallback)
 
 /**
  * use default callbacks
