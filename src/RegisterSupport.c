@@ -103,8 +103,9 @@ registerStorageAdd(struct RegisterStorage *storage,
     }
 
     /*
-     * check that this id not yet registered by trying to obtain the pointer to
-     * the possibly-previously added struct.
+     * Check that the registerIdToBeUsed is not yet registered by trying to
+     * obtain the pointer to a possibly-previously added struct with the
+     * registerId we want to set now.
      *
      * TODO: what about double-adding dynamic registers? if we would allow this
      * they would have two different registerIds but represent the same entity
@@ -114,16 +115,16 @@ registerStorageAdd(struct RegisterStorage *storage,
     }
 
     /*
-     * as the RegisterInformation only provides a concrete RegisterId in case
-     * of static registers, in the dynamic case we still need to store the
-     * choosen id inside the struct.
+     * As the constant RegisterInformationProps only contains a concrete and
+     * fixed RegisterId in case of static registers, in the dynamic case we
+     * still need to store the choosen id inside the struct.
      */
     entry->actualRegisterId = registerIdToBeUsed;
 
     /*
-     * put the pointer and the chosen id into the list.
-     * putting it at the end is like building a queue (rather than a stack).
-     * does not matter in our case, we just need to store the unordered
+     * Put the pointer (storing the the chosen id) into the list of the
+     * storage. Putting it at the end is like building a queue (rather than a
+     * stack). Does not matter in our case, we just need to store the unordered
      * pointer.
      */
     list_add_tail(&entry->list, &storage->registerList);
