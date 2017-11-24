@@ -26,6 +26,8 @@ struct XJointTelemetry
     uint16_t error_flags2;
 
     uint16_t adc_valid[3];
+
+    uint16_t debug;
 } __attribute__((packed));
 
 /**
