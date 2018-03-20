@@ -47,7 +47,6 @@ SET(REPRESENTATIONS_VHD ${CMAKE_CURRENT_SOURCE_DIR}/vhdl/Representations.vhd)
 SET(GENERATED_GETSIZE ${CMAKE_CURRENT_BINARY_DIR}/getsize.c)
 
 set(SOURCES
-    src/TreeDetection.c
     src/RoutingTableHandler.c
     src/RoutingTableSupport.c
     src/DebugMessageSupport.c
@@ -65,6 +64,7 @@ set(SOURCES
 
 if(SEEMS_TO_BE_POSIX)
     list(APPEND SOURCES
+        src/TreeDetection.c
         src/RepresentationConfig.cpp
         src/RepresentationPacketHandler.cpp
         src/TypedPayload.cpp
