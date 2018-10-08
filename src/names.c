@@ -113,9 +113,9 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
     {70, "IspCommand", FIXED_PACKET_SIZE, "Isp.h"},
     {71, "IspData", FIXED_PACKET_SIZE, "Isp.h"},
 
-    {72, "JointRawReadRequest", EXTENDED_PACKET_SIZE, "JointRawReadRequest.h"},
-    {73, "JointRawWrite", FIXED_PACKET_SIZE, "JointRawWrite.h"},
-    {74, "JointRawReadResponseHeader", FIXED_PACKET_SIZE, "JointRawReadResponse.h"},
+    {72, "JointRawReadRequest", FIXED_PACKET_SIZE, "JointRawReadRequest.h"},
+    {73, "JointRawWrite", EXTENDED_PACKET_SIZE, "JointRawWrite.h"},
+    {74, "JointRawReadResponseHeader", EXTENDED_PACKET_SIZE, "JointRawReadResponse.h"},
     
     // actuator messages
     {81, "SpinePose", FIXED_PACKET_SIZE, "Spine.h"},
