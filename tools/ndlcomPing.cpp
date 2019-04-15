@@ -385,7 +385,7 @@ void help(){
   std::cout << "Minimum required option: -r 1,2,3,4,5,6 " << std::endl; 
   std::cout << "" << std::endl;
   std::cout << "Examples:\t-u udp://localhost:34000:34001 -r 1,2,3,4,5,6" << std::endl;
-  std::cout << "If multiple receiver IDs are provided the command line tool will send out a ping message to each of devies in the receiver list almost simultaniously. (There is only a short delay of about 30 micro seconds between two request.)\n" << std::endl;
+  std::cout << "If multiple receiver IDs are provided the command line tool will send out a ping message to each of devies in the receiver list almost simultaniously.  (There is only a short delay of about 30 micro seconds between two request.)\n" << std::endl;
 }
 /* the actual main */
 int main(int argc, char *argv[]) {
