@@ -45,6 +45,9 @@ int pingIntervall_ms = 1000; // 1000 ms ping interval time
 
 int PING_TIMEOUT = 500000; // 500 ms ping timeout (variable in micro seconds)
 
+int PING_COUNTER = 1;
+bool infiniteOutput = true;
+
 /* Flags for user input option handling */
 bool interfaceSet = false;
 bool continiousOutput = false;
@@ -403,11 +406,12 @@ int main(int argc, char *argv[]) {
              {"intervall", required_argument, 0, 'i'},
 	     {"receiver", required_argument,0 ,'r'},
 	     {"timeout", required_argument, 0, 't'},
+         {"number", required_argument, 0, 'n'},
 	     {"stream", no_argument, 0, 's'},
 	     {"csvformat", no_argument, 0, 'c'},
              {"help", no_argument, 0, 'h'},
              {0, 0, 0, 0}};
-         c = getopt_long(argc, argv, "u:o:i:r:t:csh", long_options, &option_index);
+         c = getopt_long(argc, argv, "u:o:i:r:t:n:csh", long_options, &option_index);
 	 
 	 if (c == -1) {break;}
 	 
@@ -453,6 +457,12 @@ int main(int argc, char *argv[]) {
 	ss >> PING_TIMEOUT;
 	break; 
        }
+       case 'n':{
+        std::istringstream ss(optarg);
+        /* Set desired ping counter */
+        ss >> PING_COUNTER;
+        infiniteOutput = false; 
+        }
        case 's': {
 	 /* Enable continious output */
 	continiousOutput = true;
@@ -529,15 +539,22 @@ int main(int argc, char *argv[]) {
 	
 	uint64_t now = representationDefaultLinuxTimestampGet();
 	if (now >= nextProcessing){
-	  
-	  if (receiverList.size() > 0){
-	    for(auto it = receiverList.begin(); it != receiverList.end(); it++){
-	      ndlcomPing::pingdevice.sendPingMessage(*it);
-	    }
-	  }else{
-	    std::cout << "No receiver IDs given!" << std::endl;
-	    exit(EXIT_FAILURE);
-	  }
+	  if (PING_COUNTER > 0){
+          /* Decrement ping counter 
+           * if inifiniteOut flag is not set */
+          if (!infiniteOutput) {PING_COUNTER--;}
+        if (receiverList.size() > 0){
+            for(auto it = receiverList.begin(); it != receiverList.end(); it++){
+            ndlcomPing::pingdevice.sendPingMessage(*it);
+            }
+        }else{
+            std::cout << "No receiver IDs given!" << std::endl;
+            exit(EXIT_FAILURE);
+        }
+      }else{
+        /* If ping counter is zero stop sending pings */
+        stopMainLoop = true;
+      } 
 	 ndlcomPing::pingdevice.printDeviceList();
 	/* calculate the next execution time in micro seconds */
 	nextProcessing = nextProcessing + pingIntervall_ms*1000;
