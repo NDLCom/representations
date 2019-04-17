@@ -116,9 +116,9 @@ namespace ndlcomPing {
             representations::Ping pingPayload;
       
             /* fill payload with data */
-            pingPayload.mBase.mId = representations::Id::RepresentationsPing; /* tag message as ping message */
-            pingPayload.mType = REPRESENTATIONS_PING_REQUEST; 		/* tag message type as ping request */
-            pingPayload.mPaketId = packetID;					/* Set packet ID of payload*/
+            pingPayload.mBase.mId = representations::Id::RepresentationsPing;   /* tag message as ping message */
+            pingPayload.mType = REPRESENTATIONS_PING_REQUEST;                   /* tag message type as ping request */
+            pingPayload.mPaketId = packetID;                                    /* Set packet ID of payload*/
       
             /* Generate local time stamp */
             uint64_t timeStamp = representationDefaultLinuxTimestampGet();
@@ -183,12 +183,12 @@ namespace ndlcomPing {
                     ndlcomPing::PingDevice::deviceEntry entry;
 	  
                     /* Fill device list entry with data */
-                    entry.deviceID = it->deviceID; 				                /* requested device ID */
+                    entry.deviceID = it->deviceID;                              /* requested device ID */
                     entry.startTime = it->sendTime;                             /* time when the ping node has send out the ping request */
-                    entry.endTime = *receiveTime;  				                /* time when the ping node has received the ping reply */
-                    entry.receiverTime = pingPayload->mBase.timestamp; 		    /* This is the local receive time of the requested device */
-                    entry.pingStatistics.rtt = *receiveTime - it->sendTime;	    /* calculate round trip time */
-                    entry.pingStatistics.lostPacketCounter = 0;			        /* Set lost packet counter default value */
+                    entry.endTime = *receiveTime;                               /* time when the ping node has received the ping reply */
+                    entry.receiverTime = pingPayload->mBase.timestamp;          /* This is the local receive time of the requested device */
+                    entry.pingStatistics.rtt = *receiveTime - it->sendTime;     /* calculate round trip time */
+                    entry.pingStatistics.lostPacketCounter = 0;                 /* Set lost packet counter default value */
 	  
 	  
                     /* Check if ping reply list contains entries */
