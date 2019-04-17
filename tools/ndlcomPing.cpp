@@ -83,7 +83,8 @@ namespace ndlcomPing {
             uint64_t rtt_max;
             uint64_t rtt_avg;
             /* The values rtt_min rtt_max rtt_avg
-             * are currently not in use */
+             * are currently not in use 
+             * and just provided for furture features */
             uint64_t lostPacketCounter;
             uint64_t sendPacketCounter;
         };
@@ -417,7 +418,7 @@ int main(int argc, char *argv[]) {
      
         switch (c) {
             case 'u': {
-	   
+                /* Create user defined interface */
                 interfaceSet = true;
                 auto ret = bridge.createInterface(optarg);
                 if (ret.expired()) {
@@ -523,10 +524,9 @@ int main(int argc, char *argv[]) {
      /* Runs forever, quit with ctrl-c */
     std::signal(SIGINT, signal_handler);
    
-    
+    /* Determine inital time stamp */
     uint64_t nextProcessing = representationDefaultLinuxTimestampGet();
    
-    
     while (!stopMainLoop) {
       
         /* Check every microsecond for an update of the bridge */
@@ -551,7 +551,8 @@ int main(int argc, char *argv[]) {
                         exit(EXIT_FAILURE);
                     }
                 }else{
-                    /* If ping counter is zero stop sending pings */
+                    /* If ping counter is zero stop sending pings 
+                     * and terminate ping tool */
                     stopMainLoop = true;
                 } 
                 ndlcomPing::pingdevice.printDeviceList();
