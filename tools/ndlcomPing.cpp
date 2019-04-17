@@ -58,9 +58,6 @@ std::string delimiter = "\t";
 
 std::list<uint8_t> receiverList;
 
-/*String to device to connect*/
-std::string connection = "empty"; 
-
 namespace ndlcomPing {
 /**
  * Listening to the deviceId of the corresponding NDLComNode and printing
@@ -397,8 +394,6 @@ void help(){
 /* the actual main */
 int main(int argc, char *argv[]) {
 
-    uint64_t microSecondCounter = 0;	
-	
      /* Option handling */
      
      int c;
