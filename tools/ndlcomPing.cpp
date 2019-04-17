@@ -59,7 +59,7 @@ std::string delimiter = "\t";
 std::list<uint8_t> receiverList;
 
 /*String to device to connect*/
-std::string connection = "fpga:///dev/NDLCom"; /* Default connection */
+std::string connection = "empty"; 
 
 namespace ndlcomPing {
 /**
@@ -376,19 +376,23 @@ void help(){
   std::cout << "NDLComPing is a low-level tool to send and receive ping messages. It creates an NDLCom-interface to send out ping messages and listens to incoming replies directed to its own node ID.\n" << std::endl;
   std::cout << "When starting the command line tool it will send continously ping requests with a given interval time to the provided device IDs.\n" << std::endl;
   std::cout << "Sending a SIGINT (ctrl-c) will close the program.\n" << std::endl;
-  std::cout << "Options overview:" << std::endl;
+  std::cout << "Options overview:\n" << std::endl;
+  std::cout << "Minimum required options: -r <RECEIVER ID> -u <Interface to create>\n" << std::endl;
   std::cout << "\t--uri\t\t-u\tInterface to create. Possible: 'fpga', 'serial', 'pty', 'pipe', 'udp'\n" << std::endl;
   std::cout << "\t--ownID\t\t-o\tSets the node ID of the created interface to the desired value.\n" << std::endl;
   std::cout << "\t--intervall\t-i\tSend interval time in milli seconds between two ping requests.\n" << std::endl;
   std::cout << "\t--receiver\t-r\tSpecifies Receiver ID for ping requests.\n" << std::endl;
+  std::cout << "\t\t\t\tMultiple receiver ID can be provided, separated by a comma (,)." << std::endl;   
+  std::cout << "\t\t\t\tIf multiple receiver IDs are provided the command line tool will send out a ping message to each of devies in the receiver list almost simultaniously.\n" << std::endl;
+  std::cout << "\t\t\t\t(There is only a short delay of about 30 micro seconds between two request.)\n" << std::endl;
   std::cout << "\t--timeout\t-t\tSpecifies ping timeout time in milli seconds.\n" << std::endl;
-  std::cout << "\t--stream\t-t\tEnables stream mode of device list on terminal output.\n" << std::endl;
-  std::cout << "\t--csvformat\t-c\tEnables csv formated terminal output.\n" << "\n" << std::endl;
-  std::cout << "The minimum required option is at least one receiver ID. Multiple receiver ID can be provided, separated by a comma (,)." << std::endl;
-  std::cout << "Minimum required option: -r 1,2,3,4,5,6 " << std::endl; 
+  std::cout << "\t--number\t-n\tSpecifies number of ping messages to be send. If option is not used the tool will continiously send messages.\n" << std::endl;
+  std::cout << "\t--stream\t-s\tEnables stream mode of device list on terminal output.\n" << std::endl;
+  std::cout << "\t\t\t\tWhen stream mode is enabled the table overview will be printed only once followed by continious data output.\n" << std::endl;
+  std::cout << "\t--csvformat\t-c\tEnables csv formated terminal output.\n" << std::endl;
+  std::cout << "\t\t\t\tWhen csv formated output is enabled the table overview will be printed only once followed by continious csv formated output.\n" << "\n" << std::endl;
   std::cout << "" << std::endl;
   std::cout << "Examples:\t-u udp://localhost:34000:34001 -r 1,2,3,4,5,6" << std::endl;
-  std::cout << "If multiple receiver IDs are provided the command line tool will send out a ping message to each of devies in the receiver list almost simultaniously.  (There is only a short delay of about 30 micro seconds between two request.)\n" << std::endl;
 }
 /* the actual main */
 int main(int argc, char *argv[]) {
@@ -483,11 +487,11 @@ int main(int argc, char *argv[]) {
             }
         }
     }
-     
+    /* Handle exception of unsupported option arguments */ 
     if (optind != argc) {
+        help();
         exit(EXIT_FAILURE);
     }
-
 
     /* Create an ndlcom::Node, which will register itself as a "BridgeHandler" at
      * the bridge to provide handling for node-specific messages: Will filter
@@ -499,17 +503,18 @@ int main(int argc, char *argv[]) {
     std::weak_ptr<class ndlcomPing::PingHandler> handler =
         pingNode.lock()->createNodeHandler<class ndlcomPing::PingHandler>();
 
-    /* Check if default interface was already set */
+    /* Check if default interface was already set 
+     * and at least one receiver ID is provided */
+    
     if (!interfaceSet){
-        /* Create and register default interface at the given ndlcom::Bridge 
-         * when there was no command line user input to setup specific interface. */
-        auto ret = bridge.createInterface(connection);
-        if (ret.expired()) {
-            std::cerr << "invalid uri: " << connection << std::endl;
-            exit(EXIT_FAILURE);
-        }
+        std::cout << "No interface provided!\n" << std::endl;
+        if (!(receiverList.size() > 0)){
+            std::cout << "No receiver IDs given!\n" << std::endl;
+        }        
+        help();
+        exit(EXIT_FAILURE);
     }
-   
+    
     /* print table overview once when continious or csv output is set */
     if (continiousOutput  || csvOutput) {
         std::cout << "ID" << delimiter 
@@ -548,6 +553,7 @@ int main(int argc, char *argv[]) {
                         }
                     }else{
                         std::cout << "No receiver IDs given!" << std::endl;
+                        help();
                         exit(EXIT_FAILURE);
                     }
                 }else{
