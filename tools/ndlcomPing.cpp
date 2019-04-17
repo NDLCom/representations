@@ -380,9 +380,9 @@ void help(){
   std::cout << "\t--intervall\t-i\tSend interval time in milli seconds between two ping requests.\n" << std::endl;
   std::cout << "\t--receiver\t-r\tSpecifies Receiver ID for ping requests.\n" << std::endl;
   std::cout << "\t\t\t\tMultiple receiver ID can be provided, separated by a comma (,)." << std::endl;   
-  std::cout << "\t\t\t\tIf multiple receiver IDs are provided the command line tool will send out a ping message to each of devies in the receiver list almost simultaniously.\n" << std::endl;
-  std::cout << "\t\t\t\t(There is only a short delay of about 30 micro seconds between two request.)\n" << std::endl;
-  std::cout << "\t--timeout\t-t\tSpecifies ping timeout time in milli seconds.\n" << std::endl;
+  std::cout << "\t\t\t\tIf multiple receiver IDs are provided the command line tool will send out a ping message to each of devies in the receiver list almost simultaniously." << std::endl;
+  std::cout << "\t\t\t\t(There is a delay of about 30 micro seconds between two request.)\n" << std::endl;
+  std::cout << "\t--timeout\t-t\tSpecifies ping timeout in milli seconds.\n" << std::endl;
   std::cout << "\t--number\t-n\tSpecifies number of ping messages to be send. If option is not used the tool will continiously send messages.\n" << std::endl;
   std::cout << "\t--stream\t-s\tEnables stream mode of device list on terminal output.\n" << std::endl;
   std::cout << "\t\t\t\tWhen stream mode is enabled the table overview will be printed only once followed by continious data output.\n" << std::endl;
@@ -390,6 +390,17 @@ void help(){
   std::cout << "\t\t\t\tWhen csv formated output is enabled the table overview will be printed only once followed by continious csv formated output.\n" << "\n" << std::endl;
   std::cout << "" << std::endl;
   std::cout << "Examples:\t-u udp://localhost:34000:34001 -r 1,2,3,4,5,6" << std::endl;
+  std::cout << "\n\n\n" << std::endl;
+  std::cout << "Output list format:\n" << std::endl;
+  std::cout << "\t\t\tID\tStart time [us]\tEnd time [us]\tRecv time [us]\tRTT [us]\tLost packets\n\n" << std::endl;
+  std::cout << "\t\t\t- ID:\t\t\t Node ID of the respective receiver.\n" << std::endl;
+  std::cout << "\t\t\t- Start time [us]:\t Local time when the ping request was send out. (Calculated in micro seconds.)\n" << std::endl;
+  std::cout << "\t\t\t- End time [us]:\t Local time when the ping reply was received. (Calculated in micro seconds.)\n" << std::endl;
+  std::cout << "\t\t\t- Recv time [us]:\t Local time of the receiver node when it received the ping request. (Calculated in micro seconds.)" << std::endl;
+  std::cout << "\t\t\t\t\t\t Currently not used for any calculations in NDLComPing.\n" << std::endl;
+  std::cout << "\t\t\t- RTT [us]:\t\t Round Trip Time (RTT) is the difference between local receive and send time. (Calculated in micro seconds.)\n" << std::endl;
+  std::cout << "\t\t\t- Lost packets:\t\t Lost packet counter is counted for each receiver separately and is increased when the set timeout is exceeded.\n" << std::endl;
+  
 }
 /* the actual main */
 int main(int argc, char *argv[]) {
