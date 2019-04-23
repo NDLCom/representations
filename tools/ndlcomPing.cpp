@@ -23,6 +23,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <vector>
 
 /* Provided parsing of command line arguments */
 #include "getopt.h"
@@ -56,7 +57,7 @@ bool csvOutput = false;
 /* Terminal output delimiter */
 std::string delimiter = "\t";
 
-std::list<uint8_t> receiverList;
+std::vector<uint8_t> receiverList;
 
 namespace ndlcomPing {
 /**
@@ -537,7 +538,10 @@ int main(int argc, char *argv[]) {
    
     /* Determine inital time stamp */
     uint64_t nextProcessing = representationDefaultLinuxTimestampGet();
-   
+    
+    /* Seed pseudo random generator */
+    std::srand(std::time(0));
+    
     while (!stopMainLoop) {
       
         /* Check every microsecond for an update of the bridge */
@@ -553,7 +557,9 @@ int main(int argc, char *argv[]) {
                 /* Decrement ping counter 
                  * if inifiniteOut flag is not set */
                 if (!infiniteOutput) {PING_COUNTER--;}
-                    if (receiverList.size() > 0){
+                    if (receiverList.size() > 0){   
+                        /* Shuffle receiver list for uniform load distribution*/
+                        std::random_shuffle(receiverList.begin(), receiverList.end());
                         for(auto it = receiverList.begin(); it != receiverList.end(); it++){
                             ndlcomPing::pingdevice.sendPingMessage(*it);
                         }
@@ -571,6 +577,7 @@ int main(int argc, char *argv[]) {
                 /* calculate the next execution time in micro seconds */
                 nextProcessing = nextProcessing + pingIntervall_ms*1000;
             }
+            
         }
     return 0;
 }
