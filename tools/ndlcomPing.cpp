@@ -18,6 +18,7 @@
 
 /* some standard headers */
 #include <unistd.h>
+#include <bits/stdc++.h>
 #include <csignal>
 #include <list>
 #include <iostream>
@@ -449,6 +450,12 @@ int main(int argc, char *argv[]) {
                 /* Set desired send interval of ping messages 
                  * in milli seconds*/
                 ss >> pingIntervall_ms;
+
+                /* Check if input value is in allowed range */
+                if (pingIntervall_ms <= 0 && pingIntervall_ms <= INT_MAX){
+                    std::cout << "Input value is out of range! Ping interval time smaller or equal zero not allowed." << std::endl;
+                    exit(EXIT_FAILURE);
+                }
                 break;
             }
             case 'r': {
@@ -470,12 +477,24 @@ int main(int argc, char *argv[]) {
                 /* Convert input timeout value from milli seconds
                  * to micro seconds */
                 PING_TIMEOUT = pingTimeout_ms * 1000;
+
+                /* Check if input value is in allowed range */
+                if (PING_TIMEOUT <= 0 && PING_TIMEOUT <= INT_MAX){
+                    std::cout << "Input value is out of range! Ping timeout value smaller or equal zero not allowed." << std::endl;
+                    exit(EXIT_FAILURE);
+                }
                 break; 
             }
             case 'n':{
                 std::istringstream ss(optarg);
                 /* Set desired ping counter */
                 ss >> PING_COUNTER;
+
+                /* Check if input value is in allowed range */
+                if (PING_COUNTER <= 0 && PING_COUNTER <= INT_MAX){
+                    std::cout << "Input value is out of range! Ping counter smaller or equal zero not allowed." << std::endl;
+                    exit(EXIT_FAILURE);
+                }
                 infiniteOutput = false; 
             }
             case 's': {
