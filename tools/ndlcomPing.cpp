@@ -465,7 +465,11 @@ int main(int argc, char *argv[]) {
             case 't': {
                 std::istringstream ss(optarg);
                 /* Set desired ping timeout */
-                ss >> PING_TIMEOUT;
+                size_t pingTimeout_ms;
+                ss >> pingTimeout_ms;
+                /* Convert input timeout value from milli seconds
+                 * to micro seconds */
+                PING_TIMEOUT = pingTimeout_ms * 1000;
                 break; 
             }
             case 'n':{
