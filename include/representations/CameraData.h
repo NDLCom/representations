@@ -84,7 +84,7 @@ struct RepresentationsCameraData
    /* Number of sub frames */
    uint32_t mSubFrames;
 
-    /* Along with the image width and height, the sequence number is used to determine the current position 
+    /* Along with the number of sub frames, the sequence number is used to determine the current position 
      * of the received image data within the whole image. On receiver side it is used for deserialization 
      * of the camera stream data and reassembly of the captured image or video stream */
     uint32_t mSequenceNumber;
