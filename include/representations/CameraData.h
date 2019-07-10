@@ -81,18 +81,19 @@ struct RepresentationsCameraData
 {
     struct Representation mBase;
 
-    /* Current width and height of the capture image of which the received
-     * image data is part of */
-    uint16_t mImageWidth;
-    uint16_t mImageHeight;
-    
+   /* Number of sub frames */
+   uint32_t mSubFrames;
+
     /* Along with the image width and height, the sequence number is used to determine the current position 
      * of the received image data within the whole image. On receiver side it is used for deserialization 
      * of the camera stream data and reassembly of the captured image or video stream */
     uint32_t mSequenceNumber;
 
+    /* Number of valid bytes in mImageData*/
+    uint8_t mValidBytes;
+
     /* All bytes left are used for image data */
-    uint8_t mImageData[255 - ( sizeof(struct Representation) + ( 2 * sizeof(uint16_t) ) + sizeof(uint32_t) )];
+    uint8_t mImageData[255 - ( sizeof(struct Representation) + ( 2 * sizeof(uint32_t) ) + sizeof(uint8_t))];
 } __attribute((packed));
 
 #ifdef __cplusplus
