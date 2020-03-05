@@ -45,7 +45,7 @@ uint8_t ownDeviceId = 3; /* Motion controller ID*/
 /* Set default ping interval value */
 int pingIntervall_ms = 1000; // 1000 ms ping interval time
 
-int PING_TIMEOUT = 500000; // 500 ms ping timeout (variable in micro seconds)
+uint64_t PING_TIMEOUT = 500000; // 500 ms ping timeout (variable in micro seconds)
 
 int PING_COUNTER = 1;
 bool infiniteOutput = true;
@@ -472,7 +472,7 @@ int main(int argc, char *argv[]) {
             case 't': {
                 std::istringstream ss(optarg);
                 /* Set desired ping timeout */
-                size_t pingTimeout_ms;
+                uint64_t pingTimeout_ms;
                 ss >> pingTimeout_ms;
                 /* Convert input timeout value from milli seconds
                  * to micro seconds */
