@@ -478,11 +478,11 @@ int main(int argc, char *argv[]) {
                  * to micro seconds */
                 PING_TIMEOUT = pingTimeout_ms * 1000;
 
-                /* Check if input value is in allowed range */
-                if (PING_TIMEOUT <= 0 && PING_TIMEOUT <= INT_MAX){
-                    std::cout << "Input value is out of range! Ping timeout value smaller or equal zero not allowed." << std::endl;
-                    exit(EXIT_FAILURE);
-                }
+                // /* Check if input value is in allowed range */
+                // if (PING_TIMEOUT <= 0 && PING_TIMEOUT <= INT_MAX){
+                //     std::cout << "Input value is out of range! Ping timeout value smaller or equal zero not allowed." << std::endl;
+                //     exit(EXIT_FAILURE);
+                // }
                 break; 
             }
             case 'n':{
