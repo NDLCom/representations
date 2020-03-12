@@ -478,7 +478,6 @@ int main(int argc, char *argv[]) {
                  if ((pingTimeout_ms > 0) && (pingTimeout_ms <= (UINT64_MAX / 1000))){
                     /* Convert input timeout value from milli seconds
                      * to micro seconds */
-                    std::cout << "Ping timeout: "<< pingTimeout_ms << std::endl;
                     PING_TIMEOUT =static_cast<uint64_t>(pingTimeout_ms) * 1000;
                  }
                  else
