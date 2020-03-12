@@ -52,7 +52,7 @@ bool infiniteOutput = true;
 
 /* Flags for user input option handling */
 bool interfaceSet = false;
-bool continiousOutput = false;
+bool continuousOutput = false;
 bool csvOutput = false;
 
 /* Terminal output delimiter */
@@ -308,7 +308,7 @@ namespace ndlcomPing {
             /* check if ping reply list is empty */
             if (pingReplyList.size() > 0){
                 /* print table overview  */
-                if (!(continiousOutput || csvOutput)) {
+                if (!(continuousOutput || csvOutput)) {
                     std::cout << "ID" << delimiter 
                         << "Start time [us]" << delimiter 
                         << "End time [us]" << delimiter 
@@ -385,11 +385,11 @@ void help(){
   std::cout << "\t\t\t\tIf multiple receiver IDs are provided the command line tool will send out a ping message to each of devies in the receiver list almost simultaniously." << std::endl;
   std::cout << "\t\t\t\t(There is a delay of about 30 micro seconds between two request.)\n" << std::endl;
   std::cout << "\t--timeout\t-t\tSpecifies ping timeout in milli seconds.\n" << std::endl;
-  std::cout << "\t--number\t-n\tSpecifies number of ping messages to be send. If option is not used the tool will continiously send messages.\n" << std::endl;
+  std::cout << "\t--number\t-n\tSpecifies number of ping messages to be send. If option is not used the tool will continuously send messages.\n" << std::endl;
   std::cout << "\t--stream\t-s\tEnables stream mode of device list on terminal output.\n" << std::endl;
-  std::cout << "\t\t\t\tWhen stream mode is enabled the table overview will be printed only once followed by continious data output.\n" << std::endl;
+  std::cout << "\t\t\t\tWhen stream mode is enabled the table overview will be printed only once followed by continuous data output.\n" << std::endl;
   std::cout << "\t--csvformat\t-c\tEnables csv formated terminal output.\n" << std::endl;
-  std::cout << "\t\t\t\tWhen csv formated output is enabled the table overview will be printed only once followed by continious csv formated output.\n" << "\n" << std::endl;
+  std::cout << "\t\t\t\tWhen csv formated output is enabled the table overview will be printed only once followed by continuous csv formated output.\n" << "\n" << std::endl;
   std::cout << "" << std::endl;
   std::cout << "Examples:\t-u udp://localhost:34000:34001 -r 1,2,3,4,5,6" << std::endl;
   std::cout << "\n\n\n" << std::endl;
@@ -501,8 +501,8 @@ int main(int argc, char *argv[]) {
                 infiniteOutput = false; 
             }
             case 's': {
-                /* Enable continious output */
-                continiousOutput = true;
+                /* Enable continuous output */
+                continuousOutput = true;
                 break;
             }
             case 'c': {
@@ -548,8 +548,8 @@ int main(int argc, char *argv[]) {
         exit(EXIT_FAILURE);
     }
     
-    /* print table overview once when continious or csv output is set */
-    if (continiousOutput  || csvOutput) {
+    /* print table overview once when continuous or csv output is set */
+    if (continuousOutput  || csvOutput) {
         std::cout << "ID" << delimiter 
             << "Start time [us]" << delimiter 
             << "End time [us]" << delimiter
