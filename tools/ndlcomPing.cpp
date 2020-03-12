@@ -474,17 +474,17 @@ int main(int argc, char *argv[]) {
                 /* Set desired ping timeout */
                 int64_t pingTimeout_ms;
                 ss >> pingTimeout_ms;
-                 /* Check if input value is in allowed range */
-                 if ((pingTimeout_ms > 0) && (pingTimeout_ms <= (UINT64_MAX / 1000))){
+                /* Check if input value is in allowed range */
+                if ((pingTimeout_ms > 0) && (pingTimeout_ms <= (UINT64_MAX / 1000))){
                     /* Convert input timeout value from milli seconds
                      * to micro seconds */
-                    PING_TIMEOUT =static_cast<uint64_t>(pingTimeout_ms) * 1000;
-                 }
-                 else
-                 {
-                     std::cout << "Input value is out of range! Ping timeout value smaller or equal zero not allowed." << std::endl;
-                     exit(EXIT_FAILURE);
-                 }
+                    PING_TIMEOUT = static_cast<uint64_t>(pingTimeout_ms) * 1000;
+                }
+                else
+                {
+                    std::cout << "Input value is out of range! Ping timeout value smaller or equal zero not allowed." << std::endl;
+                    exit(EXIT_FAILURE);
+                }
                 break; 
             }
             case 'n':{
