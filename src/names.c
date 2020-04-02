@@ -110,6 +110,7 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
     {62, "MotorPositionsDesired", FIXED_PACKET_SIZE, "MotorPositions.h"},
     {63, "MotorPositionsMeasured", FIXED_PACKET_SIZE, "MotorPositions.h"},
     {64, "ForceSingle", FIXED_PACKET_SIZE, "ForceTorque.h"},
+    {65, "TransfitGripperFingerData", EXTENDED_PACKET_SIZE, "TransfitGripperData.h"},
 
     {70, "IspCommand", FIXED_PACKET_SIZE, "Isp.h"},
     {71, "IspData", FIXED_PACKET_SIZE, "Isp.h"},
