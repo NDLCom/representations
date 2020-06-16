@@ -70,6 +70,12 @@ struct ForceTorqueOverall
     } __attribute((packed)) mSpine;
 } __attribute__((packed));
 
+struct ForceSingle
+{
+    struct Representation mBase;
+    float force;
+} __attribute__((packed));
+
 
 
 
@@ -79,6 +85,7 @@ namespace representations
     struct ForceTorque : public ::ForceTorque {} __attribute__((packed));
     struct ForceTorqueInt : public ::ForceTorqueInt {} __attribute__((packed));
     struct ForceTorqueOverall : public ::ForceTorqueOverall {} __attribute__((packed));
+    struct ForceSingle : public ::ForceSingle {} __attribute__((packed));
 
 } //of namespace
 #endif
