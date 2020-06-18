@@ -19,15 +19,29 @@ struct TransfitGripperFingerDataElement {
      * Bits 10-12: finger number; 6 is base board
      */
     uint16_t sensorposition;
+    /** Sensor data.
+     *
+     * For Dark field, Light field and differential tactile measurements,
+     * 0 to 4096 (technically, -4096 to 4096 for the differential measurements)
+     * For distance, the unit is mm.
+     * For absolute rotations, 0 to 4096 with 2048 as origin position.
+     */
     int16_t sensordata;
 };
 
+/** TransfitGripper specific data type for rotation, distance and tactile sensors
+ */
 struct TransfitGripperFingerData {
     struct Representation mBase;
 
-    /// 0: Dark field, 1: Light field, 2: differential, 3: distance, 4: rotations
+    /** The type of measurement.
+     *
+     * 0: Dark field, 1: Light field, 2: differential, 3: distance, 4: rotations
+     */
     uint8_t measurement_type;
-    struct TransfitGripperFingerDataElement elements[0];//more elements follow, up to packet size
+    /** Actual data elements including their position on the gripper
+     */
+    struct TransfitGripperFingerDataElement elements[0];
 };
 
 #ifdef __cplusplus
