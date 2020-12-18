@@ -125,6 +125,7 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
 
     {83, "RecuperaForearmTelemetry", FIXED_PACKET_SIZE, "RecuperaForearmTelemetry.h"},
     {84, "RecuperaDynamixelTelemetry", FIXED_PACKET_SIZE, "RecuperaDynamixelTelemetry.h"},
+    {85, "TransFitHandTelemetry", FIXED_PACKET_SIZE, "TransFitHandTelemetry.h"},
 
     // continue actuator messages
     {102, "BLDCJointTelemetryMessage", FIXED_PACKET_SIZE, "BLDCJointTelemetry.h"},
