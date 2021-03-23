@@ -10,17 +10,24 @@
 #include "Representation.h"
 
 struct RecuperaDynamixelTelemetry {
-    struct Representation mBase;
     int8_t errors;
     int16_t present_current;
     int32_t present_velocity;
     int32_t present_position;
 } __attribute__((packed));
 
+struct RecuperaDynamixelTelemetryMessage {
+
+    struct Representation mBase;
+
+    struct RecuperaDynamixelTelemetry telemetry;
+
+} __attribute__((packed));
+
 #ifdef __cplusplus
 namespace representations {
-    struct RecuperaDynamixelTelemetry
-        : public ::RecuperaDynamixelTelemetry {
+    struct RecuperaDynamixelTelemetryMessage
+        : public ::RecuperaDynamixelTelemetryMessage {
     } __attribute__((packed));
 }
 #endif /*__cplusplus*/
