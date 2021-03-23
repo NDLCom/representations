@@ -118,13 +118,13 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
     {72, "JointRawReadRequest", FIXED_PACKET_SIZE, "JointRawReadRequest.h"},
     {73, "JointRawWrite", EXTENDED_PACKET_SIZE, "JointRawWrite.h"},
     {74, "JointRawReadResponseHeader", EXTENDED_PACKET_SIZE, "JointRawReadResponse.h"},
-    
+
     // actuator messages
     {81, "SpinePose", FIXED_PACKET_SIZE, "Spine.h"},
     {82, "SpineState", FIXED_PACKET_SIZE, "Spine.h"},
 
     {83, "RecuperaForearmTelemetry", FIXED_PACKET_SIZE, "RecuperaForearmTelemetry.h"},
-    {84, "RecuperaDynamixelTelemetry", FIXED_PACKET_SIZE, "RecuperaDynamixelTelemetry.h"},
+    {84, "RecuperaDynamixelTelemetryMessage", FIXED_PACKET_SIZE, "RecuperaDynamixelTelemetry.h"},
     {85, "TransFitHandTelemetry", FIXED_PACKET_SIZE, "TransFitHandTelemetry.h"},
 
     // continue actuator messages
@@ -157,14 +157,14 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
     {140, "RepresentationsPiezoSensor", FIXED_PACKET_SIZE, "PiezoSensor_Array.h"},
     {141, "RepresentationsGripperConfiguration", FIXED_PACKET_SIZE, "GripperConfiguration.h"},
     {150, "RepresentationsCapioMotor", FIXED_PACKET_SIZE, "CapioMotor.h"},
-   
+
     {160, "RepresentationsCameraCommand", FIXED_PACKET_SIZE, "CameraData.h"},
     {161, "RepresentationsCameraTelemetry", FIXED_PACKET_SIZE, "CameraData.h"},
     {162, "RepresentationsCameraData", FIXED_PACKET_SIZE, "CameraData.h"},
 
     {202, "ForwardDynamicsMessage", FIXED_PACKET_SIZE, "ForwardDynamicsMessage.h"},
     {203, "BackwardDynamicsMessage", FIXED_PACKET_SIZE, "BackwardDynamicsMessage.h"},
-    
+
     // end-of-list
     {0,0,0,0}
 };
