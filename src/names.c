@@ -161,6 +161,7 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
     {160, "RepresentationsCameraCommand", FIXED_PACKET_SIZE, "CameraData.h"},
     {161, "RepresentationsCameraTelemetry", FIXED_PACKET_SIZE, "CameraData.h"},
     {162, "RepresentationsCameraData", FIXED_PACKET_SIZE, "CameraData.h"},
+    {163, "RepresentationsCameraMarkerPose", FIXED_PACKET_SIZE, "CameraData.h"},
 
     {202, "ForwardDynamicsMessage", FIXED_PACKET_SIZE, "ForwardDynamicsMessage.h"},
     {203, "BackwardDynamicsMessage", FIXED_PACKET_SIZE, "BackwardDynamicsMessage.h"},
