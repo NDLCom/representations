@@ -53,7 +53,7 @@ struct RepresentationsCameraMarkerPose
     double rvecs[3];
 
     /* translation vector pointing to the detected marker */
-    double tvecs[4];
+    double tvecs[3];
 
     /* ID of the detected marker */
     uint16_t markerID;
