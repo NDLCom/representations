@@ -5,6 +5,6 @@ includedir=${prefix}/include
 Name: @PROJECT_NAME@
 Description: Data structures for data exchange.
 Version: @PROJECT_VERSION@
-Libs: -L${libdir} -lrepresentations
+Libs: -L${libdir} -l@PROJECT_NAME@
 Cflags: -I${includedir}
 Requires: ndlcom
