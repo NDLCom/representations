@@ -139,6 +139,7 @@ static const struct RepresentationsNamesEntry representationsDatabase[] =
 
     {112, "RepresentationsEFuseBoardData", FIXED_PACKET_SIZE, "EFuseBoardData.h"},
     {113, "RepresentationsLipoTelemetry", FIXED_PACKET_SIZE, "LipoTelemetry.h"},
+    {114, "EMUS_BMS", FIXED_PACKET_SIZE, "EMUS_BMS.h"},
 
     // SeeGrip uses this id to denote frame packages... (means 0x81)
     {129, "CAM_TCM8230MD", FIXED_PACKET_SIZE, "cam_tcm8230md.h"},
