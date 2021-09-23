@@ -9,7 +9,7 @@
 
 #include "Representation.h"
 
-struct RepresentationsLipoTelemetry {
+struct EMUS_BMS {
     struct Representation mBase;
     uint8_t batterry_number;
     uint8_t charging_state;
@@ -27,7 +27,7 @@ struct RepresentationsLipoTelemetry {
 #ifdef __cplusplus
 namespace representations {
 struct EMUS_BMS
-    : public ::RepresentationsEMUS_BMS {
+    : public ::EMUS_BMS {
 } __attribute__((packed));
 }
 #endif /*__cplusplus*/
