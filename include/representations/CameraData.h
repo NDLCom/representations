@@ -43,6 +43,24 @@ struct ImageSettings
 
 /**
  *
+ * @brief Pose of a single detected marker
+ */
+struct RepresentationsCameraMarkerPose
+{
+    struct Representation mBase;
+
+    /* rotation vector pointing to the detected marker */
+    double rvecs[3];
+
+    /* translation vector pointing to the detected marker */
+    double tvecs[3];
+
+    /* ID of the detected marker */
+    uint16_t markerID;
+} __attribute__((packed));
+
+/**
+ *
  * @brief This message is used to command a camera node
  */
 struct RepresentationsCameraCommand
@@ -102,7 +120,7 @@ namespace representations
     struct CameraCommand : public ::RepresentationsCameraCommand {} __attribute__((packed));
     struct CameraTelemetry : public ::RepresentationsCameraTelemetry {} __attribute__((packed));
     struct CameraData : public ::RepresentationsCameraData {} __attribute__((packed));
-
+    struct CameraMarkerPose : public ::RepresentationsCameraMarkerPose {} __attribute__((packed));
 };
 #endif /* __cplusplus */
 
