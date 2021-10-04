@@ -3,6 +3,13 @@
 
 #include "Representation.h"
 
+struct JointRawWriteHeader
+{
+    struct Representation mBase;
+    uint16_t address;
+    uint8_t length;
+} __attribute__((packed));
+
 struct JointRawWrite
 {
     struct Representation mBase;
