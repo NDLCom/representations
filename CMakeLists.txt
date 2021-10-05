@@ -25,7 +25,7 @@ if(SEEMS_TO_BE_POSIX)
 endif(SEEMS_TO_BE_POSIX)
 
 # setting c/cxx flags _after_ adding subdirectories!
-set (CMAKE_CXX_FLAGS "-std=gnu++11 ${CMAKE_CXX_FLAGS}")
+set (CMAKE_CXX_FLAGS "-std=gnu++11 ${CMAKE_CXX_FLAGS} -pthread")
 set (CMAKE_C_FLAGS "-std=gnu11 ${CMAKE_C_FLAGS}")
 
 find_package(ndlcom REQUIRED)

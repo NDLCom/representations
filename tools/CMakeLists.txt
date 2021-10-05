@@ -13,9 +13,16 @@ target_link_libraries(repreClient_c
     ndlcom::ndlcom
     )
 
-  #NDLComPing cpp
+#NDLComPing cpp
 add_executable(ndlcomPing ndlcomPing.cpp)
 target_link_libraries(ndlcomPing
+    ${PROJECT_NAME}
+    ndlcom::ndlcom
+    )
+
+#cuttlefish CPMB watcher cpp
+add_executable(cpmbWatcher cpmbWatcher.cpp)
+target_link_libraries(cpmbWatcher
     ${PROJECT_NAME}
     ndlcom::ndlcom
     )
