@@ -32,7 +32,7 @@ const std::string interfaceUri="serial:///dev/ttyUSB0:921600"; /* URI to create 
 const std::string mirrorUri="udp://localhost:37000:37001";       /* URI to create mirror interface */
 const uint8_t ownDeviceId = 1;                                   /* ControlGUI */
 const uint8_t deviceId = 149;                                    /* CPMB */
-const uint64_t TIMEOUT = 20000000;                               /* 20 s ping timeout */
+const uint64_t TIMEOUT = 20;                                     /* 20 s ping timeout */
 const uint8_t registerId = 217;                                  /* poll value of the register with that ID */
 const uint8_t updateFrequency = 1;                               /* poll register with this frequency (Hz) */
 
@@ -49,11 +49,12 @@ namespace cuttlefish
                shutdown_(false),
                NodeHandler(node, "MessageHandler")
             {
-                /* bind timer function to timingThread */
-                timingThread_ = std::thread(std::bind(&MessageHandler::timer, this));
+                /* bind member threads */
+                timingThread_ = std::thread(std::bind(&MessageHandler::startCountdown, this));
             }
 
             /* destructor */
+                               //TODO check joinable?
             ~MessageHandler(){ timingThread_.join(); }
 
             /* This function will be called when the NDLComNode received a message
@@ -69,53 +70,41 @@ namespace cuttlefish
                 if(header->mDataLen > 0 && response->mBase.mId == representations::Id::RegisterValueResponse)
                 {
                     /* reading actual register value */
-                    if (response->mValue.as.uint8 == 0)
+                    if (response->mValue.as.uint8 == 0 && not timerRunning_.load())
                     {
-                        std::cout << "DEBUG got 0" << std::endl;
-                        if ( timerRunning_ ) 
-                        {
-                            timerRunning_ = false;
-                            cvWaitForStop_.notify_one();
-                        }
-                        //TODO swap condition and timerRunning bool
-                    } else if (response->mValue.as.uint8 == 1) {
-                        std::cout << "DEBUG got 1" << std::endl;
-                        if ( not timerRunning_ )
-                        {
-                            timerRunning_ = true;
-                            cvWaitForStart_.notify_one();
-                        }
-                        
-                        //TODO swap condition and timerRunning bool
+                        timerRunning_ = true;
+                    } else if (response->mValue.as.uint8 == 1 && timerRunning_.load()) {
+                        timerRunning_ = false;
+                        cvWaitForStop_.notify_one();
                     }
                 }
             }
 
-            void timer()
+            void startCountdown()
             {
-                std::cout << "DEBUG: start waiting" << std::endl;
-
-                /* thread wait for start condition to be triggered */
-                std::unique_lock<std::mutex> waitLock(waitMutex_);
-                cvWaitForStart_.wait(waitLock, [this](){return timerRunning_.load();});
-
-                std::cout << "DEBUG: apperently I should start the countdown" << std::endl;
-
-                /* once state has changed start timer */
-                std::unique_lock<std::mutex> countLock(countMutex_);
-
-                /* wait for TIMEOUT seconds and check if timer should still be running */
-//                if(cvWaitForStop_.wait_until(countLock, std::chrono::system_clock::now() + std::chrono::seconds(20), [this](){return timerRunning_.load();}))
-                if(cvWaitForStop_.wait_for(countLock, std::chrono::seconds(20), [this](){return timerRunning_.load();}))
+                while (! stopMainLoop)
                 {
-                    std::cout << "DEBUG timerRunning_: " << std::to_string(timerRunning_.load()) << std::endl;
-                    std::cout << "DEBUG: Timer was/is stopped. We're save." << std::endl;
-                    timerRunning_ = false;
-                    /* restart timer */
-                    timer();
-                } else {
-                    std::cout << "Timer timed out. Will be shutting down now!" << std::endl;
-                    shutdown_ = true;
+                    /* if timer is set to running, start countdown */
+                    if ( timerRunning_.load())
+                    {
+                        std::cout << "LOG: starting countdown" << std::endl;//TODO add timestamp to log
+
+                        /* once state has changed start timer */
+                        std::unique_lock<std::mutex> countLock(countMutex_);
+
+                        /* wait for TIMEOUT seconds and check if timer should still be running */
+                        if(cvWaitForStop_.wait_for(countLock, std::chrono::seconds(TIMEOUT), [this](){return not timerRunning_.load();}))
+                        {
+                            std::cout << "LOG: Timer was stopped." << std::endl; //TODO add timestamp to log
+                        } else {
+                            std::cout << "LOG: Timer timed out. Will be shutting down now!" << std::endl;
+                            stopMainLoop = true;
+                            shutdown_ = true;
+                            return;
+                        }
+                    } else {
+                        std::this_thread::sleep_for(std::chrono::seconds(1));
+                    }
                 }
             }
 
@@ -124,9 +113,7 @@ namespace cuttlefish
         private:
             std::atomic<bool> timerRunning_;
             std::atomic<bool> shutdown_;
-            std::condition_variable cvWaitForStart_;
             std::condition_variable cvWaitForStop_;
-            std::mutex waitMutex_;
             std::mutex countMutex_;
             std::thread timingThread_;
     };
@@ -191,15 +178,15 @@ int main(int argc, char *argv[])
          * MessageHandler on a received message.  */
         bridge.process();
 
-        /* check if system should be shut down */
-        if(handler.lock()->checkForShutdown())
-        {
-            std::cout << "DEBUG: Now I would return and shutdown" << std::endl;
-        }
-
         /* iterate message counter */
         msgCounter++;
     }
 
-    return 0;
+    /* check if system should be shut down */
+    if(handler.lock()->checkForShutdown())
+    {
+        return 13;
+    } else {
+        return 0;
+    }
 }
