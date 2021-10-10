@@ -4,6 +4,8 @@ project(representations)
 
 include(GNUInstallDirs)
 
+set(CMAKE_FIND_LIBRARY_SUFFIXES ".a")
+
 if(USE_CMAKE_ADD_SUBDIRECTORY)
     if(NOT TARGET ndlcom)
         add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../ndlcom ndlcom)

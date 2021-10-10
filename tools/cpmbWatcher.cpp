@@ -13,6 +13,7 @@
 
 /* some standard headers */
 #include <atomic>
+#include <boost/thread/thread.hpp>
 #include <chrono>
 #include <condition_variable>
 #include <csignal>
@@ -46,7 +47,7 @@ namespace cuttlefish
                NodeHandler(node, "MessageHandler")
             {
                 /* bind member threads */
-                timingThread_ = std::thread(std::bind(&MessageHandler::startCountdown, this));
+                timingThread_ = boost::thread(std::bind(&MessageHandler::startCountdown, this));
             }
 
             /* destructor */
@@ -111,7 +112,7 @@ namespace cuttlefish
             std::atomic<bool> shutdown_;
             std::condition_variable cvWaitForStop_;
             std::mutex countMutex_;
-            std::thread timingThread_;
+            boost::thread timingThread_;
             uint64_t timeout_;
     };
 
