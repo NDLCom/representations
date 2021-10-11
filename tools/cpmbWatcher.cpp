@@ -20,19 +20,38 @@
 #include <functional>
 #include <mutex>
 #include <list>
+#include <iomanip>
 #include <iostream>
 #include <string>
+#include <sstream>
 #include <thread>
 #include <unistd.h>
 
 /* Provided parsing of command line arguments */
 #include "getopt.h"
 
-#define DEBUG std::cout << "I am at: " << __LINE__ << std::endl;
+/* global function to serialize timepoint */
+/* https://stackoverflow.com/questions/34857119/how-to-convert-stdchronotime-point-to-string */
+using time_point = std::chrono::system_clock::time_point;
+std::string serializeTimePoint( const time_point& time, const std::string& format)
+{
+    std::time_t tt = std::chrono::system_clock::to_time_t(time);
+    std::tm tm = *std::localtime(&tt); //Locale time-zone, usually UTC by default.
+    std::stringstream ss;
+    ss << std::put_time( &tm, format.c_str() );
+    return ss.str();
+}
 
+/* global signal handler */
 std::atomic<bool> stopMainLoop (false);
-void signal_handler(int signal) { stopMainLoop = true; }
+void signal_handler(int signal)
+{
+    std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] INFO: Caught interupt signal <Ctrl>+C." << std::endl;
+    stopMainLoop = true;
+}
 
+/* message handler definition */
+/* TODO rename to generic valueWatcher */
 namespace cuttlefish
 {
     /* define message handler class */
@@ -40,9 +59,10 @@ namespace cuttlefish
 
         public:
             /* constructor: construct NDLComNode and set timeout */
-            MessageHandler(struct NDLComNode &node, const uint64_t & timeout)
+            MessageHandler(struct NDLComNode &node, const uint8_t & registerID, const uint64_t & timeout)
               :timerRunning_(false),
                shutdown_(false),
+               registerID_(registerID),
                timeout_(timeout),
                NodeHandler(node, "MessageHandler")
             {
@@ -64,7 +84,10 @@ namespace cuttlefish
                     reinterpret_cast < const representations::RegisterValueResponse * >(payload);
 
                 /* Check if the received message contains data */
-                if(header->mDataLen > 0 && response->mBase.mId == representations::Id::RegisterValueResponse)
+                if( header->mDataLen > 0 &&
+                    response->mBase.mId == representations::Id::RegisterValueResponse &&
+                    response->mRegisterId == registerID_
+                  )
                 {
                     /* reading actual register value */
                     if (response->mValue.as.uint8 == 0 && not timerRunning_.load())
@@ -84,7 +107,8 @@ namespace cuttlefish
                     /* if timer is set to running, start countdown */
                     if ( timerRunning_.load())
                     {
-                        std::cout << "LOG: starting countdown" << std::endl;//TODO add timestamp to log
+                        /* write log entry */
+                        std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] INFO: starting countdown." << std::endl;
 
                         /* once state has changed start timer */
                         std::unique_lock<std::mutex> countLock(countMutex_);
@@ -92,9 +116,9 @@ namespace cuttlefish
                         /* wait for timeout_ seconds and check if timer should still be running */
                         if(cvWaitForStop_.wait_for(countLock, std::chrono::seconds(timeout_), [this](){return not timerRunning_.load();}))
                         {
-                            std::cout << "LOG: Timer was stopped." << std::endl; //TODO add timestamp to log
+                            std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] INFO: stopping countdown." << std::endl;
                         } else {
-                            std::cout << "LOG: Timer timed out. Will be shutting down now!" << std::endl;
+                            std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] INFO: timer timed out." << std::endl;
                             stopMainLoop = true;
                             shutdown_ = true;
                             return;
@@ -105,6 +129,8 @@ namespace cuttlefish
                 }
             }
 
+            //TODO insert static method to trigger cvWaitForStop.notify from signal handler
+
             inline bool checkForShutdown(){ return shutdown_;}
 
         private:
@@ -114,6 +140,7 @@ namespace cuttlefish
             std::mutex countMutex_;
             boost::thread timingThread_;
             uint64_t timeout_;
+            uint8_t registerID_;
     };
 
 };
@@ -138,56 +165,51 @@ void help(){
 /* main */
 int main(int argc, char *argv[])
 {
-//    std::string interfaceUri="serial:///dev/ttyUSB0:921600"; /* URI to create interface */
-//    //std::string interfaceUri="udp://192.168.10.1:34001:34000"; /* URI to create interface */
-//    std::string mirrorUri="udp://localhost:37000:37001";       /* URI to create mirror interface */
-//    uint8_t ownDeviceID = 1;                                   /* ControlGUI */
-//    uint8_t deviceID = 149;                                    /* CPMB */
 
-    std::string interfaceUri="";                               /* URI to create interface */
-    std::string mirrorUri="";                                  /* URI to create mirror interface */
-    uint8_t ownDeviceID;                                       /* ControlGUI */
-    uint8_t deviceID;                                          /* CPMB */
-    uint8_t registerID = 217;                                  /* poll value of the register with that ID */
-    uint64_t timeout = 20;                                     /* 20 s ping timeout */
-    uint16_t frequency = 1;                                    /* poll register with this frequency (Hz) */
+    std::string interfaceUri="";  /* URI to create interface */
+    std::string mirrorUri="";     /* URI to create mirror interface */
+    uint8_t ownDeviceID;          /* ControlGUI */
+    uint8_t deviceID;             /* CPMB */
+    uint8_t registerID = 217;     /* poll value of the register with that ID */
+    uint64_t timeout = 20;        /* 20 s ping timeout */
+    uint16_t frequency = 1;       /* poll register with this frequency (Hz) */
 
-    bool setUri      = false;
-    bool setMirror   = false;
+    bool setUri         = false;
+    bool setMirror      = false;
     bool setOwnDeviceID = false;
     bool setDeviceID    = false;
 
-     /* Option handling */
-     int c;
-     while (1) {
-         int option_index = 0;
-         static struct option long_options[] = {
-            {"uri", required_argument, 0, 'u'},
-            {"mirrorUri", required_argument, 0, 'm'},
-            {"ownDeviceID", required_argument, 0, 'o'},
-            {"deviceID", required_argument, 0, 'd'},
-            {"registerID", required_argument,0 ,'r'},
-            {"timeout", required_argument, 0, 't'},
-            {"frequency", required_argument, 0, 'f'},
-            {"help", no_argument, 0, 'h'},
-            {0, 0, 0, 0}};
-         c = getopt_long(argc, argv, "u:m:o:d:r:t:f:h", long_options, &option_index);
+    /* Option handling */
+    int c;
+    while (1)
+    {
+        int option_index = 0;
+        static struct option long_options[] = {
+           {"uri", required_argument, 0, 'u'},
+           {"mirrorUri", required_argument, 0, 'm'},
+           {"ownDeviceID", required_argument, 0, 'o'},
+           {"deviceID", required_argument, 0, 'd'},
+           {"registerID", required_argument,0 ,'r'},
+           {"timeout", required_argument, 0, 't'},
+           {"frequency", required_argument, 0, 'f'},
+           {"help", no_argument, 0, 'h'},
+           {0, 0, 0, 0}};
+        c = getopt_long(argc, argv, "u:m:o:d:r:t:f:h", long_options, &option_index);
+	
+	    if (c == -1) {break;}
 	 
-	 if (c == -1) {break;}
-	 
-     
         switch (c) {
             case 'u': {
                 /* Update desired interface uri */
                 interfaceUri=optarg;
-                std::cout << "INFO: Setting uri to: " << interfaceUri << std::endl;
+                std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] INFO: Setting uri to: " << interfaceUri << std::endl;
                 setUri = true;
                 break;
             }
             case 'm': {
                 /* Update desired mirror interface uri */
                 mirrorUri=optarg;
-                std::cout << "INFO: Setting mirror uri to: " << mirrorUri << std::endl;
+                std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] INFO: Setting mirror uri to: " << mirrorUri << std::endl;
                 setMirror = true;
                 break;
             }
@@ -199,10 +221,10 @@ int main(int argc, char *argv[])
                 if (! ss.fail())
                 {
                     ownDeviceID = (uint8_t)tmp;
-                    std::cout << "INFO: Setting own device ID to: " << std::to_string(ownDeviceID) << std::endl;
+                    std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] INFO: Setting own device ID to: " << std::to_string(ownDeviceID) << std::endl;
                     setOwnDeviceID = true;
                 } else {
-                    std::cout << "ERROR: Unable to convert " << optarg << " to valid ownDeviceID (uint8_t)" << std::endl;
+                    std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] ERROR: Unable to convert " << optarg << " to valid ownDeviceID (uint8_t)" << std::endl;
                     exit(EXIT_FAILURE);
                 }
                 break;
@@ -215,10 +237,10 @@ int main(int argc, char *argv[])
                 if (! ss.fail())
                 {
                     deviceID = (uint8_t)tmp;
-                    std::cout << "INFO: Setting own device ID to: " << std::to_string(deviceID) << std::endl;
+                    std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] INFO: Setting device ID to: " << std::to_string(deviceID) << std::endl;
                     setDeviceID = true;
                 } else {
-                    std::cout << "ERROR: Unable to convert " << optarg << " to valid CPMB deviceID (uint8_t)" << std::endl;
+                    std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] ERROR: Unable to convert " << optarg << " to valid CPMB deviceID (uint8_t)" << std::endl;
                     exit(EXIT_FAILURE);
                 }
                 break;
@@ -231,9 +253,9 @@ int main(int argc, char *argv[])
                 if (! ss.fail())
                 {
                     registerID = (uint8_t)tmp;
-                    std::cout << "INFO: Setting register ID to: " << std::to_string(registerID) << std::endl;
+                    std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] INFO: Setting register ID to: " << std::to_string(registerID) << std::endl;
                 } else {
-                    std::cout << "ERROR: Unable to convert " << optarg << " to valid registerID (uint8_t)" << std::endl;
+                    std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] ERROR: Unable to convert " << optarg << " to valid registerID (uint8_t)" << std::endl;
                 }
                 break;
             }
@@ -242,9 +264,9 @@ int main(int argc, char *argv[])
                 /* Set desired timeout */
                 if(ss >> timeout)
                 {
-                    std::cout << "INFO: Setting timeout to: " << optarg << std::endl;
+                    std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] INFO: Setting timeout to: " << optarg << std::endl;
                 } else {
-                    std::cout << "ERROR: Unable to convert " << optarg << " to valid timeout (uint64_t)" << std::endl;
+                    std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] ERROR: Unable to convert " << optarg << " to valid timeout (uint64_t)" << std::endl;
                 }
                 break; 
             }
@@ -253,9 +275,9 @@ int main(int argc, char *argv[])
                 /* Set desired frequency */
                 if(ss >> frequency)
                 {
-                    std::cout << "INFO: Setting frequency to: " << optarg << std::endl;
+                    std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] INFO: Setting frequency to: " << optarg << std::endl;
                 } else {
-                    std::cout << "ERROR: Unable to convert " << optarg << " to valid frequency (uint16_t)" << std::endl;
+                    std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] ERROR: Unable to convert " << optarg << " to valid frequency (uint16_t)" << std::endl;
                 }
             }
             case 'h':
@@ -276,7 +298,7 @@ int main(int argc, char *argv[])
     /* check if required options are all passed */
     if (not (setUri && setMirror && setOwnDeviceID && setDeviceID) )
     {
-        std::cout << "ERROR: not all required arguments were provided. Check -h for usage!" << std::endl;
+        std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] ERROR: Not all required arguments were provided. Check -h for usage!" << std::endl;
         exit(EXIT_FAILURE);
     }
 
@@ -286,14 +308,14 @@ int main(int argc, char *argv[])
     /* add interface to receive CPMB Telemetry */
     auto retMain = bridge.createInterface(interfaceUri);
     if (retMain.expired()) {
-        std::cerr << "invalid uri: '" << optarg << "'\n";
+        std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] ERROR: invalid interface uri: '" << optarg << "'\n";
         exit(EXIT_FAILURE);
     }
     
     /* add mirror interface to forward CPMB Telemetry */
     auto retMirror = bridge.createInterface(mirrorUri, NDLCOM_EXTERNAL_INTERFACE_FLAGS_DEBUG_MIRROR);
     if (retMirror.expired()) {
-        std::cerr << "invalid uri: '" << optarg << "'\n";
+        std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] ERROR: invalid mirror uri: '" << optarg << "'\n";
         exit(EXIT_FAILURE);
     }
 
@@ -305,7 +327,7 @@ int main(int argc, char *argv[])
 
     /* The actual message handler will register itself on the given NDLComNode */
     std::weak_ptr<class cuttlefish::MessageHandler> handler =
-        watcherNode.lock()->createNodeHandler<class cuttlefish::MessageHandler>(timeout);
+        watcherNode.lock()->createNodeHandler<class cuttlefish::MessageHandler>(registerID, timeout);
 
     /* Runs forever, quit with ctrl-c */
     std::signal(SIGINT, signal_handler);
