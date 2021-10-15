@@ -22,15 +22,15 @@ target_link_libraries(ndlcomPing
 
 #cuttlefish CPMB watcher cpp
 
-set(CMAKE_FIND_LIBRARY_SUFFIXES ".a")
-set(BUILD_SHARED_LIBS OFF)
-set(CMAKE_EXE_LINKER_FLAGS "-static")
+#set(CMAKE_FIND_LIBRARY_SUFFIXES ".a")
+#set(BUILD_SHARED_LIBS OFF)
+#set(CMAKE_EXE_LINKER_FLAGS "-static")
 find_package(Boost COMPONENTS thread REQUIRED)
 
-add_executable(cpmbWatcher cpmbWatcher.cpp)
-target_link_libraries(cpmbWatcher
+add_executable(valueWatcher valueWatcher.cpp)
+target_link_libraries(valueWatcher
     ${PROJECT_NAME}
     ndlcom::ndlcom
     Boost::thread
-    -static
+    #    -static
     )
