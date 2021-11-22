@@ -1,0 +1,8 @@
+trigger_image_build:
+    image: ubuntu:latest
+    stage: build
+    script:
+      - apt update && apt install -y curl
+      - curl 'http://bob.dfki.uni-bremen.de:8080/job/docker-commongui/buildWithParameters?token=commongui&cause=TriggeredByRepresentations'
+    only:
+      - master
