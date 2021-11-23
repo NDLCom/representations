@@ -6,3 +6,8 @@ trigger_image_build:
       - curl 'http://bob.dfki.uni-bremen.de:8080/job/docker-commongui/buildWithParameters?token=commongui&cause=TriggeredByRepresentations'
     only:
       - master
+
+include:
+  - project: 'ndlcom/buildconf'
+    file: 'gitlab-ci-include.yml'
+
