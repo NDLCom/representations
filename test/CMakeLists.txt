@@ -13,5 +13,5 @@ add_executable(${PROJECT_NAME}-test
 
 target_link_libraries(${PROJECT_NAME}-test
     ${PROJECT_NAME}
-    ndlcom::ndlcom
+    ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES}
     )
