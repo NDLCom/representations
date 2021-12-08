@@ -212,7 +212,7 @@ void help(){
   std::cout << "\t--frequency\t-f\tSpecifies frequency at which register is polled. Default: 1 Hz.\n" << std::endl;
   std::cout << "\t--connectionTimeout\t-c\tSpecifies the duration which is iterpreted as connection loss. Default: 3s.\n" << std::endl;
   std::cout << "" << std::endl;
-  std::cout << "Examples:\t-u serial:///dev/ttyUSB0:921600 -m udp://localhost:37000:37001 -o 1 -d 149" << std::endl;
+  std::cout << "Examples:\t./valueWatcher -u serial:///dev/ttyUSB0:921600 -m udp://localhost:37000:37001 -o 1 -d 149" << std::endl;
   std::cout << "\n\n\n" << std::endl;
 }
 
