@@ -2,9 +2,9 @@ cmake_minimum_required(VERSION 2.8)
 
 project(representations)
 
-include_directories(include)
-# code used here references the generated id.h:
-include_directories(${CMAKE_CURRENT_BINARY_DIR}/include)
+include(GNUInstallDirs)
+
+set(CMAKE_FIND_LIBRARY_SUFFIXES ".a")
 
 if(USE_CMAKE_ADD_SUBDIRECTORY)
     if(NOT TARGET ndlcom)
@@ -27,16 +27,10 @@ if(SEEMS_TO_BE_POSIX)
 endif(SEEMS_TO_BE_POSIX)
 
 # setting c/cxx flags _after_ adding subdirectories!
-set (CMAKE_CXX_FLAGS "-std=gnu++11 ${CMAKE_CXX_FLAGS}")
+set (CMAKE_CXX_FLAGS "-std=gnu++11 ${CMAKE_CXX_FLAGS} -pthread")
 set (CMAKE_C_FLAGS "-std=gnu11 ${CMAKE_C_FLAGS}")
 
-find_package(PkgConfig)
-pkg_check_modules(${PROJECT_NAME}_PKGCONFIG REQUIRED ndlcom)
-
-# add the returned information to compiler and linker, for any target in this CMakeLists
-include_directories(${${PROJECT_NAME}_PKGCONFIG_INCLUDE_DIRS})
-link_directories(${${PROJECT_NAME}_PKGCONFIG_LIBRARY_DIRS})
-add_definitions(${${PROJECT_NAME}_PKGCONFIG_CFLAGS_OTHER})
+find_package(ndlcom REQUIRED)
 
 # how the generated files are is called and placed
 SET(DEFINES_H ${CMAKE_CURRENT_BINARY_DIR}/include/representations/id.h)
@@ -95,8 +89,15 @@ endif()
 # define lib
 add_library(${PROJECT_NAME} ${SOURCES})
 
+target_include_directories(${PROJECT_NAME}
+	PUBLIC
+        $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
+        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
+
 # link the lib
-target_link_libraries(${PROJECT_NAME} ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES})
+target_link_libraries(${PROJECT_NAME} ndlcom::ndlcom)
 
 #compile a generator-program on
 #the build-host (using the native compiler 'cc').
@@ -223,13 +224,16 @@ if(SEEMS_TO_BE_POSIX)
     add_subdirectory(tools)
 endif(SEEMS_TO_BE_POSIX)
 
+set_target_properties(${PROJECT_NAME} PROPERTIES PUBLIC_HEADER "${MESSAGE_HEADERS}")
+
 # declaring the install directives: which file is installed where
 install(TARGETS ${PROJECT_NAME}
+    EXPORT ${PROJECT_NAME}-targets
     ARCHIVE DESTINATION lib
     LIBRARY DESTINATION lib
+    PUBLIC_HEADER DESTINATION include/${PROJECT_NAME}
 )
 
-install(FILES ${MESSAGE_HEADERS} DESTINATION include/${PROJECT_NAME})
 install(FILES ${SUPPORT_HEADERS_C} DESTINATION include/represupport)
 if(SEEMS_TO_BE_POSIX)
     install(FILES ${SUPPORT_HEADERS_CPP} DESTINATION include/represupport)
@@ -246,3 +250,26 @@ install(FILES ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.pc
 # pkg-config for use inside our buildtree
 configure_file(${PROJECT_NAME}-uninstalled.pc.in
     ${CMAKE_BINARY_DIR}/${PROJECT_NAME}-uninstalled.pc @ONLY)
+
+
+#cmake-config setup
+#install the export of the library interface
+install(
+    EXPORT ${PROJECT_NAME}-targets
+    NAMESPACE ndlcom::
+	DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}
+)
+# Create and install the version file
+include(CMakePackageConfigHelpers)
+write_basic_package_version_file(${PROJECT_NAME}-version.cmake
+	VERSION 1.0.0
+	COMPATIBILITY SameMajorVersion
+)
+
+install(
+	FILES
+        ${PROJECT_NAME}-config.cmake
+        ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}-version.cmake
+	DESTINATION
+		${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}
+)
