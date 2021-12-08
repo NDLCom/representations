@@ -27,7 +27,7 @@ find_package(Boost COMPONENTS thread REQUIRED)
 add_executable(valueWatcher valueWatcher.cpp)
 target_link_libraries(valueWatcher
     ${PROJECT_NAME}
-    ndlcom::ndlcom
+    ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES}
     Boost::thread
     #    -static
     )
