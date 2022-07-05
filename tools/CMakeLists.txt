@@ -19,3 +19,15 @@ target_link_libraries(ndlcomPing
     ${PROJECT_NAME}
     ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES}
     )
+
+#set(CMAKE_FIND_LIBRARY_SUFFIXES ".a")
+#set(BUILD_SHARED_LIBS OFF)
+#set(CMAKE_EXE_LINKER_FLAGS "-static")
+find_package(Boost COMPONENTS thread REQUIRED)
+add_executable(valueWatcher valueWatcher.cpp)
+target_link_libraries(valueWatcher
+    ${PROJECT_NAME}
+    ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES}
+    Boost::thread
+    #    -static
+    )
