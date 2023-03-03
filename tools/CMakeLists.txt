@@ -13,7 +13,7 @@ target_link_libraries(repreClient_c
     ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES}
     )
 
-  #NDLComPing cpp
+    #NDLComPing cpp
 add_executable(ndlcomPing ndlcomPing.cpp)
 target_link_libraries(ndlcomPing
     ${PROJECT_NAME}
@@ -34,3 +34,10 @@ if(BUILD_VALUE_WATCHER)
         #    -static
         )
 endif(BUILD_VALUE_WATCHER)
+
+#registerQuery cpp
+add_executable(registerQuery registerQuery.cpp)
+target_link_libraries(registerQuery
+    ${PROJECT_NAME}
+    ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES}
+    )
