@@ -255,7 +255,7 @@ int main(int argc, char *argv[])
     uint8_t ownDeviceID;                /* this nodes device ID */
     uint8_t deviceID;                   /* device ID */
     uint8_t registerID;                 /* poll value of the register with that ID */
-    uint16_t frequency         = 1;     /* poll register with this frequency (Hz) */
+    float frequency            = 1.0f;  /* poll register with this frequency (Hz) */
     uint16_t maxReads          = 0;     /* exit after reading this many values (0 = infinite) */
     uint16_t connectionTimeout = 3;     /* after how many seconds we assume we lost the connection */
 
@@ -353,7 +353,7 @@ int main(int argc, char *argv[])
                 {
                     std::cerr << TIMESTAMP << "INFO: Setting frequency to: " << optarg << std::endl;
                 } else {
-                    std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid frequency (uint16_t)" << std::endl;
+                    std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid frequency (float)" << std::endl;
                     exit(EXIT_FAILURE);
                 }
                 break;

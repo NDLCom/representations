@@ -206,7 +206,7 @@ void help(){
   std::cout << "\t--registerID\t-r\tSets the ID of the register that should be polled. Default: 217.\n" << std::endl;
   std::cout << "\t--value\t-v\tValue of the register that is triggering timeout countdown. Default: 0.\n" << std::endl;
   std::cout << "\t--timeout\t-t\tSpecifies timeout in seconds. Default: 20s.\n" << std::endl;
-  std::cout << "\t--frequency\t-f\tSpecifies frequency at which register is polled. Default: 1 Hz.\n" << std::endl;
+  std::cout << "\t--frequency\t-f\tSpecifies frequency at which register is polled. Default: 1.0 Hz.\n" << std::endl;
   std::cout << "\t--connectionTimeout\t-c\tSpecifies the duration which is iterpreted as connection loss. Default: 3s.\n" << std::endl;
   std::cout << "" << std::endl;
   std::cout << "Examples:\t./valueWatcher -u serial:///dev/ttyUSB0:921600 -m udp://localhost:37000:37001 -o 1 -d 149" << std::endl;
@@ -246,7 +246,7 @@ int main(int argc, char *argv[])
     uint8_t registerID         = 217;   /* poll value of the register with that ID */
     uint8_t triggerValue       = 0;     /* if register holds this value, trigger countdown */
     uint64_t timeout           = 20;    /* 20 s ping timeout */
-    uint16_t frequency         = 1;     /* poll register with this frequency (Hz) */
+    float frequency            = 1.0f;  /* poll register with this frequency (Hz) */
     uint16_t connectionTimeout = 3;     /* if last received message is older than connectionTimeout. Stop countdown and wait for reconnection. */
 
     bool setUri         = false;
