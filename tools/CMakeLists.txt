@@ -13,7 +13,7 @@ target_link_libraries(repreClient_c
     ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES}
     )
 
-    #NDLComPing cpp
+#NDLComPing cpp
 add_executable(ndlcomPing ndlcomPing.cpp)
 target_link_libraries(ndlcomPing
     ${PROJECT_NAME}
@@ -41,5 +41,8 @@ add_executable(registerQuery registerQuery.cpp)
 target_link_libraries(registerQuery
     ${PROJECT_NAME}
     ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES}
+    # for static compilation use:
+    # -static -pthread -Wl,--whole-archive -lpthread -Wl,--no-whole-archive 
+    # @see https://stackoverflow.com/questions/9002264/starting-a-stdthread-with-static-linking-causes-segmentation-fault
     Threads::Threads
     )
