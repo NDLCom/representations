@@ -36,6 +36,7 @@
 /* Provided parsing of command line arguments */
 #include "getopt.h"
 
+
 /* global function to serialize timepoint */
 /* https://stackoverflow.com/questions/34857119/how-to-convert-stdchronotime-point-to-string */
 using time_point = std::chrono::system_clock::time_point;
@@ -181,9 +182,10 @@ namespace ndlcomRegisterQuery
                             stopMainLoop = true;
                         }
                     } else {
-                        std::this_thread::sleep_for(std::chrono::seconds(1));
                         retries_ = 0;
                     }
+
+                    std::this_thread::sleep_for(std::chrono::seconds(1));
                 }
             }
 
@@ -288,14 +290,18 @@ int main(int argc, char *argv[])
             case 'u': {
                 /* Update desired interface uri */
                 interfaceUri=optarg;
-                std::cerr << TIMESTAMP << "INFO: Setting uri to: " << interfaceUri << std::endl;
+                #ifdef VERBOSE
+                    std::cerr << TIMESTAMP << "INFO: Setting uri to: " << interfaceUri << std::endl;
+                #endif
                 setUri = true;
                 break;
             }
             case 'm': {
                 /* Update desired mirror interface uri */
                 mirrorUri=optarg;
-                std::cerr << TIMESTAMP << "INFO: Setting mirror uri to: " << mirrorUri << std::endl;
+                #ifdef VERBOSE
+                    std::cerr << TIMESTAMP << "INFO: Setting mirror uri to: " << mirrorUri << std::endl;
+                #endif
                 setMirror = true;
                 break;
             }
@@ -307,7 +313,9 @@ int main(int argc, char *argv[])
                 if (! ss.fail())
                 {
                     ownDeviceID = (uint8_t)tmp;
-                    std::cerr << TIMESTAMP << "INFO: Setting own device ID to: " << std::to_string(ownDeviceID) << std::endl;
+                    #ifdef VERBOSE
+                        std::cerr << TIMESTAMP << "INFO: Setting own device ID to: " << std::to_string(ownDeviceID) << std::endl;
+                    #endif
                     setOwnDeviceID = true;
                 } else {
                     std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid ownDeviceID (uint8_t)" << std::endl;
@@ -323,7 +331,9 @@ int main(int argc, char *argv[])
                 if (! ss.fail())
                 {
                     deviceID = (uint8_t)tmp;
-                    std::cerr << TIMESTAMP << "INFO: Setting device ID to: " << std::to_string(deviceID) << std::endl;
+                    #ifdef VERBOSE
+                        std::cerr << TIMESTAMP << "INFO: Setting device ID to: " << std::to_string(deviceID) << std::endl;
+                    #endif
                     setDeviceID = true;
                 } else {
                     std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid deviceID (uint8_t)" << std::endl;
@@ -339,7 +349,9 @@ int main(int argc, char *argv[])
                 if (! ss.fail())
                 {
                     registerID = (uint8_t)tmp;
-                    std::cerr << TIMESTAMP << "INFO: Setting register ID to: " << std::to_string(registerID) << std::endl;
+                    #ifdef VERBOSE
+                        std::cerr << TIMESTAMP << "INFO: Setting register ID to: " << std::to_string(registerID) << std::endl;
+                    #endif
                 } else {
                     std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid registerID (uint8_t)" << std::endl;
                     exit(EXIT_FAILURE);
@@ -351,7 +363,9 @@ int main(int argc, char *argv[])
                 /* Set desired frequency */
                 if(ss >> frequency)
                 {
-                    std::cerr << TIMESTAMP << "INFO: Setting frequency to: " << optarg << std::endl;
+                    #ifdef VERBOSE
+                        std::cerr << TIMESTAMP << "INFO: Setting frequency to: " << optarg << std::endl;
+                    #endif
                 } else {
                     std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid frequency (float)" << std::endl;
                     exit(EXIT_FAILURE);
@@ -363,7 +377,9 @@ int main(int argc, char *argv[])
                 /* How many values to read */
                 if(ss >> maxReads)
                 {
-                    std::cerr << TIMESTAMP << "INFO: Setting maxReads to: " << optarg << std::endl;
+                    #ifdef VERBOSE
+                        std::cerr << TIMESTAMP << "INFO: Setting maxReads to: " << optarg << std::endl;
+                    #endif
                 } else {
                     std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid maxReads (uint16_t)" << std::endl;
                     exit(EXIT_FAILURE);
@@ -375,7 +391,9 @@ int main(int argc, char *argv[])
                 /* Set value in seconds that is considered connection timeout */
                 if(ss >> connectionTimeout)
                 {
-                    std::cerr << TIMESTAMP << "INFO: Setting connection timeout to: " << optarg << std::endl;
+                    #ifdef VERBOSE
+                        std::cerr << TIMESTAMP << "INFO: Setting connection timeout to: " << optarg << std::endl;
+                    #endif
                 } else {
                     std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid connection timeout (uint64_t)" << std::endl;
                     exit(EXIT_FAILURE);
@@ -402,6 +420,11 @@ int main(int argc, char *argv[])
     {
         std::cerr << TIMESTAMP << "ERROR: Not all required arguments were provided. Check -h for usage!" << std::endl;
         exit(EXIT_FAILURE);
+    }
+
+    if (connectionTimeout <= 1/frequency) {
+        connectionTimeout = (1./frequency + 0.5) + 1;
+        std::cerr << TIMESTAMP << "WARN: Setting connectionTimeout to " << connectionTimeout << "s to cover frequency" << std::endl;
     }
 
     /* create ndlcom bridge */
