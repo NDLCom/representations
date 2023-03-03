@@ -219,8 +219,7 @@ endif(NOT CMAKE_CROSSCOMPILING)
 if(SEEMS_TO_BE_POSIX)
     # add tests:
     add_subdirectory(test)
-    # and tests:
-    set(BUILD_VALUE_WATCHER false)
+    # and tools:
     add_subdirectory(tools)
 endif(SEEMS_TO_BE_POSIX)
 

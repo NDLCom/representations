@@ -14,8 +14,6 @@
  *              of the CPMB and savely shutdown systems before power is turned off.
  *
  * @author Leon Danter, leon.danter@dfki.de
- *
- * @comment using boost threads instead of std::threads to be able to run as a static executable
  */
 
 /* NDLCom specific headers */
@@ -28,7 +26,6 @@
 
 /* some standard headers */
 #include <atomic>
-#include <boost/thread/thread.hpp>
 #include <chrono>
 #include <condition_variable>
 #include <csignal>
@@ -84,8 +81,8 @@ namespace ndlcomValueWatcher
                NodeHandler(node, "MessageHandler")
             {
                 /* bind member threads */
-                timingThread_ = boost::thread(std::bind(&MessageHandler::startCountdown, this));
-                connectionThread_ = boost::thread(std::bind(&MessageHandler::ensureConnection, this));
+                timingThread_ = std::thread(std::bind(&MessageHandler::startCountdown, this));
+                connectionThread_ = std::thread(std::bind(&MessageHandler::ensureConnection, this));
             }
 
             /* destructor */
@@ -180,8 +177,8 @@ namespace ndlcomValueWatcher
 
         private:
 
-            boost::thread timingThread_;
-            boost::thread connectionThread_;
+            std::thread timingThread_;
+            std::thread connectionThread_;
 
             uint64_t connectionTimeout_; /* duration that is iterpreted as connection loss (in seconds) */
             uint64_t timeout_;           /* countdown before shutdown */
@@ -214,6 +211,28 @@ void help(){
   std::cout << "" << std::endl;
   std::cout << "Examples:\t./valueWatcher -u serial:///dev/ttyUSB0:921600 -m udp://localhost:37000:37001 -o 1 -d 149" << std::endl;
   std::cout << "\n\n\n" << std::endl;
+}
+
+std::weak_ptr<class ndlcom::ExternalInterfaceBase> createBridgeInterface(ndlcom::Bridge& bridge, std::string uri, uint8_t flags = NDLCOM_EXTERNAL_INTERFACE_FLAGS_DEFAULT) {
+    uint8_t retries = 3;
+    for (uint8_t i = 1; i <= retries; i++) {
+        try {
+            auto retMain = bridge.createInterface(uri, flags);
+            if (retMain.expired()) {
+                std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] ERROR: invalid interface uri: '" << uri << "'\n";
+            }
+            else {
+                return retMain;
+            }
+        }
+        catch (const std::runtime_error& e) {
+            std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] ERROR: failed to create ndlcom bridge: '" << e.what() << "'\n";
+        }
+
+        if (i >= retries) {
+            exit(EXIT_FAILURE);
+        }
+    }
 }
 
 /* main */
@@ -389,20 +408,11 @@ int main(int argc, char *argv[])
     ndlcom::Bridge bridge;
 
     /* add interface to connect to device */
-    auto retMain = bridge.createInterface(interfaceUri);
-    if (retMain.expired()) {
-        std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] ERROR: invalid interface uri: '" << optarg << "'\n";
-        exit(EXIT_FAILURE);
-    }
-    
+    createBridgeInterface(bridge, interfaceUri);
+
     /* add mirror interface to forward data */
-    if (setMirror)
-    {
-        auto retMirror = bridge.createInterface(mirrorUri, NDLCOM_EXTERNAL_INTERFACE_FLAGS_DEBUG_MIRROR);
-        if (retMirror.expired()) {
-            std::cout << "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] ERROR: invalid mirror uri: '" << optarg << "'\n";
-            exit(EXIT_FAILURE);
-        }
+    if (setMirror) {
+        createBridgeInterface(bridge, mirrorUri, NDLCOM_EXTERNAL_INTERFACE_FLAGS_DEBUG_MIRROR);
     }
 
     /* Create an ndlcom::Node, which will register itself as a "BridgeHandler" at
