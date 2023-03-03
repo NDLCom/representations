@@ -36,8 +36,10 @@ if(BUILD_VALUE_WATCHER)
 endif(BUILD_VALUE_WATCHER)
 
 #registerQuery cpp
+find_package(Threads)
 add_executable(registerQuery registerQuery.cpp)
 target_link_libraries(registerQuery
     ${PROJECT_NAME}
     ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES}
+    Threads::Threads
     )
