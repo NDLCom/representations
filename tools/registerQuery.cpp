@@ -422,7 +422,7 @@ int main(int argc, char *argv[])
         exit(EXIT_FAILURE);
     }
 
-    if (connectionTimeout <= 1/frequency) {
+    if (frequency > 0 && connectionTimeout <= 1/frequency) {
         connectionTimeout = (1./frequency + 0.5) + 1;
         std::cerr << TIMESTAMP << "WARN: Setting connectionTimeout to " << connectionTimeout << "s to cover frequency" << std::endl;
     }
@@ -470,7 +470,9 @@ int main(int argc, char *argv[])
         bridge.sendMessageRaw(&hdr, &rvq);
 
         /* sleep to match update frequency */
-        usleep(1000000.0/frequency);
+        if (frequency > 0) {
+            usleep(1000000.0/frequency);
+        }
 
         /* Check for new data. This will trigger the callback in the
          * MessageHandler on a received message.  */
