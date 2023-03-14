@@ -108,46 +108,45 @@ namespace ndlcomRegisterQuery
                     lastMessageTimestamp_ = representationDefaultLinuxTimestampGet();
 
                     /* read the value */
-                    std::string value;
                     switch (response->mValue.type) {
                         case RepresentationsRegisterType::REPRESENTATIONS_REGISTER_UINT8: {
-                            value = std::to_string(response->mValue.as.uint8);
+                            value_ = std::to_string(response->mValue.as.uint8);
                             break;
                         }
                         case RepresentationsRegisterType::REPRESENTATIONS_REGISTER_INT8: {
-                            value = std::to_string(response->mValue.as.int8);
+                            value_ = std::to_string(response->mValue.as.int8);
                             break;
                         }
                         case RepresentationsRegisterType::REPRESENTATIONS_REGISTER_UINT16: {
-                            value = std::to_string(response->mValue.as.uint16);
+                            value_ = std::to_string(response->mValue.as.uint16);
                             break;
                         }
                         case RepresentationsRegisterType::REPRESENTATIONS_REGISTER_INT16: {
-                            value = std::to_string(response->mValue.as.int16);
+                            value_ = std::to_string(response->mValue.as.int16);
                             break;
                         }
                         case RepresentationsRegisterType::REPRESENTATIONS_REGISTER_SINGLEFLOAT: {
-                            value = std::to_string(response->mValue.as.singleFloat);
+                            value_ = std::to_string(response->mValue.as.singleFloat);
                             break;
                         }
                         case RepresentationsRegisterType::REPRESENTATIONS_REGISTER_UINT32: {
-                            value = std::to_string(response->mValue.as.uint32);
+                            value_ = std::to_string(response->mValue.as.uint32);
                             break;
                         }
                         case RepresentationsRegisterType::REPRESENTATIONS_REGISTER_INT32: {
-                            value = std::to_string(response->mValue.as.int32);
+                            value_ = std::to_string(response->mValue.as.int32);
                             break;
                         }
                         case RepresentationsRegisterType::REPRESENTATIONS_REGISTER_DOUBLEFLOAT: {
-                            value = std::to_string(response->mValue.as.doubleFloat);
+                            value_ = std::to_string(response->mValue.as.doubleFloat);
                             break;
                         }
                         case RepresentationsRegisterType::REPRESENTATIONS_REGISTER_UINT64: {
-                            value = std::to_string(response->mValue.as.uint64);
+                            value_ = std::to_string(response->mValue.as.uint64);
                             break;
                         }
                         case RepresentationsRegisterType::REPRESENTATIONS_REGISTER_INT64: {
-                            value = std::to_string(response->mValue.as.int64);
+                            value_ = std::to_string(response->mValue.as.int64);
                             break;
                         }
                         default: {
@@ -156,15 +155,19 @@ namespace ndlcomRegisterQuery
                         }
                     }
 
-                    /* Write the value to stdout (this should be the only point where we write to that stream) */
-                    std::cout << value << std::endl;
-
                     valueCounter_++;
                     if (maxReads_ > 0 && valueCounter_ >= maxReads_) {
                         std::cerr << TIMESTAMP << "INFO: Successfully read " << (int) valueCounter_ << " messages, exiting" << std::endl;
                         stopMainLoop = true;
                     }
                 }
+            }
+
+            std::string pop_value()
+            {
+                std::string v = value_;
+                value_ = "";
+                return v;
             }
 
             /* ensure connection to interface. Monitor incoming data */
@@ -198,6 +201,7 @@ namespace ndlcomRegisterQuery
 
             uint64_t connectionTimeout_;                  /* duration that is iterpreted as connection loss (in seconds) */
             uint8_t registerID_;                          /* register to be polled from */
+            std::string value_;                           /* last value read from the register */
             std::atomic<uint64_t> lastMessageTimestamp_;  /* timestamp of the last received message */
             uint16_t maxReads_;                           /* stop after successfully reading this many values */
 
@@ -217,7 +221,7 @@ void help(){
   std::cerr << "\t--mirror\t-m\tMirror interface to forward traffic.\n" << std::endl;
   std::cerr << "\t--ownID\t\t-o\tSets the node ID of the created interface to the desired value.\n" << std::endl;
   std::cerr << "\t--deviceID\t-d\tSets the ID of the device, whose registers should be polled.\n" << std::endl;
-  std::cerr << "\t--registerID\t-r\tSets the ID of the register that should be polled.\n" << std::endl;
+  std::cerr << "\t--registerIDs\t-r\tSets the IDs of the registers that should be polled, separated by ',' (no spaces).\n" << std::endl;
   std::cerr << "\t--frequency\t-f\tSpecifies frequency at which register is polled. Default: 1 Hz.\n" << std::endl;
   std::cerr << "\t--maxReads\t-x\tHow many values to read before exiting. Default: 0 (infinity).\n" << std::endl;
   std::cerr << "\t--connectionTimeout\t-c\tSpecifies the duration which is iterpreted as connection loss. Default: 3s.\n" << std::endl;
@@ -256,7 +260,7 @@ int main(int argc, char *argv[])
     std::string mirrorUri      ="";     /* URI to create mirror interface. (optional) */
     uint8_t ownDeviceID;                /* this nodes device ID */
     uint8_t deviceID;                   /* device ID */
-    uint8_t registerID;                 /* poll value of the register with that ID */
+    std::vector<uint8_t>  registerIDs;  /* poll values of the registers with these IDs */
     float frequency            = 1.0f;  /* poll register with this frequency (Hz) */
     uint16_t maxReads          = 0;     /* exit after reading this many values (0 = infinite) */
     uint16_t connectionTimeout = 3;     /* after how many seconds we assume we lost the connection */
@@ -276,7 +280,7 @@ int main(int argc, char *argv[])
            {"mirrorUri", required_argument, 0, 'm'},
            {"ownDeviceID", required_argument, 0, 'o'},
            {"deviceID", required_argument, 0, 'd'},
-           {"registerID", required_argument,0 ,'r'},
+           {"registerIDs", required_argument,0 ,'r'},
            {"frequency", required_argument, 0, 'f'},
            {"maxReads", required_argument, 0, 'x'},
            {"connectionTimeout", required_argument, 0, 'c'},
@@ -342,20 +346,26 @@ int main(int argc, char *argv[])
                 break;
             }
             case 'r': {
-                /* Set the desired register ID */
+                /* Set the desired register IDs */
                 uint16_t tmp;
+                char delim;
                 std::istringstream ss(optarg);
-                ss >> tmp;
-                if (! ss.fail())
-                {
-                    registerID = (uint8_t)tmp;
-                    #ifdef VERBOSE
-                        std::cerr << TIMESTAMP << "INFO: Setting register ID to: " << std::to_string(registerID) << std::endl;
-                    #endif
-                } else {
-                    std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid registerID (uint8_t)" << std::endl;
-                    exit(EXIT_FAILURE);
+                
+                while (ss >> tmp) {
+                    if (! ss.fail())
+                    {
+                        registerIDs.push_back((uint8_t)tmp);
+                        ss >> delim;
+                    } else {
+                        std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid registerIDs (uint8_t)" << std::endl;
+                        exit(EXIT_FAILURE);
+                    }
                 }
+
+                #ifdef VERBOSE
+                    std::cerr << TIMESTAMP << "INFO: Setting register IDs to: " << std::to_string(registerIDs) << std::endl;
+                #endif
+                
                 break;
             }
             case 'f':{
@@ -415,6 +425,11 @@ int main(int argc, char *argv[])
         exit(EXIT_FAILURE);
     }
 
+
+    /* Runs forever, quit with ctrl-c */
+    std::signal(SIGINT, signal_handler);
+   
+
     /* check if required options are all passed */
     if (not (setUri && setOwnDeviceID && setDeviceID) )
     {
@@ -445,29 +460,35 @@ int main(int argc, char *argv[])
         bridge.createNode<class ndlcom::Node>(ownDeviceID);
 
     /* The actual message handler will register itself on the given NDLComNode */
-    std::weak_ptr<class ndlcomRegisterQuery::MessageHandler> handler =
-        watcherNode.lock()->createNodeHandler<class ndlcomRegisterQuery::MessageHandler>(registerID, connectionTimeout, maxReads);
+    std::vector<std::weak_ptr<class ndlcomRegisterQuery::MessageHandler>> handlers;
+    for (uint8_t rid : registerIDs) {
+        handlers.push_back(
+            watcherNode.lock()->createNodeHandler<class ndlcomRegisterQuery::MessageHandler>(rid, connectionTimeout, maxReads)
+        );
+    }
+    
 
-    /* Runs forever, quit with ctrl-c */
-    std::signal(SIGINT, signal_handler);
-   
     /* initialize message counter */
     uint8_t msgCounter = 0;
 
     /* initialize register read message */
     representations::RegisterValueQuery rvq;
     rvq.mBase.mId = representations::Id::RegisterValueQuery;
-    rvq.mRegisterId = registerID;
 
     /* start main loop */
     while (!stopMainLoop)
     {
-        /* generate header add timestamp to register read message */
-        struct NDLComHeader hdr = {deviceID, ownDeviceID, msgCounter, sizeof(rvq)};
-        rvq.mBase.timestamp = representationDefaultLinuxTimestampGet();
+        for (uint8_t rid : registerIDs) {
+            rvq.mRegisterId = rid;
 
-        /* send message */
-        bridge.sendMessageRaw(&hdr, &rvq);
+            /* generate header add timestamp to register read message */
+            struct NDLComHeader hdr = {deviceID, ownDeviceID, msgCounter, sizeof(rvq)};
+            rvq.mBase.timestamp = representationDefaultLinuxTimestampGet();
+
+            /* send message */
+            bridge.sendMessageRaw(&hdr, &rvq);
+            msgCounter++;
+        }
 
         /* sleep to match update frequency */
         if (frequency > 0) {
@@ -475,18 +496,27 @@ int main(int argc, char *argv[])
         }
 
         /* Check for new data. This will trigger the callback in the
-         * MessageHandler on a received message.  */
+        * MessageHandler on a received message.  */
         bridge.process();
 
-        /* iterate message counter */
-        msgCounter++;
-    }
+        /* Assemble the values and write them to stdout */
+        for (auto it = handlers.begin(); it != handlers.end(); it++) {
+            auto handler = it->lock();
 
-    /* check if system should be shut down */
-    if(handler.lock()->checkForShutdown())
-    {
-        return 13;
-    } else {
-        return 0;
+            /* Write out the values */
+            if (it != handlers.begin()) {
+                std::cout << ", ";
+            }
+            std::cout << handler->pop_value();
+
+            /* check if system should be shut down */
+            if(handler->checkForShutdown())
+            {
+                return 13;
+            } else {
+                return 0;
+            }
+        }
+        std::cout << std::endl;
     }
 }
