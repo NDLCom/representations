@@ -468,8 +468,9 @@ int main(int argc, char *argv[])
     }
     
 
-    /* initialize message counter */
+    /* initialize counters */
     uint8_t msgCounter = 0;
+    int iterationCounter = 0;
 
     /* initialize register read message */
     representations::RegisterValueQuery rvq;
@@ -486,8 +487,8 @@ int main(int argc, char *argv[])
             rvq.mBase.timestamp = representationDefaultLinuxTimestampGet();
 
             /* send message */
-            bridge.sendMessageRaw(&hdr, &rvq);
             msgCounter++;
+            bridge.sendMessageRaw(&hdr, &rvq);
         }
 
         /* sleep to match update frequency */
@@ -500,6 +501,7 @@ int main(int argc, char *argv[])
         bridge.process();
 
         /* Assemble the values and write them to stdout */
+        bool handlerShutdown = false;
         for (auto it = handlers.begin(); it != handlers.end(); it++) {
             auto handler = it->lock();
 
@@ -510,13 +512,24 @@ int main(int argc, char *argv[])
             std::cout << handler->pop_value();
 
             /* check if system should be shut down */
+
             if(handler->checkForShutdown())
             {
-                return 13;
-            } else {
-                return 0;
+                handlerShutdown = true;
             }
         }
         std::cout << std::endl;
+        iterationCounter++;
+
+        if (iterationCounter >= maxReads) {
+            return 0;
+        }
+
+        if (handlerShutdown)
+        {
+            return 13;
+        }
     }
+
+    return 0;
 }
