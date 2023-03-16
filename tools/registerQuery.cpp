@@ -477,8 +477,7 @@ int main(int argc, char *argv[])
     rvq.mBase.mId = representations::Id::RegisterValueQuery;
 
     /* start main loop */
-    while (!stopMainLoop)
-    {
+    while (!stopMainLoop) {
         for (uint8_t rid : registerIDs) {
             rvq.mRegisterId = rid;
 
@@ -507,8 +506,7 @@ int main(int argc, char *argv[])
             std::cout << handler->pop_value();
 
             /* Check if system should be shut down */
-            if(handler->checkForShutdown())
-            {
+            if (handler->checkForShutdown()) {
                 handlerShutdown = true;
             }
         }
@@ -516,13 +514,12 @@ int main(int argc, char *argv[])
         iterationCounter++;
 
         /* Handle exit conditions */
-        if (iterationCounter >= maxReads) {
-            return 0;
+        if (maxReads > 0 && iterationCounter >= maxReads) {
+            exit(0);
         }
-        
-        if (handlerShutdown)
-        {
-            return 13;
+
+        if (handlerShutdown) {
+            exit(13);
         }
 
         /* sleep to match update frequency */
@@ -531,5 +528,5 @@ int main(int argc, char *argv[])
         }
     }
 
-    return 0;
+    exit(0);
 }
