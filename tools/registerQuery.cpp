@@ -491,11 +491,6 @@ int main(int argc, char *argv[])
             bridge.sendMessageRaw(&hdr, &rvq);
         }
 
-        /* sleep to match update frequency */
-        if (frequency > 0) {
-            usleep(1000000.0/frequency);
-        }
-
         /* Check for new data. This will trigger the callback in the
         * MessageHandler on a received message.  */
         bridge.process();
@@ -511,8 +506,7 @@ int main(int argc, char *argv[])
             }
             std::cout << handler->pop_value();
 
-            /* check if system should be shut down */
-
+            /* Check if system should be shut down */
             if(handler->checkForShutdown())
             {
                 handlerShutdown = true;
@@ -521,13 +515,19 @@ int main(int argc, char *argv[])
         std::cout << std::endl;
         iterationCounter++;
 
+        /* Handle exit conditions */
         if (iterationCounter >= maxReads) {
             return 0;
         }
-
+        
         if (handlerShutdown)
         {
             return 13;
+        }
+
+        /* sleep to match update frequency */
+        if (frequency > 0) {
+            usleep(1000000.0/frequency);
         }
     }
 
