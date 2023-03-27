@@ -494,6 +494,14 @@ int main(int argc, char *argv[])
         * MessageHandler on a received message.  */
         bridge.process();
 
+        /* sleep to match update frequency */
+        if (frequency > 0) {
+            usleep(1.0/frequency * 10e6);
+        }
+        else {
+            usleep(0.1 * 10e6);
+        }
+
         /* Assemble the values and write them to stdout */
         bool handlerShutdown = false;
         for (auto it = handlers.begin(); it != handlers.end(); it++) {
@@ -522,10 +530,6 @@ int main(int argc, char *argv[])
             exit(13);
         }
 
-        /* sleep to match update frequency */
-        if (frequency > 0) {
-            usleep(1000000.0/frequency);
-        }
     }
 
     exit(0);
