@@ -31,6 +31,7 @@ target_link_libraries(valueWatcher
     # @see https://stackoverflow.com/questions/9002264/starting-a-stdthread-with-static-linking-causes-segmentation-fault
     Threads::Threads
     )
+install(TARGETS valueWatcher RUNTIME DESTINATION bin)
 
 #registerQuery cpp
 find_package(Threads REQUIRED)
@@ -43,3 +44,4 @@ target_link_libraries(registerQuery
     # @see https://stackoverflow.com/questions/9002264/starting-a-stdthread-with-static-linking-causes-segmentation-fault
     Threads::Threads
     )
+install(TARGETS registerQuery RUNTIME DESTINATION bin)
