@@ -350,7 +350,7 @@ int main(int argc, char *argv[])
                 uint16_t tmp;
                 char delim;
                 std::istringstream ss(optarg);
-                
+
                 while (ss >> tmp) {
                     if (! ss.fail())
                     {
@@ -365,7 +365,7 @@ int main(int argc, char *argv[])
                 #ifdef VERBOSE
                     std::cerr << TIMESTAMP << "INFO: Setting register IDs to: " << std::to_string(registerIDs) << std::endl;
                 #endif
-                
+
                 break;
             }
             case 'f':{
@@ -428,7 +428,7 @@ int main(int argc, char *argv[])
 
     /* Runs forever, quit with ctrl-c */
     std::signal(SIGINT, signal_handler);
-   
+
 
     /* check if required options are all passed */
     if (not (setUri && setOwnDeviceID && setDeviceID) )
@@ -490,17 +490,17 @@ int main(int argc, char *argv[])
             bridge.sendMessageRaw(&hdr, &rvq);
         }
 
-        /* Check for new data. This will trigger the callback in the
-        * MessageHandler on a received message.  */
+        /* Send some data, wait, then handle the callbacks.  */
         bridge.process();
 
-        /* sleep to match update frequency */
         if (frequency > 0) {
-            usleep(1.0/frequency * 10e6);
+            usleep(1000000.0/frequency);
         }
         else {
-            usleep(0.1 * 10e6);
+            usleep(1000000.0);
         }
+
+        bridge.process();
 
         /* Assemble the values and write them to stdout */
         bool handlerShutdown = false;
