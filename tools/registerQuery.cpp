@@ -68,11 +68,10 @@ namespace ndlcomRegisterQuery
 
         public:
             /* constructor: construct NDLComNode, init members and binds threads */
-            MessageHandler(struct NDLComNode &node, const uint8_t & registerID, const uint64_t & connectionTimeout, const uint16_t & maxReads)
+            MessageHandler(struct NDLComNode &node, const uint8_t & registerID, const uint64_t & connectionTimeout)
               :connectionTimeout_(connectionTimeout),
                lastMessageTimestamp_(representationDefaultLinuxTimestampGet()),
                registerID_(registerID),
-               maxReads_(maxReads),
                NodeHandler(node, "MessageHandler")
             {
                 /* bind member threads */
@@ -154,12 +153,6 @@ namespace ndlcomRegisterQuery
                             return;
                         }
                     }
-
-                    valueCounter_++;
-                    if (maxReads_ > 0 && valueCounter_ >= maxReads_) {
-                        std::cerr << TIMESTAMP << "INFO: Successfully read " << (int) valueCounter_ << " messages, exiting" << std::endl;
-                        stopMainLoop = true;
-                    }
                 }
             }
 
@@ -203,9 +196,7 @@ namespace ndlcomRegisterQuery
             uint8_t registerID_;                          /* register to be polled from */
             std::string value_;                           /* last value read from the register */
             std::atomic<uint64_t> lastMessageTimestamp_;  /* timestamp of the last received message */
-            uint16_t maxReads_;                           /* stop after successfully reading this many values */
 
-            uint16_t valueCounter_ = 0;
             uint8_t maxRetries_ = 5;
             uint8_t retries_ = 0;
     };
@@ -463,7 +454,7 @@ int main(int argc, char *argv[])
     std::vector<std::weak_ptr<class ndlcomRegisterQuery::MessageHandler>> handlers;
     for (uint8_t rid : registerIDs) {
         handlers.push_back(
-            watcherNode.lock()->createNodeHandler<class ndlcomRegisterQuery::MessageHandler>(rid, connectionTimeout, maxReads)
+            watcherNode.lock()->createNodeHandler<class ndlcomRegisterQuery::MessageHandler>(rid, connectionTimeout)
         );
     }
     
@@ -504,6 +495,7 @@ int main(int argc, char *argv[])
 
         /* Assemble the values and write them to stdout */
         bool handlerShutdown = false;
+        bool got_value = false;
         for (auto it = handlers.begin(); it != handlers.end(); it++) {
             auto handler = it->lock();
 
@@ -511,7 +503,12 @@ int main(int argc, char *argv[])
             if (it != handlers.begin()) {
                 std::cout << ", ";
             }
-            std::cout << handler->pop_value();
+
+            std::string value = handler->pop_value();
+            if (value.length() > 0) {
+                std::cout << value;
+                got_value = true;
+            }
 
             /* Check if system should be shut down */
             if (handler->checkForShutdown()) {
@@ -519,14 +516,18 @@ int main(int argc, char *argv[])
             }
         }
         std::cout << std::endl;
-        iterationCounter++;
 
         /* Handle exit conditions */
-        if (maxReads > 0 && iterationCounter >= maxReads) {
-            exit(0);
+        if (got_value) {
+            iterationCounter++;
+            if (maxReads > 0 && iterationCounter >= maxReads) {
+                exit(0);
+            }
+            got_value = false;
         }
-
+        
         if (handlerShutdown) {
+            std::cerr << TIMESTAMP << "ERROR: at least one handler signaled to terminate" << std::endl;
             exit(13);
         }
 
