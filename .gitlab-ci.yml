@@ -3,7 +3,7 @@ trigger_image_build:
     stage: build
     script:
       - apt update && apt install -y curl
-      - curl 'http://bob.dfki.uni-bremen.de:8080/job/docker-commongui/buildWithParameters?token=commongui&cause=TriggeredByRepresentations'
+      - curl 'http://bob.dfki.uni-bremen.de:8080/job/docker-ndlcom/buildWithParameters?token=commongui&cause=TriggeredByRepresentations'
     only:
       - master
 
