@@ -495,19 +495,19 @@ int main(int argc, char *argv[])
 
         /* Assemble the values and write them to stdout */
         bool handlerShutdown = false;
-        bool got_value = false;
+        int values_received = 0;
         for (auto it = handlers.begin(); it != handlers.end(); it++) {
             auto handler = it->lock();
 
             /* Write out the values */
             if (it != handlers.begin()) {
-                std::cout << ", ";
+                std::cout << ",";
             }
 
             std::string value = handler->pop_value();
             if (value.length() > 0) {
                 std::cout << value;
-                got_value = true;
+                values_received++;
             }
 
             /* Check if system should be shut down */
@@ -517,13 +517,15 @@ int main(int argc, char *argv[])
         }
 
         /* Handle exit conditions */
-        if (got_value) {
+        if (values_received > 0) {
             std::cout << std::endl;
+
+            // TODO count only (and output only) if a value was received for every register -> new flag?
             iterationCounter++;
             if (maxReads > 0 && iterationCounter >= maxReads) {
                 exit(0);
             }
-            got_value = false;
+            values_received = 0;
         }
         
         if (handlerShutdown) {
