@@ -515,10 +515,10 @@ int main(int argc, char *argv[])
                 handlerShutdown = true;
             }
         }
-        std::cout << std::endl;
 
         /* Handle exit conditions */
         if (got_value) {
+            std::cout << std::endl;
             iterationCounter++;
             if (maxReads > 0 && iterationCounter >= maxReads) {
                 exit(0);
