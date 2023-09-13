@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>representations</name>
+  <version>0.0.0</version>
+  <description>
+	  The representations package.
+	  Collection of common data structures used in NDLCom packets.
+  </description>
+  
+  <maintainer email="benjamin.huelsen@dfki.de">Benjamin Hülsen</maintainer>
+
+  <build_depend>ndlcom</build_depend>
+
+	<export>
+		<build_type>cmake</build_type>
+	</export>
+  
+  <license>copyright DFKI</license>
+</package>
