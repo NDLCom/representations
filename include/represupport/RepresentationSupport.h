@@ -48,7 +48,7 @@ extern "C" {
  * microseconds, inserted directly behind the message-id if every packet. This
  * function shall return the current "RepresentationsTimestamp" when called.
  */
-typedef RepresentationTimestamp (*RepresentationTimestampGet)();
+typedef RepresentationTimestamp (*RepresentationTimestampGet)(void);
 
 /**
  * @brief Representation-configuration of one NDLCom instance (eg: "Node")
