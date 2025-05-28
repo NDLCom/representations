@@ -10,8 +10,6 @@
  * @author Nikolas Dahn, nikolas.dahn@dfki.de, Leon Danter, leon.danter@dfki.de
  */
 
-//#define VERBOSE
-
 /* NDLCom specific headers */
 #include "ndlcom/Bridge.hpp"
 #include "ndlcom/Node.hpp"
@@ -283,9 +281,7 @@ int main(int argc, char *argv[])
             case 'u': {
                 /* Update desired interface uri */
                 interfaceUri=optarg;
-                #ifdef VERBOSE
-                    std::cerr << TIMESTAMP << "INFO: Setting uri to: " << interfaceUri << std::endl;
-                #endif
+		std::cout << "Connect to: " << interfaceUri << std::endl;
                 setUri = true;
                 break;
             }
@@ -296,11 +292,9 @@ int main(int argc, char *argv[])
                 ss >> tmp;
                 if (! ss.fail())
                 {
-		  ownDeviceID = (NDLComId)tmp;
-                    #ifdef VERBOSE
-                        std::cerr << TIMESTAMP << "INFO: Setting own device ID to: " << std::to_string(ownDeviceID) << std::endl;
-                    #endif
-                    setOwnDeviceID = true;
+		    ownDeviceID = (NDLComId)tmp;
+		    std::cout << "Own device ID: " << std::to_string(ownDeviceID) << std::endl;
+		    setOwnDeviceID = true;
                 } else {
                     std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid ownDeviceID (NDLComId)" << std::endl;
                     exit(EXIT_FAILURE);
@@ -315,9 +309,7 @@ int main(int argc, char *argv[])
                 if (! ss.fail())
                 {
                     deviceID = (NDLComId)tmp;
-                    #ifdef VERBOSE
-                        std::cerr << TIMESTAMP << "INFO: Setting device ID to: " << std::to_string(deviceID) << std::endl;
-                    #endif
+		    std::cout << "Remote device ID: " << std::to_string(deviceID) << std::endl;
                     setDeviceID = true;
                 } else {
                     std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid deviceID (NDLComId)" << std::endl;
@@ -342,10 +334,6 @@ int main(int argc, char *argv[])
                     }
                 }
 
-                #ifdef VERBOSE
-		//std::cerr << TIMESTAMP << "INFO: Setting register IDs to: " << std::to_string(registerIDs) << std::endl;
-                #endif
-
                 break;
             }
             case 'f':{
@@ -353,9 +341,7 @@ int main(int argc, char *argv[])
                 /* Set desired frequency */
                 if(ss >> frequency)
                 {
-                    #ifdef VERBOSE
-                        std::cerr << TIMESTAMP << "INFO: Setting frequency to: " << optarg << std::endl;
-                    #endif
+		    std::cout << "Setting frequency to: " << optarg << std::endl;
                 } else {
                     std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid frequency (float)" << std::endl;
                     exit(EXIT_FAILURE);
@@ -367,9 +353,7 @@ int main(int argc, char *argv[])
                 /* How many values to read */
                 if(ss >> maxReads)
                 {
-                    #ifdef VERBOSE
-                        std::cerr << TIMESTAMP << "INFO: Setting maxReads to: " << optarg << std::endl;
-                    #endif
+		    std::cout << "Setting maxReads to: " << optarg << std::endl;
                 } else {
                     std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid maxReads (uint16_t)" << std::endl;
                     exit(EXIT_FAILURE);
@@ -381,9 +365,7 @@ int main(int argc, char *argv[])
                 /* Set value in seconds that is considered connection timeout */
                 if(ss >> connectionTimeout)
                 {
-                    #ifdef VERBOSE
-                        std::cerr << TIMESTAMP << "INFO: Setting connection timeout to: " << optarg << std::endl;
-                    #endif
+		    std::cout << "Setting connection timeout to: " << optarg << std::endl;
                 } else {
                     std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid connection timeout (uint64_t)" << std::endl;
                     exit(EXIT_FAILURE);
@@ -451,6 +433,19 @@ int main(int argc, char *argv[])
     representations::RegisterValueQuery rvq;
     rvq.mBase.mId = representations::Id::RegisterValueQuery;
 
+    std::cout << "RegisterIDs: ";
+    for (auto it : registerIDs)
+        std::cout << std::to_string(it) << " ";
+    std::cout << std::endl;
+
+    std::cout << std::endl;
+    std::cout << "Timestamp, ";
+    for (auto it = registerIDs.begin(); it != registerIDs.end(); it++) {
+        if (it != registerIDs.begin()) std::cout << ", ";
+        std::cout << "RegisterId " << std::to_string(*it);
+    }
+    std::cout << std::endl;
+    
     /* start main loop */
     while (!stopMainLoop) {
         for (RepresentationsRegisterId rid : registerIDs) {
@@ -480,17 +475,14 @@ int main(int argc, char *argv[])
         /* Assemble the values and write them to stdout */
         bool handlerShutdown = false;
         int values_received = 0;
+	std::cout << TIMESTAMP;
         for (auto it = handlers.begin(); it != handlers.end(); it++) {
             auto handler = it->lock();
 
             /* Write out the values */
-            if (it != handlers.begin()) {
-                std::cout << ",";
-            }
-
             std::string value = handler->pop_value();
             if (value.length() > 0) {
-                std::cout << value;
+                std::cout << ", " << value;
                 values_received++;
             }
 
