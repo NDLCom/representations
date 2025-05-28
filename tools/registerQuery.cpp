@@ -7,7 +7,7 @@
  *              on stdout whenever they change from the previous value. This can be used in scripts to for 
  *              example watch a battery's SOC and shut down the system when it goes below a threshold.
  *
- * @author Nikolas Dahn, nikolas.dahn@dfki.de
+ * @author Nikolas Dahn, nikolas.dahn@dfki.de, Leon Danter, leon.danter@dfki.de
  */
 
 /* NDLCom specific headers */
