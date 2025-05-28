@@ -10,6 +10,8 @@
  * @author Nikolas Dahn, nikolas.dahn@dfki.de, Leon Danter, leon.danter@dfki.de
  */
 
+//#define VERBOSE
+
 /* NDLCom specific headers */
 #include "ndlcom/Bridge.hpp"
 #include "ndlcom/Node.hpp"
@@ -249,8 +251,8 @@ int main(int argc, char *argv[])
 
     std::string interfaceUri   ="";     /* URI to create interface */
     std::string mirrorUri      ="";     /* URI to create mirror interface. (optional) */
-    uint8_t ownDeviceID;                /* this nodes device ID */
-    uint8_t deviceID;                   /* device ID */
+    NDLComId ownDeviceID;                /* this nodes device ID */
+    NDLComId deviceID;                   /* device ID */
     std::vector<RepresentationsRegisterId>  registerIDs;  /* poll values of the registers with these IDs */
     float frequency            = 1.0f;  /* poll register with this frequency (Hz) */
     uint16_t maxReads          = 0;     /* exit after reading this many values (0 = infinite) */
@@ -302,36 +304,37 @@ int main(int argc, char *argv[])
             }
             case 'o': {
                 /* Set own deviceID */
-                uint16_t tmp;
+	        unsigned tmp; // read as unsigned to get the right cast to an integer
                 std::istringstream ss(optarg);
                 ss >> tmp;
                 if (! ss.fail())
                 {
-                    ownDeviceID = (uint8_t)tmp;
+		  ownDeviceID = (NDLComId)tmp;
+		    printf("%d\n",tmp);
                     #ifdef VERBOSE
                         std::cerr << TIMESTAMP << "INFO: Setting own device ID to: " << std::to_string(ownDeviceID) << std::endl;
                     #endif
                     setOwnDeviceID = true;
                 } else {
-                    std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid ownDeviceID (uint8_t)" << std::endl;
+                    std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid ownDeviceID (NDLComId)" << std::endl;
                     exit(EXIT_FAILURE);
                 }
                 break;
             }
             case 'd': {
                 /* Set the desired device ID */
-                uint16_t tmp;
+                unsigned tmp; // read as unsigned to get the right cast to an integer
                 std::istringstream ss(optarg);
                 ss >> tmp;
                 if (! ss.fail())
                 {
-                    deviceID = (uint8_t)tmp;
+                    deviceID = (NDLComId)tmp;
                     #ifdef VERBOSE
                         std::cerr << TIMESTAMP << "INFO: Setting device ID to: " << std::to_string(deviceID) << std::endl;
                     #endif
                     setDeviceID = true;
                 } else {
-                    std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid deviceID (uint8_t)" << std::endl;
+                    std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid deviceID (NDLComId)" << std::endl;
                     exit(EXIT_FAILURE);
                 }
                 break;
@@ -354,7 +357,7 @@ int main(int argc, char *argv[])
                 }
 
                 #ifdef VERBOSE
-                    std::cerr << TIMESTAMP << "INFO: Setting register IDs to: " << std::to_string(registerIDs) << std::endl;
+		//std::cerr << TIMESTAMP << "INFO: Setting register IDs to: " << std::to_string(registerIDs) << std::endl;
                 #endif
 
                 break;
