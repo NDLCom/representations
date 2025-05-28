@@ -209,7 +209,7 @@ void help(){
   std::cerr << "registerQuery is a low-level tool to periodically read a defined register and write it to stdout. It creates an NDLCom-interface to frequently request the register's values.\n" << std::endl;
   std::cerr << "Sending a SIGINT (ctrl-c) will close the program.\n" << std::endl;
   std::cerr << "Options overview:\n" << std::endl;
-  std::cerr << "Minimum required options: -u <Interface to create> -m <Interface to mirror traffic> -o <ownDeviceID> -d <deviceID to poll> -r <registerID to read> \n" << std::endl;
+  std::cerr << "Minimum required options: -u <Interface to create> -o <ownDeviceID> -d <deviceID to poll> -r <registerID to read> \n" << std::endl;
   std::cerr << "\t--uri\t\t-u\tInterface to create. Possible: 'fpga', 'serial', 'pty', 'pipe', 'udp'\n" << std::endl;
   std::cerr << "\t--mirror\t-m\tMirror interface to forward traffic.\n" << std::endl;
   std::cerr << "\t--ownID\t\t-o\tSets the node ID of the created interface to the desired value.\n" << std::endl;
@@ -310,7 +310,6 @@ int main(int argc, char *argv[])
                 if (! ss.fail())
                 {
 		  ownDeviceID = (NDLComId)tmp;
-		    printf("%d\n",tmp);
                     #ifdef VERBOSE
                         std::cerr << TIMESTAMP << "INFO: Setting own device ID to: " << std::to_string(ownDeviceID) << std::endl;
                     #endif
