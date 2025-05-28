@@ -68,7 +68,7 @@ namespace ndlcomRegisterQuery
 
         public:
             /* constructor: construct NDLComNode, init members and binds threads */
-            MessageHandler(struct NDLComNode &node, const uint8_t & registerID, const uint64_t & connectionTimeout)
+            MessageHandler(struct NDLComNode &node, const RepresentationsRegisterId & registerID, const uint64_t & connectionTimeout)
               :connectionTimeout_(connectionTimeout),
                lastMessageTimestamp_(representationDefaultLinuxTimestampGet()),
                registerID_(registerID),
@@ -193,7 +193,7 @@ namespace ndlcomRegisterQuery
             std::thread connectionThread_;
 
             uint64_t connectionTimeout_;                  /* duration that is iterpreted as connection loss (in seconds) */
-            uint8_t registerID_;                          /* register to be polled from */
+            RepresentationsRegisterId registerID_;                          /* register to be polled from */
             std::string value_;                           /* last value read from the register */
             std::atomic<uint64_t> lastMessageTimestamp_;  /* timestamp of the last received message */
 
@@ -251,7 +251,7 @@ int main(int argc, char *argv[])
     std::string mirrorUri      ="";     /* URI to create mirror interface. (optional) */
     uint8_t ownDeviceID;                /* this nodes device ID */
     uint8_t deviceID;                   /* device ID */
-    std::vector<uint8_t>  registerIDs;  /* poll values of the registers with these IDs */
+    std::vector<RepresentationsRegisterId>  registerIDs;  /* poll values of the registers with these IDs */
     float frequency            = 1.0f;  /* poll register with this frequency (Hz) */
     uint16_t maxReads          = 0;     /* exit after reading this many values (0 = infinite) */
     uint16_t connectionTimeout = 3;     /* after how many seconds we assume we lost the connection */
@@ -338,17 +338,17 @@ int main(int argc, char *argv[])
             }
             case 'r': {
                 /* Set the desired register IDs */
-                uint16_t tmp;
+                RepresentationsRegisterId tmp;
                 char delim;
                 std::istringstream ss(optarg);
 
                 while (ss >> tmp) {
                     if (! ss.fail())
                     {
-                        registerIDs.push_back((uint8_t)tmp);
+                        registerIDs.push_back(tmp);
                         ss >> delim;
                     } else {
-                        std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid registerIDs (uint8_t)" << std::endl;
+                        std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid registerIDs (RepresentationsRegisterId)" << std::endl;
                         exit(EXIT_FAILURE);
                     }
                 }
@@ -452,7 +452,7 @@ int main(int argc, char *argv[])
 
     /* The actual message handler will register itself on the given NDLComNode */
     std::vector<std::weak_ptr<class ndlcomRegisterQuery::MessageHandler>> handlers;
-    for (uint8_t rid : registerIDs) {
+    for (RepresentationsRegisterId rid : registerIDs) {
         handlers.push_back(
             watcherNode.lock()->createNodeHandler<class ndlcomRegisterQuery::MessageHandler>(rid, connectionTimeout)
         );
@@ -469,7 +469,7 @@ int main(int argc, char *argv[])
 
     /* start main loop */
     while (!stopMainLoop) {
-        for (uint8_t rid : registerIDs) {
+        for (RepresentationsRegisterId rid : registerIDs) {
             rvq.mRegisterId = rid;
 
             /* generate header add timestamp to register read message */
