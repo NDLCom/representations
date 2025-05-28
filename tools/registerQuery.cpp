@@ -211,7 +211,6 @@ void help(){
   std::cerr << "Options overview:\n" << std::endl;
   std::cerr << "Minimum required options: -u <Interface to create> -o <ownDeviceID> -d <deviceID to poll> -r <registerID to read> \n" << std::endl;
   std::cerr << "\t--uri\t\t-u\tInterface to create. Possible: 'fpga', 'serial', 'pty', 'pipe', 'udp'\n" << std::endl;
-  std::cerr << "\t--mirror\t-m\tMirror interface to forward traffic.\n" << std::endl;
   std::cerr << "\t--ownID\t\t-o\tSets the node ID of the created interface to the desired value.\n" << std::endl;
   std::cerr << "\t--deviceID\t-d\tSets the ID of the device, whose registers should be polled.\n" << std::endl;
   std::cerr << "\t--registerIDs\t-r\tSets the IDs of the registers that should be polled, separated by ',' (no spaces).\n" << std::endl;
@@ -250,7 +249,6 @@ int main(int argc, char *argv[])
 {
 
     std::string interfaceUri   ="";     /* URI to create interface */
-    std::string mirrorUri      ="";     /* URI to create mirror interface. (optional) */
     NDLComId ownDeviceID;                /* this nodes device ID */
     NDLComId deviceID;                   /* device ID */
     std::vector<RepresentationsRegisterId>  registerIDs;  /* poll values of the registers with these IDs */
@@ -259,7 +257,6 @@ int main(int argc, char *argv[])
     uint16_t connectionTimeout = 3;     /* after how many seconds we assume we lost the connection */
 
     bool setUri         = false;
-    bool setMirror      = false;
     bool setOwnDeviceID = false;
     bool setDeviceID    = false;
 
@@ -270,7 +267,6 @@ int main(int argc, char *argv[])
         int option_index = 0;
         static struct option long_options[] = {
            {"uri", required_argument, 0, 'u'},
-           {"mirrorUri", required_argument, 0, 'm'},
            {"ownDeviceID", required_argument, 0, 'o'},
            {"deviceID", required_argument, 0, 'd'},
            {"registerIDs", required_argument,0 ,'r'},
@@ -291,15 +287,6 @@ int main(int argc, char *argv[])
                     std::cerr << TIMESTAMP << "INFO: Setting uri to: " << interfaceUri << std::endl;
                 #endif
                 setUri = true;
-                break;
-            }
-            case 'm': {
-                /* Update desired mirror interface uri */
-                mirrorUri=optarg;
-                #ifdef VERBOSE
-                    std::cerr << TIMESTAMP << "INFO: Setting mirror uri to: " << mirrorUri << std::endl;
-                #endif
-                setMirror = true;
                 break;
             }
             case 'o': {
@@ -440,11 +427,6 @@ int main(int argc, char *argv[])
 
     /* add interface to connect to device */
     createBridgeInterface(bridge, interfaceUri);
-
-    /* add mirror interface to forward data */
-    if (setMirror) {
-        createBridgeInterface(bridge, mirrorUri, NDLCOM_EXTERNAL_INTERFACE_FLAGS_DEBUG_MIRROR);
-    }
 
     /* Create an ndlcom::Node, which will register itself as a "BridgeHandler" at
      * the bridge to provide handling for node-specific messages: Will filter
