@@ -23,6 +23,7 @@
 #include <iomanip>
 #include <thread>
 #include <cstring>
+#include <unistd.h>
 
 /* Provided parsing of command line arguments */
 #include "getopt.h"
