@@ -1,13 +1,11 @@
 /**
- * @file tools/readDebugMessages.cpp
+ * @file tools/DebugMessagesReader.cpp
  *
- * @brief Executable using ndlcomBridge to frequently watch a registers value and terminate if that value is unchanged for a given duration.
+ * @brief Executable using ndlcomBridge to receive DebugMessages from a specific device and print it to stdout.
  *
- * @description This executable can be used to poll a register value from a given ID. Values will be published 
- *              on stdout whenever they change from the previous value. This can be used in scripts to for 
- *              example watch a battery's SOC and shut down the system when it goes below a threshold.
+ * @description Executable using ndlcomBridge to receive DebugMessages from a specific device and print it to stdout.
  *
- * @author Nikolas Dahn, nikolas.dahn@dfki.de, Leon Danter, leon.danter@dfki.de
+ * @author Tobias Stark, tobias.stark@dfki.de, Leon Danter, leon.danter@dfki.de
  */
 
 /* NDLCom specific headers */
@@ -99,7 +97,7 @@ namespace ndlcomDebugMessage
 		    level = representations::DebugMessage::CRITICAL;
 
 		  char message[header->mDataLen - sizeof(representations::DebugMessage)+1];
-		  memcpy(message,payload+sizeof(representations::DebugMessage),header->mDataLen - sizeof(representations::DebugMessage));
+		  memcpy(message,(char *)payload+sizeof(representations::DebugMessage),header->mDataLen - sizeof(representations::DebugMessage));
 		  message[header->mDataLen - sizeof(representations::DebugMessage)]='\0';
 
 		  std::cout << TIMESTAMP << "(" << prefix[level] << ") " << message << std::endl;
