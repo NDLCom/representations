@@ -45,3 +45,16 @@ target_link_libraries(registerQuery
     Threads::Threads
     )
 install(TARGETS registerQuery RUNTIME DESTINATION bin)
+
+#DebugMessageReader cpp
+find_package(Threads REQUIRED)
+add_executable(DebugMessageReader DebugMessageReader.cpp)
+target_link_libraries(DebugMessageReader
+    ${PROJECT_NAME}
+    ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES}
+    # for static compilation use:
+    # -static -pthread -Wl,--whole-archive -lpthread -Wl,--no-whole-archive 
+    # @see https://stackoverflow.com/questions/9002264/starting-a-stdthread-with-static-linking-causes-segmentation-fault
+    Threads::Threads
+    )
+install(TARGETS DebugMessageReader RUNTIME DESTINATION bin)
