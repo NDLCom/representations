@@ -14,7 +14,6 @@
 #include "ndlcom/Bridge.hpp"
 #include "ndlcom/Node.hpp"
 #include "ndlcom/NodeHandler.hpp"
-#include "representations/CPMBTelemetry.h"
 #include "representations/id.h"
 #include "represupport/RepresentationTimestamp.h"
 
@@ -92,7 +91,7 @@ namespace ndlcomRegisterQuery
                 if (stopMainLoop) {
                     return;
                 }
-                
+
                 /* Casting of the payload-pointer for easier access. */
                 const representations::RegisterValueResponse * response = 
                     reinterpret_cast < const representations::RegisterValueResponse * >(payload);
@@ -162,7 +161,7 @@ namespace ndlcomRegisterQuery
                 value_ = "";
                 return v;
             }
-
+      
             /* ensure connection to interface. Monitor incoming data */
             void ensureConnection()
             {
@@ -187,6 +186,8 @@ namespace ndlcomRegisterQuery
 
             /* check if shutdown should be initiated */
             inline bool checkForShutdown(){ return retries_ >= maxRetries_;}
+
+            inline bool has_value() { return value_.length()>0; }
 
         private:
 
@@ -273,7 +274,7 @@ int main(int argc, char *argv[])
            {"connectionTimeout", required_argument, 0, 'c'},
            {"help", no_argument, 0, 'h'},
            {0, 0, 0, 0}};
-        c = getopt_long(argc, argv, "u:m:o:d:r:f:x:c:h", long_options, &option_index);
+        c = getopt_long(argc, argv, "u:o:d:r:f:x:c:h", long_options, &option_index);
 	
 	    if (c == -1) {break;}
 	 
@@ -475,38 +476,47 @@ int main(int argc, char *argv[])
         /* Assemble the values and write them to stdout */
         bool handlerShutdown = false;
         int values_received = 0;
-	std::cout << TIMESTAMP;
+
+	// check if something is received and print the time
         for (auto it = handlers.begin(); it != handlers.end(); it++) {
             auto handler = it->lock();
 
-            /* Write out the values */
-            std::string value = handler->pop_value();
-            if (value.length() > 0) {
-                std::cout << ", " << value;
+            if (handler->has_value())
                 values_received++;
-            }
+	}
 
-            /* Check if system should be shut down */
-            if (handler->checkForShutdown()) {
+	if (values_received>0) {
+	    std::cout << TIMESTAMP;
+	    values_received=0;
+	    for (auto it = handlers.begin(); it != handlers.end(); it++) {
+	      auto handler = it->lock();
+
+	      /* Write out the values */
+	      std::string value = handler->pop_value();
+	      if (value.length() > 0) {
+		std::cout << ", " << value;
+                values_received++;
+	      }
+
+	      /* Check if system should be shut down */
+	      if (handler->checkForShutdown()) {
                 handlerShutdown = true;
-            }
-        }
-
-        /* Handle exit conditions */
-        if (values_received > 0) {
+	      }
+	    }
             std::cout << std::endl;
 
+	    /* Handle exit conditions */
             // TODO count only (and output only) if a value was received for every register -> new flag?
             iterationCounter++;
             if (maxReads > 0 && iterationCounter >= maxReads) {
-                exit(0);
+	      exit(0);
             }
             values_received = 0;
-        }
+	}
         
         if (handlerShutdown) {
-            std::cerr << TIMESTAMP << "ERROR: at least one handler signaled to terminate" << std::endl;
-            exit(13);
+	  std::cerr << TIMESTAMP << "ERROR: at least one handler signaled to terminate" << std::endl;
+	  exit(13);
         }
 
     }
