@@ -362,7 +362,7 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
     REGISTERNAME_TO_VARNAME(registerName) = value
 
 #define CREATE_REGISTER_DESC(descName, registerDesc)                           \
-    const static char descName[] = registerDesc;
+    static const char descName[] = registerDesc;
 
 /**
  * @brief declare and define constant properties of register
@@ -374,7 +374,7 @@ void registerConvertInfoToPointer(const struct RegisterInformation *from,
  * creates a variable and initialize with the given members.
  */
 #define CREATE_REGISTER_PROPS(propsName, registerId, cType, registerDesc)      \
-    const static struct RegisterInformationProps propsName = {                 \
+    static const struct RegisterInformationProps propsName = {                 \
         registerId, CTYPE_TO_REGISTERTYPE(cType), registerDesc};
 
 /**
