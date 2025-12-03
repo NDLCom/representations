@@ -19,6 +19,14 @@ target_link_libraries(ndlcomPing
     ${PROJECT_NAME}
     ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES}
     )
+install(TARGETS ndlcomPing RUNTIME DESTINATION bin)
+
+add_executable(registerWrite registerWrite.cpp)
+target_link_libraries(registerWrite
+    ${PROJECT_NAME}
+    ${${PROJECT_NAME}_PKGCONFIG_LIBRARIES}
+)
+install(TARGETS registerWrite RUNTIME DESTINATION bin)
 
 #valueWatcher cpp
 find_package(Threads REQUIRED)
