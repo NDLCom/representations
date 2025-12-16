@@ -44,18 +44,21 @@ std::string serializeTimePoint( const time_point& time, const std::string& forma
 #define TIMESTAMP "[" << serializeTimePoint(std::chrono::system_clock::now(), "%Y-%m-%d %H:%M:%S") << "] "
 
 void help(){
-  std::cerr << "registerWrite is a low-level tool to write a defined register.\n" << std::endl;
-  std::cerr << "Sending a SIGINT (ctrl-c) will close the program.\n" << std::endl;
-  std::cerr << "Options overview:\n" << std::endl;
-  std::cerr << "Minimum required options: -u <Interface to create> -o <ownDeviceID> -d <deviceID to write to> -r <registerIDs to write to> -v <values to write>\n" << std::endl;
-  std::cerr << "\t--uri\t\t-u\tInterface to create. Possible: 'fpga', 'serial', 'pty', 'pipe', 'udp'\n" << std::endl;
-  std::cerr << "\t--ownID\t\t-o\tSets the node ID of the created interface to the desired value.\n" << std::endl;
-  std::cerr << "\t--deviceID\t-d\tSets the ID of the device, whose registers should be polled.\n" << std::endl;
-  std::cerr << "\t--registerIDs\t-r\tSets the IDs of the registers that should be polled, separated by ',' (no spaces).\n" << std::endl;
-  std::cerr << "\t--values\t-r\tType and values to write, separated by ',' (no spaces). Example: --values u8:0,i32:1234,f32:1.0\n" << std::endl;
-  std::cerr << "" << std::endl;
-  std::cerr << "Examples:\t./registerQuery -u serial:///dev/ttyUSB0:921600 -m udp://localhost:37000:37001 -o 1 -d 149 -r 217 -v u8:1" << std::endl;
-  std::cerr << "\n\n\n" << std::endl;
+  std::cerr << std::endl;
+  std::cerr << "registerWrite is a low-level tool to write one or more registers." << std::endl;
+  std::cerr << std::endl;
+  std::cerr << "Options overview:" << std::endl;
+  std::cerr << std::endl;
+  std::cerr << "Minimum required options: -u <interface> -o <ownDeviceID> -d <remoteDeviceID> -r <registerIDs> -v <values>" << std::endl;
+  std::cerr << std::endl;
+  std::cerr << "\t--uri\t\t-u\tInterface to create. Possible: 'fpga', 'serial', 'pty', 'pipe', 'udp'" << std::endl;
+  std::cerr << "\t--ownID\t\t-o\tSets the node ID of the created interface to the desired value." << std::endl;
+  std::cerr << "\t--deviceID\t-d\tSets the ID of the device, whose register(s) should be written." << std::endl;
+  std::cerr << "\t--registerIDs\t-r\tSets the ID(s) of the register(s) that should be written, separated by ',' (no spaces)." << std::endl;
+  std::cerr << "\t--values\t-v\tType(s) and value(s) to write, separated by ',' (no spaces). Example: --values u8:0,i32:1234,f32:1.0" << std::endl;
+  std::cerr << std::endl;
+  std::cerr << "Examples:\t./registerWrite -u serial:///dev/ttyUSB0:921600 -o 1 -d 149 -r 217 -v u8:1" << std::endl;
+  std::cerr << std::endl;
 }
 
 std::weak_ptr<class ndlcom::ExternalInterfaceBase> createBridgeInterface(ndlcom::Bridge& bridge, std::string uri, uint8_t flags = NDLCOM_EXTERNAL_INTERFACE_FLAGS_DEFAULT) {

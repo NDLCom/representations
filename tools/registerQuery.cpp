@@ -149,7 +149,7 @@ namespace ndlcomRegisterQuery
                         }
                         default: {
                             std::cerr << TIMESTAMP << "ERROR: response with type " << (int) response->mValue.type << " will be skipped" << std::endl;
-                            return;
+                            break;
                         }
                     }
                 }
@@ -194,7 +194,7 @@ namespace ndlcomRegisterQuery
             std::thread connectionThread_;
 
             uint64_t connectionTimeout_;                  /* duration that is iterpreted as connection loss (in seconds) */
-            RepresentationsRegisterId registerID_;                          /* register to be polled from */
+            RepresentationsRegisterId registerID_;        /* register to be read from */
             std::string value_;                           /* last value read from the register */
             std::atomic<uint64_t> lastMessageTimestamp_;  /* timestamp of the last received message */
 
@@ -205,20 +205,23 @@ namespace ndlcomRegisterQuery
 };
 
 void help(){
-  std::cerr << "registerQuery is a low-level tool to periodically read a defined register and write it to stdout. It creates an NDLCom-interface to frequently request the register's values.\n" << std::endl;
-  std::cerr << "Sending a SIGINT (ctrl-c) will close the program.\n" << std::endl;
-  std::cerr << "Options overview:\n" << std::endl;
-  std::cerr << "Minimum required options: -u <Interface to create> -o <ownDeviceID> -d <deviceID to poll> -r <registerID to read> \n" << std::endl;
-  std::cerr << "\t--uri\t\t-u\tInterface to create. Possible: 'fpga', 'serial', 'pty', 'pipe', 'udp'\n" << std::endl;
-  std::cerr << "\t--ownID\t\t-o\tSets the node ID of the created interface to the desired value.\n" << std::endl;
-  std::cerr << "\t--deviceID\t-d\tSets the ID of the device, whose registers should be polled.\n" << std::endl;
-  std::cerr << "\t--registerIDs\t-r\tSets the IDs of the registers that should be polled, separated by ',' (no spaces).\n" << std::endl;
-  std::cerr << "\t--frequency\t-f\tSpecifies frequency at which register is polled. Default: 1 Hz.\n" << std::endl;
-  std::cerr << "\t--maxReads\t-x\tHow many values to read before exiting. Default: 0 (infinity).\n" << std::endl;
-  std::cerr << "\t--connectionTimeout\t-c\tSpecifies the duration which is iterpreted as connection loss. Default: 3s.\n" << std::endl;
-  std::cerr << "" << std::endl;
-  std::cerr << "Examples:\t./registerQuery -u serial:///dev/ttyUSB0:921600 -m udp://localhost:37000:37001 -o 1 -d 149 -r 217" << std::endl;
-  std::cerr << "\n\n\n" << std::endl;
+  std::cerr << std::endl;
+  std::cerr << "registerQuery is a low-level tool to periodically read one or more registers and write them to stdout." << std::endl;
+  std::cerr << std::endl;
+  std::cerr << "Options overview:" << std::endl;
+  std::cerr << std::endl;
+  std::cerr << "Minimum required options: -u <interface> -o <ownDeviceID> -d <remoteDeviceID> -r <registerID(s)> " << std::endl;
+  std::cerr << std::endl;
+  std::cerr << "\t--uri\t\t-u\tInterface to create. Possible: 'fpga', 'serial', 'pty', 'pipe', 'udp'" << std::endl;
+  std::cerr << "\t--ownID\t\t-o\tSets the node ID of the created interface to the desired value." << std::endl;
+  std::cerr << "\t--deviceID\t-d\tSets the ID of the device, whose register(s) should be read." << std::endl;
+  std::cerr << "\t--registerIDs\t-r\tSets the ID(s) of the register(s) that should be read, separated by ',' (no spaces)." << std::endl;
+  std::cerr << "\t--frequency\t-f\tSpecifies frequency at which register(s) should be polled. Default: 1 Hz." << std::endl;
+  std::cerr << "\t--maxReads\t-x\tHow many values to read before exiting. Default: 0 (infinity)." << std::endl;
+  std::cerr << "\t--connectionTimeout\t-c\tSpecifies the duration which is iterpreted as connection loss. Default: 3s." << std::endl;
+  std::cerr << std::endl;
+  std::cerr << "Example: ./registerQuery -u serial:///dev/ttyUSB0:921600 -o 1 -d 149 -r 217" << std::endl;
+  std::cerr << std::endl;
 }
 
 std::weak_ptr<class ndlcom::ExternalInterfaceBase> createBridgeInterface(ndlcom::Bridge& bridge, std::string uri, uint8_t flags = NDLCOM_EXTERNAL_INTERFACE_FLAGS_DEFAULT) {
@@ -250,7 +253,7 @@ int main(int argc, char *argv[])
     std::string interfaceUri   ="";     /* URI to create interface */
     NDLComId ownDeviceID;                /* this nodes device ID */
     NDLComId deviceID;                   /* device ID */
-    std::vector<RepresentationsRegisterId>  registerIDs;  /* poll values of the registers with these IDs */
+    std::vector<RepresentationsRegisterId>  registerIDs;  /* read values of the registers with these IDs */
     float frequency            = 1.0f;  /* poll register with this frequency (Hz) */
     uint16_t maxReads          = 0;     /* exit after reading this many values (0 = infinite) */
     uint16_t connectionTimeout = 3;     /* after how many seconds we assume we lost the connection */
@@ -258,6 +261,7 @@ int main(int argc, char *argv[])
     bool setUri         = false;
     bool setOwnDeviceID = false;
     bool setDeviceID    = false;
+    bool setRegisters   = false;
 
     /* Option handling */
     int c;
@@ -276,7 +280,7 @@ int main(int argc, char *argv[])
            {0, 0, 0, 0}};
         c = getopt_long(argc, argv, "u:o:d:r:f:x:c:h", long_options, &option_index);
 	
-	    if (c == -1) {break;}
+        if (c == -1) {break;}
 	 
         switch (c) {
             case 'u': {
@@ -333,6 +337,7 @@ int main(int argc, char *argv[])
                         std::cerr << TIMESTAMP << "ERROR: Unable to convert " << optarg << " to valid registerIDs (RepresentationsRegisterId)" << std::endl;
                         exit(EXIT_FAILURE);
                     }
+		    setRegisters = true;
                 }
 
                 break;
@@ -394,7 +399,7 @@ int main(int argc, char *argv[])
 
 
     /* check if required options are all passed */
-    if (not (setUri && setOwnDeviceID && setDeviceID) )
+    if (not (setUri && setOwnDeviceID && setDeviceID && setRegisters) )
     {
         std::cerr << TIMESTAMP << "ERROR: Not all required arguments were provided. Check -h for usage!" << std::endl;
         exit(EXIT_FAILURE);
