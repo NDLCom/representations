@@ -10,12 +10,13 @@
 void registerDescriptionQueryHandler(
     void *context, const struct NDLComHeader *header, const void *payload,
     const struct NDLComExternalInterface *origin) {
+    (void)origin;
 
     const struct RepresentationConfig *config =
         (const struct RepresentationConfig *)context;
     const struct RegisterDescriptionQuery *query =
         (const struct RegisterDescriptionQuery *)payload;
-    struct RegisterDescriptionResponse response = {{0}};
+    struct RegisterDescriptionResponse response = {{0},0};
 
     const char *desc = NULL;
 
@@ -52,6 +53,7 @@ void registerDescriptionQueryHandler(
 void registerValueQueryHandler(void *context, const struct NDLComHeader *header,
                                const void *payload,
                                const struct NDLComExternalInterface *origin) {
+    (void)origin;
 
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;
@@ -64,6 +66,8 @@ void registerValueQueryHandler(void *context, const struct NDLComHeader *header,
 void registerValueWriteHandler(void *context, const struct NDLComHeader *header,
                                const void *payload,
                                const struct NDLComExternalInterface *origin) {
+    (void)header;
+    (void)origin;
 
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;

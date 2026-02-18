@@ -136,7 +136,7 @@ void registerSendCurrentValue(const struct RepresentationConfig *config,
                               const NDLComId receiverId,
                               const RepresentationsRegisterId registerId) {
 
-    struct RegisterValueResponse response = {{0}};
+    struct RegisterValueResponse response = {{0},0,{0}};
     const struct RegisterInformation *info =
         registerInfoForId(&config->storage, registerId);
 

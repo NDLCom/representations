@@ -6,6 +6,10 @@
 void representationStopDevice(void *context, const struct NDLComHeader *header,
                               const void *payload,
                               const struct NDLComExternalInterface *origin) {
+    (void)header;
+    (void)payload;
+    (void)origin;
+
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;
     config->stopped = 1;
@@ -15,6 +19,10 @@ void representationResumeDevice(void *context,
                                 const struct NDLComHeader *header,
                                 const void *payload,
                                 const struct NDLComExternalInterface *origin) {
+    (void)header;
+    (void)payload;
+    (void)origin;
+
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;
     config->stopped = 0;
@@ -23,6 +31,10 @@ void representationResumeDevice(void *context,
 void representationResetDevice(void *context, const struct NDLComHeader *header,
                                const void *payload,
                                const struct NDLComExternalInterface *origin) {
+    (void)header;
+    (void)payload;
+    (void)origin;
+
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;
     if (config->resetDevice) {
