@@ -22,7 +22,6 @@ void checkInTable(const struct NDLComRoutingTable *table, const void *toCompare,
                   struct RepresentationsRoutingTable responses[],
                   RepresentationsRoutingInterfaceId toInsertInResponse) {
 
-
     int id;
     // first half:
     for (id = 0; id < 128; id++) {
@@ -42,6 +41,7 @@ void routingTableRequestHandler(void *context,
                                 const struct NDLComHeader *header,
                                 const void *payload,
                                 const struct NDLComExternalInterface *origin) {
+    (void)origin;
 
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;

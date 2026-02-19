@@ -5,6 +5,7 @@
 void pingHandler(void *context, const struct NDLComHeader *header,
                  const void *payload,
                  const struct NDLComExternalInterface *origin) {
+    (void)origin;
 
     struct RepresentationConfig *config =
         (struct RepresentationConfig *)context;
