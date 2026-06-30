@@ -24,6 +24,7 @@
 #include <thread>
 #include <cstring>
 #include <unistd.h>
+#include <sstream>
 
 /* Provided parsing of command line arguments */
 #include "getopt.h"
