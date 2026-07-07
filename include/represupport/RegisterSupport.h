@@ -24,7 +24,7 @@ extern "C" {
 struct RepresentationConfig;
 
 /**
- * @brief Unchangeable properties of a Register
+ * @brief Unchangeable properties of a register
  *
  * For static registers this shall be read-only on the language level
  */
@@ -37,7 +37,7 @@ struct RegisterInformationProps {
      * "REGISTER_DYNAMIC_REGISTER_ID" if a non static ID is intented, so that a
      * suitable one will be chosen and used during the call to
      * "registerStorageAdd()". Otherwise an allocated static registerId is
-     * uses, assigned from the RobotConfig database for example.
+     * used, assigned from the RobotConfig database for example.
      */
     RepresentationsRegisterId intendedRegisterId;
     /**
@@ -100,8 +100,8 @@ typedef void (*RepresentationsRegisterReadCallback)(
  *
  * Forward decl needed by the macros
  *
- * @param value to be tranmitted value
- * @param variable pointer to memory location represented by this register.
+ * @param value to be transmitted value
+ * @param variable pointer to the memory location represented by this register.
  *                 read from here into the "value"
  * @param context What was set in "context" of the info-struct
  */
@@ -168,7 +168,7 @@ struct RegisterInformation {
      */
     void *context;
     /**
-     * non-changable properties, possibly generated from da static database
+     * non-changable properties, possibly generated from a static database
      */
     struct RegisterInformationProps const *props;
     /**
@@ -273,7 +273,7 @@ void registerSendCurrentValue(const struct RepresentationConfig *config,
  *
  * Chooses the cast based on "mType" of the RegisterInformation at runtime.
  *
- * @param from Memory location to access when reading bytes. Be sure thats its
+ * @param from Memory location to access when reading bytes. Be sure that its
  *             large enough!
  * @param to Holds type-information and storage location for written bytes
  */
